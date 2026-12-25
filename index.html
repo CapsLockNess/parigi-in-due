@@ -4,43 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Parigi in Due — Matteo &amp; Anna</title>
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" content="#0F1B33" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <!-- Google Fonts: Playfair Display + Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Firebase Compat SDK v10 (funziona sempre su GitHub Pages e file locali senza problemi CORS/ESM) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
 
   <style>
     :root {
-      --navy-deep: #0F172A;
+      --navy-deep: #0F1B33;
       --navy: #1B2A4A;
-      --navy-light: #273D68;
-      --navy-soft: #EEF2F9;
-      --gold: #D4AF6A;
-      --gold-dark: #A6823E;
-      --gold-soft: #F8F2E4;
+      --navy-light: #283E6B;
+      --navy-soft: #EEF2F8;
+      --gold: #C8A464;
+      --gold-light: #E6CFA0;
+      --gold-dark: #9B783B;
+      --gold-soft: #F9F4E8;
       --sage: #1E6B45;
       --sage-soft: #E8F5EE;
       --amber: #B45309;
       --amber-soft: #FEF3C7;
       --terra: #B84A39;
       --terra-soft: #FCEEEB;
-      --blue: #2563EB;
-      --emerald: #059669;
-      --burgundy: #9F1239;
-      --bg: #F8F6F2;
+      --bg: #F7F5F0;
       --card: #FFFFFF;
-      --cream: #F8F2E4;
-      --border: #E6DFD3;
-      --text: #0F172A;
-      --muted: #64748B;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.14);
-      --font-serif: "Playfair Display", Georgia, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --cream: #F9F4E8;
+      --border: #E5DEC9;
+      --text: #0F1B33;
+      --muted: #5F6C80;
+      --shadow-sm: 0 2px 10px rgba(15, 27, 51, 0.06);
+      --shadow-md: 0 12px 28px rgba(15, 27, 51, 0.16);
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -48,7 +45,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: #E7E3DB;
+      background: #E5E0D5;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -65,7 +62,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 0 40px rgba(15, 27, 51, 0.14);
     }
 
     /* HEADER STICKY MIDNIGHT NAVY */
@@ -79,7 +76,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 4px 18px rgba(15, 27, 51, 0.28);
     }
     .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-title {
@@ -97,18 +94,19 @@
       font-family: var(--font-sans);
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #fff;
       white-space: nowrap;
+      cursor: pointer;
     }
-    .fb-badge.live { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.45); color: #D1FAE5; }
-    .fb-badge.offline { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.45); color: #FEF3C7; }
+    .fb-badge.live { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.5); color: #D1FAE5; }
+    .fb-badge.offline { background: rgba(245, 158, 11, 0.24); border-color: rgba(245, 158, 11, 0.5); color: #FEF3C7; }
+    .fb-badge.error { background: rgba(220, 38, 38, 0.28); border-color: rgba(248, 113, 113, 0.6); color: #FEE2E2; }
 
     .hdr-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-
     .user-switch {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.1);
@@ -119,7 +117,7 @@
     .user-btn {
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
       font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 600;
@@ -130,12 +128,12 @@
       transition: all 0.18s ease;
     }
     .user-btn.active-matteo { background: #fff; color: var(--navy-deep); box-shadow: 0 2px 6px rgba(0,0,0,.22); }
-    .user-btn.active-anna { background: var(--gold); color: var(--navy-deep); font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.22); }
+    .user-btn.active-anna { background: var(--gold-light); color: var(--navy-deep); font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.22); }
 
     .room-pill {
-      border: 1px solid rgba(212, 175, 106, 0.55);
-      background: rgba(212, 175, 106, 0.18);
-      color: #F8F2E4;
+      border: 1px solid rgba(230, 207, 160, 0.55);
+      background: rgba(200, 164, 100, 0.2);
+      color: var(--gold-light);
       border-radius: 999px;
       padding: 5px 10px;
       min-height: 30px;
@@ -146,17 +144,13 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: transform 0.12s ease;
     }
-    .room-pill:active { transform: scale(0.95); }
 
     /* MAIN */
     .app-main {
       flex: 1;
       padding: 14px 14px calc(92px + var(--safe-bottom));
-      animation: fadeTab 0.18s ease-out;
     }
-    @keyframes fadeTab { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* BOTTOM NAVIGATION BAR (5 TAB) */
     .bottom-nav {
@@ -167,15 +161,15 @@
       width: 100%;
       max-width: 480px;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       padding: 6px 4px calc(6px + var(--safe-bottom));
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       align-items: end;
-      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 -6px 24px rgba(15, 27, 51, 0.08);
     }
     .nav-btn {
       border: none;
@@ -192,7 +186,6 @@
       font-weight: 600;
       font-family: var(--font-sans);
       cursor: pointer;
-      transition: color 0.15s ease;
     }
     .nav-btn .nav-ico { font-size: 19px; line-height: 1; }
     .nav-btn.active { color: var(--navy-deep); font-weight: 700; }
@@ -208,16 +201,15 @@
       align-items: center;
       justify-content: center;
       font-size: 22px;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.3);
+      box-shadow: 0 8px 18px rgba(15, 27, 51, 0.3);
       border: 3px solid #fff;
       transition: transform 0.14s ease, background 0.2s ease;
     }
     .nav-btn.active .nav-wallet-circle {
-      background: linear-gradient(145deg, var(--gold), var(--gold-dark));
+      background: linear-gradient(145deg, var(--gold-light), var(--gold));
       color: var(--navy-deep);
-      box-shadow: 0 8px 20px rgba(212, 175, 106, 0.45);
+      box-shadow: 0 8px 20px rgba(200, 164, 100, 0.45);
     }
-    .nav-btn:active .nav-wallet-circle { transform: scale(0.92); }
 
     /* UTILITIES */
     .serif { font-family: var(--font-serif); }
@@ -239,15 +231,15 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 14px;
       box-shadow: var(--shadow-sm);
     }
-    .card-cream { background: var(--cream); border-color: #E5D9C3; }
+    .card-cream { background: var(--cream); border-color: #E3D6BC; }
     .card-hero {
       background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 100%);
       color: #fff;
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 16px;
       position: relative;
       overflow: hidden;
@@ -261,7 +253,7 @@
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(212,175,106,0.34) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(200,164,100,0.34) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -280,16 +272,16 @@
     }
     .b-sage { background: var(--sage-soft); color: var(--sage); border-color: rgba(30,107,69,.22); }
     .b-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(180,83,9,.22); }
-    .b-gold { background: var(--gold-soft); color: #8A6A28; border-color: rgba(212,175,106,.45); }
+    .b-gold { background: var(--gold-soft); color: var(--gold-dark); border-color: rgba(200,164,100,.45); }
     .b-navy { background: var(--navy-soft); color: var(--navy); border-color: rgba(27,42,74,.18); }
     .b-terra { background: var(--terra-soft); color: var(--terra); border-color: rgba(184,74,57,.25); }
-    .b-match { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--navy-deep); }
+    .b-match { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-deep); }
     .b-muted { background: #F1F5F9; color: var(--muted); border-color: #E2E8F0; }
 
     /* BUTTONS */
     .btn {
       border: none;
-      border-radius: 13px;
+      border-radius: 12px;
       padding: 10px 14px;
       min-height: 42px;
       font-family: var(--font-sans);
@@ -304,9 +296,10 @@
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.96); }
-    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12px; border-radius: 11px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12px; border-radius: 10px; }
     .btn-navy { background: var(--navy-deep); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold), #C49B4E); color: var(--navy-deep); font-weight: 700; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-deep); font-weight: 700; }
     .btn-sage { background: var(--sage); color: #fff; }
     .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180,83,9,.25); }
     .btn-terra { background: var(--terra-soft); color: var(--terra); border: 1px solid rgba(184,74,57,.25); }
@@ -322,12 +315,13 @@
       font-size: 16px;
       color: var(--text);
       background: #fff;
-      border: 1px solid #D8D1C4;
+      border: 1px solid #D5CCB8;
       border-radius: 12px;
       padding: 10px 12px;
       outline: none;
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--navy); }
+    .input.err { border-color: #DC2626; background: #FEF2F2; }
     .label { display: block; font-size: 11px; font-weight: 700; color: var(--navy); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
 
     /* CHIPS */
@@ -354,16 +348,15 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
     }
     .chip.active { background: var(--navy-deep); color: #fff; border-color: var(--navy-deep); }
-    .chip.active-gold { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); font-weight: 700; }
+    .chip.active-gold { background: var(--gold-light); color: var(--navy-deep); border-color: var(--gold); font-weight: 700; }
 
     /* SEGMENTED CONTROL */
     .segmented {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: #EBE5DA;
+      background: #EAE4D7;
       padding: 3px;
       border-radius: 14px;
       gap: 3px;
@@ -379,13 +372,13 @@
       border-radius: 11px;
       cursor: pointer;
     }
-    .seg-btn.active { background: #fff; color: var(--navy-deep); box-shadow: 0 2px 6px rgba(15,23,42,.1); }
+    .seg-btn.active { background: #fff; color: var(--navy-deep); box-shadow: 0 2px 6px rgba(15,27,51,.1); }
 
     /* SHORTCUT TILES */
     .tile {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 12px;
       text-align: left;
       cursor: pointer;
@@ -395,27 +388,13 @@
       flex-direction: column;
       gap: 5px;
       box-shadow: var(--shadow-sm);
-      min-height: 88px;
+      min-height: 86px;
     }
-    .tile:active { transform: scale(0.97); }
     .tile-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
 
-    /* =========================================================================
-       PORTAFOGLIO EVOLUTO (STILE APPLE WALLET / BOARDING PASS)
-    ========================================================================= */
-    .wallet-progress-track {
-      height: 7px;
-      background: #E8E2D6;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .wallet-progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
+    /* PORTAFOGLIO STILE APPLE WALLET / BOARDING PASS */
+    .wallet-progress-track { height: 7px; background: #E8E2D6; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .wallet-progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold-light), var(--gold)); border-radius: 999px; transition: width 0.3s ease; }
 
     .bp-card {
       position: relative;
@@ -425,86 +404,38 @@
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .bp-stripe {
-      width: 7px;
-      flex-shrink: 0;
-    }
-    .stripe-musei { background: linear-gradient(180deg, var(--gold), var(--gold-dark)); }
+    .bp-stripe { width: 7px; flex-shrink: 0; }
+    .stripe-musei { background: linear-gradient(180deg, var(--gold-light), var(--gold-dark)); }
     .stripe-trasporti { background: linear-gradient(180deg, #3B82F6, #1D4ED8); }
     .stripe-hotel { background: linear-gradient(180deg, #10B981, #047857); }
     .stripe-ristoranti { background: linear-gradient(180deg, #BE123C, #881337); }
 
-    .bp-content {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .bp-content { flex: 1; min-width: 0; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; }
     .bp-thumb {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #F8FAFC;
-      object-fit: cover;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
+      width: 48px; height: 48px; border-radius: 10px; border: 1px solid var(--border);
+      background: #F8FAFC; object-fit: cover; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer;
     }
     .pnr-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: var(--cream);
-      border: 1px dashed #D4C5A9;
-      color: var(--navy-deep);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px;
+      border-radius: 10px; background: var(--cream); border: 1px dashed #CDBB97;
+      color: var(--navy-deep); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .pnr-pill:active { transform: scale(0.96); }
-
     .dropzone {
-      border: 2px dashed #CBB994;
-      background: var(--cream);
-      border-radius: 16px;
-      padding: 18px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      border: 2px dashed #CBB994; background: var(--cream); border-radius: 14px;
+      padding: 16px 12px; text-align: center; cursor: pointer; display: block;
     }
-    .dropzone:active { background: #F1E8D4; border-color: var(--gold-dark); }
-
     .att-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: #F8FAFC;
-      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      border-radius: 12px; background: #F8FAFC; border: 1px solid var(--border);
     }
 
     /* CHECKLIST & TABLE */
     .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      min-height: 44px;
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 13px; border: 1px solid var(--border); background: #fff; cursor: pointer; min-height: 44px;
     }
     .check-row.done { background: var(--sage-soft); border-color: rgba(30,107,69,.25); }
     .check-row input[type="checkbox"] { width: 19px; height: 19px; margin: 1px 0 0; accent-color: var(--sage); flex-shrink: 0; }
@@ -512,106 +443,64 @@
 
     .pass-table { width: 100%; border-collapse: collapse; font-size: 11px; }
     .pass-table th { background: var(--navy-deep); color: #fff; text-align: left; padding: 7px 6px; font-weight: 600; }
-    .pass-table th:first-child { border-radius: 8px 0 0 0; }
-    .pass-table th:last-child { border-radius: 0 8px 0 0; }
     .pass-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
 
     /* MODALS & FULL-SCREEN TORNELLO VIEWER */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.58);
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 27, 51, 0.58);
       backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
+      display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 480px;
-      max-height: 92dvh;
-      overflow-y: auto;
-      border-radius: 24px 24px 0 0;
+      background: #fff; width: 100%; max-width: 480px; max-height: 92dvh;
+      overflow-y: auto; border-radius: 22px 22px 0 0;
       padding: 18px 16px calc(24px + var(--safe-bottom));
       box-shadow: 0 -10px 40px rgba(0,0,0,.24);
-      animation: slideUp 0.2s ease-out;
     }
     @media (min-width: 520px) {
       .modal-backdrop { align-items: center; padding: 16px; }
-      .modal-sheet { border-radius: 22px; }
+      .modal-sheet { border-radius: 20px; }
     }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
     .qr-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      background: #FFFFFF;
-      color: #0F172A;
-      display: none;
-      flex-direction: column;
-      overflow-y: auto;
+      position: fixed; inset: 0; z-index: 75;
+      background: #FFFFFF; color: #0F1B33;
+      display: none; flex-direction: column; overflow-y: auto;
     }
     .qr-overlay.open { display: flex; }
     .qr-inner {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
+      width: 100%; max-width: 480px; margin: 0 auto;
       padding: 14px 16px calc(32px + var(--safe-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      display: flex; flex-direction: column; gap: 12px;
     }
     .qr-stage {
-      background: #FFFFFF;
-      border: 2px solid #0F172A;
-      border-radius: 18px;
-      padding: 12px;
-      overflow: auto;
-      max-height: 58vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #FFFFFF; border: 2px solid #0F1B33; border-radius: 16px;
+      padding: 12px; overflow: auto; max-height: 58vh;
+      display: flex; align-items: center; justify-content: center;
       -webkit-overflow-scrolling: touch;
     }
-    .qr-stage img {
-      display: block;
-      max-width: none;
-      transition: width 0.16s ease;
-      transform-origin: center top;
-    }
+    .qr-stage img { display: block; max-width: none; transition: width 0.15s ease; }
 
     /* TOAST */
     .toast-wrap {
-      position: fixed;
-      top: 78px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 95;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 90%;
-      max-width: 390px;
-      pointer-events: none;
+      position: fixed; top: 78px; left: 50%; transform: translateX(-50%);
+      z-index: 95; display: flex; flex-direction: column; gap: 6px;
+      width: 92%; max-width: 400px; pointer-events: none;
     }
     .toast {
-      background: var(--navy-deep);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 10px 14px;
-      border-radius: 999px;
-      text-align: center;
+      background: var(--navy-deep); color: #fff; font-size: 12px; font-weight: 600;
+      padding: 10px 14px; border-radius: 999px; text-align: center;
       box-shadow: var(--shadow-md);
-      animation: fadeIn 0.18s ease-out;
     }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .toast.ok { background: var(--sage); }
+    .toast.err { background: #B91C1C; }
     .divider { height: 1px; background: var(--border); margin: 6px 0; }
-    details summary { cursor: pointer; font-weight: 700; font-size: 12px; color: var(--navy); padding: 6px 0; }
+    .code-box {
+      background: #0F1B33; color: #E6CFA0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; padding: 10px; border-radius: 10px; overflow-x: auto; white-space: pre;
+    }
   </style>
 </head>
 <body>
@@ -621,14 +510,14 @@
       <div class="hdr-top">
         <h1 class="brand-title">
           Parigi in Due
-          <span id="fb-status" class="fb-badge offline">🟠 Offline (locale)</span>
+          <button type="button" id="fb-status" class="fb-badge offline" onclick="openDiagnosticsModal()" title="Diagnostica & Stato Salvataggio">🟡 Connessione…</button>
         </h1>
-        <button type="button" id="room-pill" class="room-pill" onclick="openRoomModal()" title="Copia o cambia Codice Viaggio">
+        <button type="button" class="room-pill" onclick="openDiagnosticsModal()" title="Codice Viaggio & Diagnostica">
           🔑 <span id="room-code-lbl">PARIGI-2026</span>
         </button>
       </div>
       <div class="hdr-controls">
-        <span class="text-xs" style="color:rgba(255,255,255,.78);">Matteo &amp; Anna · 26 Dic – 1 Gen</span>
+        <span class="text-xs" style="color:rgba(255,255,255,.8);">Matteo &amp; Anna · 26 Dic – 1 Gen</span>
         <div class="user-switch" role="group" aria-label="Profilo attivo">
           <button type="button" id="sw-matteo" class="user-btn" onclick="switchUser('matteo')">Matteo</button>
           <button type="button" id="sw-anna" class="user-btn" onclick="switchUser('anna')">Anna</button>
@@ -654,7 +543,7 @@
         <span class="nav-ico">🍷</span><span>Food &amp; Drink</span>
       </button>
       <button type="button" class="nav-btn" data-tab="extra" onclick="setTab('extra')">
-        <span class="nav-ico">✨</span><span>Altro</span>
+        <span class="nav-ico">✨</span><span>Extra</span>
       </button>
     </nav>
   </div>
@@ -673,15 +562,12 @@
   <div id="toast-wrap" class="toast-wrap"></div>
 
   <!-- INPUT NASCOSTI PER CARICAMENTO RAPIDO FILE E IMPORT JSON -->
-  <input type="file" id="quick-upload-input" accept="image/*,application/pdf" multiple style="display:none" />
-  <input type="file" id="import-json-input" accept="application/json" style="display:none" />
+  <input type="file" id="quick-upload-input" accept="image/*,application/pdf,.pdf" multiple style="display:none" />
+  <input type="file" id="import-json-input" accept="application/json,.json" style="display:none" />
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getDatabase, ref, onValue, set, update, remove } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
-
+  <script>
     // =========================================================================
-    // 1. CONFIGURAZIONE FIREBASE REALTIME DATABASE
+    // 1. CONFIGURAZIONE FIREBASE REALTIME DATABASE (COMPAT SDK v10)
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyASLQDl23v69afX4Q-3JiD868fZX_xG5EU",
@@ -693,19 +579,22 @@
       appId: "1:929603395516:web:b6718257b1575814c455b9"
     };
 
-    const fbApp = initializeApp(firebaseConfig);
-    const db = getDatabase(fbApp);
+    let fbDb = null;
+    let fbErrorMsg = '';
+    try {
+      if (window.firebase && !firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      if (window.firebase) {
+        fbDb = firebase.database();
+      }
+    } catch (e) {
+      fbErrorMsg = e && e.message ? e.message : 'Errore inizializzazione Firebase';
+    }
 
     // =========================================================================
-    // 2. DATI DI BASE DEL VIAGGIO
+    // 2. DATI STATICI DEL VIAGGIO
     // =========================================================================
-    const LS = {
-      room: 'pid_fb_room_v1',
-      user: 'pid_fb_user_v1',
-      cache: 'pid_fb_cache_v1',
-      tickets: 'pid_wallet_v2_tickets'
-    };
-
     const HOTEL_ADDR = 'Appart Hôtel - Residhome Neuilly Bords de Marne, Neuilly-Plaisance';
 
     const DAYS = [
@@ -719,37 +608,37 @@
     ];
 
     const BASE_ITINERARY = [
-      { id: 's26-1', day: '2026-12-26', time: 'Sera', sort: '19:00', status: 'DA PRENOTARE', title: 'Arrivo Beauvais (BVA) → Navetta Aérobus', desc: 'A01 Porte Maillot (consigliata per RER A) o A04 La Villette; A02 sospesa. Poi RER A fino a Neuilly-Plaisance.', addr: 'Aéroport de Paris-Beauvais Tillé', ticketId: 'tk-aerobus' },
-      { id: 's26-2', day: '2026-12-26', time: 'Tarda sera', sort: '22:00', status: 'FISSATA', title: 'Check-in Residhome Neuilly Bords de Marne', desc: 'Check-in e cena leggera vicino hotel.', addr: HOTEL_ADDR, ticketId: 'tk-hotel' },
+      { id: 's26-1', day: '2026-12-26', time: '19:00', status: 'DA PRENOTARE', title: 'Arrivo Beauvais (BVA) → Navetta Aérobus', desc: 'A01 Porte Maillot (consigliata per RER A) o A04 La Villette; A02 sospesa. Poi RER A fino a Neuilly-Plaisance.', addr: 'Aéroport de Paris-Beauvais Tillé', ticketId: 'tk-aerobus' },
+      { id: 's26-2', day: '2026-12-26', time: '22:00', status: 'FISSATA', title: 'Check-in Residhome Neuilly Bords de Marne', desc: 'Check-in e cena leggera vicino hotel.', addr: HOTEL_ADDR, ticketId: 'tk-hotel' },
 
-      { id: 's27-1', day: '2026-12-27', time: '09:00–17:30', sort: '09:00', status: 'FISSATA', title: 'Reggia di Versailles', desc: 'Giornata intera confermata. Portare documenti originali di entrambi.', addr: 'Château de Versailles, Versailles', ticketId: 'tk-versailles' },
-      { id: 's27-2', day: '2026-12-27', time: 'Sera', sort: '20:30', status: 'PROMEMORIA', title: 'Prenotazione slot gratuito Notre-Dame', desc: 'Collegarsi su notredamedeparis.fr per bloccare lo slot gratuito di mar 29.', addr: 'Cathédrale Notre-Dame de Paris', ticketId: null },
+      { id: 's27-1', day: '2026-12-27', time: '09:00', status: 'FISSATA', title: 'Reggia di Versailles (09:00–17:30)', desc: 'Giornata intera confermata. Portare documenti originali di entrambi.', addr: 'Château de Versailles, Versailles', ticketId: 'tk-versailles' },
+      { id: 's27-2', day: '2026-12-27', time: '20:30', status: 'PROMEMORIA', title: 'Prenotazione slot gratuito Notre-Dame', desc: 'Collegarsi su notredamedeparis.fr per bloccare lo slot gratuito di mar 29.', addr: 'Cathédrale Notre-Dame de Paris', ticketId: null },
 
-      { id: 's28-1', day: '2026-12-28', time: '09:00–22:00', sort: '09:00', status: 'FISSATO', title: 'Disneyland Paris', desc: 'Diretto con RER A da Neuilly-Plaisance. Lunedì chiusi Orsay/Cluny.', addr: 'Disneyland Paris, Chessy', ticketId: 'tk-disney' },
+      { id: 's28-1', day: '2026-12-28', time: '09:00', status: 'FISSATO', title: 'Disneyland Paris (09:00–22:00)', desc: 'Diretto con RER A da Neuilly-Plaisance. Lunedì chiusi Orsay/Cluny.', addr: 'Disneyland Paris, Chessy', ticketId: 'tk-disney' },
 
-      { id: 's29-1', day: '2026-12-29', time: '08:45–12:00', sort: '08:45', status: 'CARTE BLANCHE', title: "Musée d'Orsay (Attivazione Carte Blanche)", desc: 'Entrée Parvis (lavori in corso), portare documento + fototessera titolare. Mostre: Bartholdi e Mary Cassatt.', addr: "Musée d'Orsay, Paris", ticketId: 'tk-cb' },
-      { id: 's29-2', day: '2026-12-29', time: '12:00–13:30', sort: '12:00', status: 'INFO', title: "Pranzo e passeggiata verso l'Île de la Cité", desc: '15–20 min a piedi lungo la Senna.', addr: 'Île de la Cité, Paris', ticketId: null },
-      { id: 's29-3', day: '2026-12-29', time: '13:30–14:30', sort: '13:30', status: 'INFO', title: 'Conciergerie', desc: 'Al posto della Sainte-Chapelle esaurita. ~13 € Matteo / 0 € Anna (under 26 UE). Histopad incluso.', addr: 'Conciergerie, Paris', ticketId: null },
-      { id: 's29-4', day: '2026-12-29', time: '14:45–15:40', sort: '14:45', status: 'GRATIS', title: 'Cattedrale di Notre-Dame', desc: 'Gratuita, aperta fino alle 19:00 (slot gratuito o fila libera).', addr: 'Cathédrale Notre-Dame de Paris', ticketId: null },
-      { id: 's29-5', day: '2026-12-29', time: '16:30–17:30', sort: '16:30', status: 'FISSATA', title: 'Vedettes du Pont Neuf', desc: 'Square du Vert-Galant, imbarco 16:00–16:10, auricolari app IT, blue hour, Torre Eiffel ~17:00.', addr: 'Vedettes du Pont Neuf, Square du Vert-Galant, Paris', ticketId: 'tk-vedettes' },
-      { id: 's29-6', day: '2026-12-29', time: '17:30+', sort: '18:00', status: 'INFO', title: 'Serata Quartiere Latino / Saint-Germain', desc: 'Cena e cocktail bar (vedi Food & Drink).', addr: 'Saint-Germain-des-Prés, Paris', ticketId: null },
+      { id: 's29-1', day: '2026-12-29', time: '08:45', status: 'CARTE BLANCHE', title: "Musée d'Orsay (Attivazione Carte Blanche)", desc: 'Entrée Parvis (lavori in corso), portare documento + fototessera titolare. Mostre: Bartholdi e Mary Cassatt.', addr: "Musée d'Orsay, Paris", ticketId: 'tk-cb' },
+      { id: 's29-2', day: '2026-12-29', time: '12:00', status: 'INFO', title: "Pranzo e passeggiata verso l'Île de la Cité", desc: '15–20 min a piedi lungo la Senna.', addr: 'Île de la Cité, Paris', ticketId: null },
+      { id: 's29-3', day: '2026-12-29', time: '13:30', status: 'INFO', title: 'Conciergerie (13:30–14:30)', desc: 'Al posto della Sainte-Chapelle esaurita. ~13 € Matteo / 0 € Anna (under 26 UE). Histopad incluso.', addr: 'Conciergerie, Paris', ticketId: null },
+      { id: 's29-4', day: '2026-12-29', time: '14:45', status: 'GRATIS', title: 'Cattedrale di Notre-Dame', desc: 'Gratuita, aperta fino alle 19:00 (slot gratuito o fila libera).', addr: 'Cathédrale Notre-Dame de Paris', ticketId: null },
+      { id: 's29-5', day: '2026-12-29', time: '16:30', status: 'FISSATA', title: 'Vedettes du Pont Neuf (16:30–17:30)', desc: 'Square du Vert-Galant, imbarco 16:00–16:10, auricolari app IT, blue hour, Torre Eiffel ~17:00.', addr: 'Vedettes du Pont Neuf, Square du Vert-Galant, Paris', ticketId: 'tk-vedettes' },
+      { id: 's29-6', day: '2026-12-29', time: '18:00', status: 'INFO', title: 'Serata Quartiere Latino / Saint-Germain', desc: 'Cena e cocktail bar (vedi Food & Drink).', addr: 'Saint-Germain-des-Prés, Paris', ticketId: null },
 
-      { id: 's30-1', day: '2026-12-30', time: '10:30–11:30', sort: '10:30', status: 'FISSATA', title: 'Catacombe di Parigi', desc: 'Arrivo ~10:15, QR offline nel Portafoglio, ID originali, strato caldo.', addr: '1 Avenue du Colonel Henri Rol-Tanguy, Paris', ticketId: 'tk-catacombe' },
-      { id: 's30-2', day: '2026-12-30', time: '11:45–13:15', sort: '11:45', status: 'INFO', title: 'Pranzo e risalita verso il centro', desc: 'Opz. Musée du Luxembourg (Warhol incluso Pass+).', addr: 'Musée du Luxembourg, Paris', ticketId: null },
-      { id: 's30-3', day: '2026-12-30', time: '13:30–15:00', sort: '13:30', status: 'CARTE BLANCHE', title: "Musée de l'Orangerie", desc: 'Fila prioritaria Carte Blanche, Ninfee di Monet (spostata dopo pranzo per le Catacombe).', addr: "Musée de l'Orangerie, Paris", ticketId: 'tk-cb' },
-      { id: 's30-4', day: '2026-12-30', time: '15:00–16:00', sort: '15:00', status: 'GRATIS', title: 'Tuileries (Mercatino Natale) & Piramide Louvre', desc: 'Mercatino gratuito + Cour Napoléon esterno.', addr: 'Jardin des Tuileries, Paris', ticketId: null },
-      { id: 's30-5', day: '2026-12-30', time: '16:15–17:15', sort: '16:15', status: 'GRATIS', title: 'Petit Palais', desc: 'Gratuito fino alle 18:00. Alternative: Cluny (Pass+) o Invalides.', addr: 'Petit Palais, Paris', ticketId: null },
-      { id: 's30-6', day: '2026-12-30', time: '17:30–21:30', sort: '17:30', status: 'PASS+', title: 'Grand Palais serale con Pass+', desc: 'Mika Ninagawa (Rotonde Clarence Dillon fino 20:00), Girls. (3 Av. Eisenhower fino 19:30), Cezanne et nous (Square Jean Perrin fino 22:00). Opz. extra des Glaces 20:00–02:00 (39 €, guanti obblig.).', addr: 'Grand Palais, Paris', ticketId: 'tk-gp' },
+      { id: 's30-1', day: '2026-12-30', time: '10:30', status: 'FISSATA', title: 'Catacombe di Parigi (10:30–11:30)', desc: 'Arrivo ~10:15, QR offline nel Portafoglio, ID originali, strato caldo.', addr: '1 Avenue du Colonel Henri Rol-Tanguy, Paris', ticketId: 'tk-catacombe' },
+      { id: 's30-2', day: '2026-12-30', time: '11:45', status: 'INFO', title: 'Pranzo e risalita verso il centro', desc: 'Opz. Musée du Luxembourg (Warhol incluso Pass+).', addr: 'Musée du Luxembourg, Paris', ticketId: null },
+      { id: 's30-3', day: '2026-12-30', time: '13:30', status: 'CARTE BLANCHE', title: "Musée de l'Orangerie (13:30–15:00)", desc: 'Fila prioritaria Carte Blanche, Ninfee di Monet (spostata dopo pranzo per le Catacombe).', addr: "Musée de l'Orangerie, Paris", ticketId: 'tk-cb' },
+      { id: 's30-4', day: '2026-12-30', time: '15:00', status: 'GRATIS', title: 'Tuileries (Mercatino Natale) & Piramide Louvre', desc: 'Mercatino gratuito + Cour Napoléon esterno.', addr: 'Jardin des Tuileries, Paris', ticketId: null },
+      { id: 's30-5', day: '2026-12-30', time: '16:15', status: 'GRATIS', title: 'Petit Palais', desc: 'Gratuito fino alle 18:00. Alternative: Cluny (Pass+) o Invalides.', addr: 'Petit Palais, Paris', ticketId: null },
+      { id: 's30-6', day: '2026-12-30', time: '17:30', status: 'PASS+', title: 'Grand Palais serale con Pass+ (fino 22:00)', desc: 'Mika Ninagawa (Rotonde Clarence Dillon fino 20:00), Girls. (3 Av. Eisenhower fino 19:30), Cezanne et nous (Square Jean Perrin fino 22:00). Opz. extra des Glaces 20:00–02:00 (39 €, guanti obblig.).', addr: 'Grand Palais, Paris', ticketId: 'tk-gp' },
 
-      { id: 's31-1', day: '2026-12-31', time: '09:00–11:00', sort: '09:00', status: 'CHIUSURA ANT.', title: 'Torre Eiffel (scale)', desc: 'Chiude alle 19:00, biglietti scale alle casse sul posto.', addr: 'Tour Eiffel, Paris', ticketId: null },
-      { id: 's31-2', day: '2026-12-31', time: '11:15–12:15', sort: '11:15', status: 'GRATIS', title: 'Trocadéro', desc: "Vista gratuita + opz. Cité de l'architecture (Pass+).", addr: 'Place du Trocadéro, Paris', ticketId: null },
-      { id: 's31-3', day: '2026-12-31', time: 'Entro 13:30–14:00', sort: '13:30', status: 'CHIUSURA ANT.', title: 'Arco di Trionfo', desc: 'Chiude alle 16:00 (ultimo ingresso 15:15). ~16 € Matteo / 0 € Anna.', addr: 'Arc de Triomphe, Paris', ticketId: null },
-      { id: 's31-4', day: '2026-12-31', time: '15:00–16:00', sort: '15:00', status: 'GRATIS', title: 'Galeries Lafayette Haussmann', desc: 'Cupola natalizia e terrazza panoramica gratis.', addr: 'Galeries Lafayette Haussmann, Paris', ticketId: null },
-      { id: 's31-5', day: '2026-12-31', time: '16:30–17:30', sort: '16:30', status: 'GRATIS', title: 'Montmartre & Sacro Cuore', desc: 'Gratis fino alle 22:30.', addr: 'Sacré-Cœur, Montmartre, Paris', ticketId: null },
-      { id: 's31-6', day: '2026-12-31', time: 'Entro 20:00–20:30', sort: '20:00', status: 'DA PRENOTARE', title: 'Cena Capodanno Arco / Ternes', desc: 'Via laterale o Ternes prima dei blocchi. Segna il ristorante in Food & Drink.', addr: 'Avenue des Ternes, Paris', ticketId: null },
-      { id: 's31-7', day: '2026-12-31', time: '23:50–00:20', sort: '23:50', status: 'GRATIS', title: 'Veglione Champs-Élysées', desc: 'Video-mapping 23:50, fuochi mezzanotte. No vetro/alcolici. RATP gratis 17:00–12:00 del 1° gen.', addr: 'Avenue des Champs-Élysées, Paris', ticketId: null },
+      { id: 's31-1', day: '2026-12-31', time: '09:00', status: 'CHIUSURA ANT.', title: 'Torre Eiffel (scale · chiude 19:00)', desc: 'Biglietti scale alle casse sul posto.', addr: 'Tour Eiffel, Paris', ticketId: null },
+      { id: 's31-2', day: '2026-12-31', time: '11:15', status: 'GRATIS', title: 'Trocadéro', desc: "Vista gratuita + opz. Cité de l'architecture (Pass+).", addr: 'Place du Trocadéro, Paris', ticketId: null },
+      { id: 's31-3', day: '2026-12-31', time: '13:30', status: 'CHIUSURA ANT.', title: 'Arco di Trionfo (chiude 16:00)', desc: 'Ultimo ingresso 15:15. ~16 € Matteo / 0 € Anna.', addr: 'Arc de Triomphe, Paris', ticketId: null },
+      { id: 's31-4', day: '2026-12-31', time: '15:00', status: 'GRATIS', title: 'Galeries Lafayette Haussmann', desc: 'Cupola natalizia e terrazza panoramica gratis.', addr: 'Galeries Lafayette Haussmann, Paris', ticketId: null },
+      { id: 's31-5', day: '2026-12-31', time: '16:30', status: 'GRATIS', title: 'Montmartre & Sacro Cuore', desc: 'Gratis fino alle 22:30.', addr: 'Sacré-Cœur, Montmartre, Paris', ticketId: null },
+      { id: 's31-6', day: '2026-12-31', time: '20:00', status: 'DA PRENOTARE', title: 'Cena Capodanno Arco / Ternes', desc: 'Via laterale o Ternes prima dei blocchi. Segna il ristorante in Food & Drink.', addr: 'Avenue des Ternes, Paris', ticketId: null },
+      { id: 's31-7', day: '2026-12-31', time: '23:50', status: 'GRATIS', title: 'Veglione Champs-Élysées', desc: 'Video-mapping 23:50, fuochi mezzanotte. No vetro/alcolici. RATP gratis 17:00–12:00 del 1° gen.', addr: 'Avenue des Champs-Élysées, Paris', ticketId: null },
 
-      { id: 's01-1', day: '2027-01-01', time: 'Mattina', sort: '09:30', status: 'GRATIS', title: 'Mezzi RATP gratuiti → Aérobus BVA', desc: 'Gratis fino alle 12:00 verso A01 Porte Maillot o A04 Villette. Partire almeno 3h30 prima del volo per Beauvais Tillé (BVA).', addr: 'Porte Maillot, Paris', ticketId: 'tk-aerobus' }
+      { id: 's01-1', day: '2027-01-01', time: '09:30', status: 'GRATIS', title: 'Mezzi RATP gratuiti → Aérobus BVA', desc: 'Gratis fino alle 12:00 verso A01 Porte Maillot o A04 Villette. Partire almeno 3h30 prima del volo per Beauvais Tillé (BVA).', addr: 'Porte Maillot, Paris', ticketId: 'tk-aerobus' }
     ];
 
     const BASE_RESTAURANTS = [
@@ -782,74 +671,77 @@
       { id: 'tres-particulier', name: 'Le Très Particulier', cat: 'Cocktail Bar', addr: '23 Av. Junot Pavillon D, Montmartre, Paris', price: '€€€', rule: 'Prenotazione consigliata · dress code curato' }
     ];
 
-    const BASE_CHECK_BOOKINGS = [
-      { id: 'bk-hotel', text: 'Hotel Residhome Neuilly', sub: '26 dic – 1° gen', def: true },
-      { id: 'bk-versailles', text: 'Reggia di Versailles', sub: 'Dom 27 dic · 09:00', def: true },
-      { id: 'bk-disney', text: 'Disneyland Paris', sub: 'Lun 28 dic · 09:00', def: true },
-      { id: 'bk-cb', text: 'Carte Blanche Duo Jeunes', sub: 'Orsay + Orangerie', def: true },
-      { id: 'bk-gp', text: 'Pass GrandPalais+ Jeune Duo', sub: 'Mostre 29–31 dic', def: true },
-      { id: 'bk-vedettes', text: 'Vedettes du Pont Neuf', sub: 'Mar 29 dic · 16:30', def: true },
-      { id: 'bk-catacombe', text: 'Catacombe di Parigi', sub: 'Mer 30 dic · 10:30', def: true },
-      { id: 'bk-aerobus', text: 'Aérobus A/R (Beauvais)', sub: 'A01 Porte Maillot o A04 Villette', def: false },
-      { id: 'bk-cena31', text: 'Cena 31 dicembre', sub: 'Arco di Trionfo / Ternes', def: false },
-      { id: 'bk-notredame', text: 'Slot gratuito Notre-Dame', sub: '27–28 dic su notredamedeparis.fr', def: false },
-      { id: 'bk-glaces', text: 'Opz. Grand Palais des Glaces', sub: '30 dic 20:00–02:00 (39 €)', def: false }
+    const BASE_CHECKLIST = [
+      { id: 'bk-hotel', group: 'bookings', text: 'Hotel Residhome Neuilly', sub: '26 dic – 1° gen', done: true },
+      { id: 'bk-versailles', group: 'bookings', text: 'Reggia di Versailles', sub: 'Dom 27 dic · 09:00', done: true },
+      { id: 'bk-disney', group: 'bookings', text: 'Disneyland Paris', sub: 'Lun 28 dic · 09:00', done: true },
+      { id: 'bk-cb', group: 'bookings', text: 'Carte Blanche Duo Jeunes', sub: 'Orsay + Orangerie', done: true },
+      { id: 'bk-gp', group: 'bookings', text: 'Pass GrandPalais+ Jeune Duo', sub: 'Mostre 29–31 dic', done: true },
+      { id: 'bk-vedettes', group: 'bookings', text: 'Vedettes du Pont Neuf', sub: 'Mar 29 dic · 16:30', done: true },
+      { id: 'bk-catacombe', group: 'bookings', text: 'Catacombe di Parigi', sub: 'Mer 30 dic · 10:30', done: true },
+      { id: 'bk-aerobus', group: 'bookings', text: 'Aérobus A/R (Beauvais)', sub: 'A01 Porte Maillot o A04 Villette', done: false },
+      { id: 'bk-cena31', group: 'bookings', text: 'Cena 31 dicembre', sub: 'Arco di Trionfo / Ternes', done: false },
+      { id: 'bk-notredame', group: 'bookings', text: 'Slot gratuito Notre-Dame', sub: '27–28 dic su notredamedeparis.fr', done: false },
+      { id: 'bk-glaces', group: 'bookings', text: 'Opz. Grand Palais des Glaces', sub: '30 dic 20:00–02:00 (39 €)', done: false },
+      { id: 'pk-id', group: 'packing', text: 'Documenti originali entrambi', sub: 'Obbligatori per under 26 UE, pass e Catacombe', done: false },
+      { id: 'pk-foto', group: 'packing', text: 'Fototessera titolare (Carte Blanche)', sub: 'Precauzione sportello Orsay', done: false },
+      { id: 'pk-qr', group: 'packing', text: 'QR/PDF offline nel Portafoglio', sub: 'Pass+, Catacombe, Vedettes', done: false },
+      { id: 'pk-audio', group: 'packing', text: 'Auricolari + Powerbank', sub: 'App crociera IT + audioguida Grand Palais', done: false },
+      { id: 'pk-freddo', group: 'packing', text: 'Guanti / Sciarpa / Cappello', sub: 'Senna e obbligatori sul ghiaccio', done: false },
+      { id: 'pk-scarpe', group: 'packing', text: 'Scarpe comode + ombrello', sub: 'Camminate tra musei e parchi', done: false },
+      { id: 'pk-novetro', group: 'packing', text: 'No vetro/alcolici il 31 dic', sub: 'Varchi sicurezza Champs-Élysées', done: false }
     ];
 
-    const BASE_CHECK_PACKING = [
-      { id: 'pk-id', text: 'Documenti originali entrambi', sub: 'Obbligatori per under 26 UE, pass e Catacombe', def: false },
-      { id: 'pk-foto', text: 'Fototessera titolare (Carte Blanche)', sub: 'Precauzione sportello Orsay', def: false },
-      { id: 'pk-qr', text: 'QR/PDF offline nel Portafoglio', sub: 'Pass+, Catacombe, Vedettes', def: false },
-      { id: 'pk-audio', text: 'Auricolari + Powerbank', sub: 'App crociera IT + audioguida Grand Palais', def: false },
-      { id: 'pk-freddo', text: 'Guanti / Sciarpa / Cappello', sub: 'Senna e obbligatori sul ghiaccio', def: false },
-      { id: 'pk-scarpe', text: 'Scarpe comode + ombrello', sub: 'Camminate tra musei e parchi', def: false },
-      { id: 'pk-novetro', text: 'No vetro/alcolici il 31 dic', sub: 'Varchi sicurezza Champs-Élysées', def: false }
-    ];
-
-    // 8 SLOT PRE-CARICATI PORTAFOGLIO
-    function defaultTickets() {
+    function getSeedTickets() {
+      const now = Date.now();
       return [
-        { id: 'tk-hotel', title: 'Residhome Neuilly Bords de Marne', cat: 'Hotel', owner: 'Entrambi', day: '2026-12-26', time: '26 dic – 1 gen', sortTime: '22:00', addr: HOTEL_ADDR, code: '', link: '', notes: 'Neuilly-Plaisance · RER A', attachments: [] },
-        { id: 'tk-aerobus', title: 'Navetta Aérobus Beauvais A/R', cat: 'Trasporti', owner: 'Entrambi', day: '2026-12-26', time: '26 dic & 1 gen', sortTime: '19:00', addr: 'Porte Maillot, Paris', code: '', link: 'https://www.aerobus.fr', notes: 'A01 Porte Maillot / A04 La Villette (A02 sospesa)', attachments: [] },
-        { id: 'tk-versailles', title: 'Reggia di Versailles', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-27', time: 'Dom 27 dic · 09:00', sortTime: '09:00', addr: 'Château de Versailles, Versailles', code: '', link: '', notes: 'Portare documenti originali (Anna under 26 UE)', attachments: [] },
-        { id: 'tk-disney', title: 'Disneyland Paris', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-28', time: 'Lun 28 dic · 09:00', sortTime: '09:00', addr: 'Disneyland Paris, Chessy', code: '', link: '', notes: 'RER A diretta da Neuilly-Plaisance', attachments: [] },
-        { id: 'tk-cb', title: 'Carte Blanche Duo Jeunes', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-29', time: 'Mar 29 dic · 08:45', sortTime: '08:45', addr: "Musée d'Orsay, Entrée Parvis, Paris", code: '', link: '', notes: 'Entrée Parvis Orsay · portare ID + fototessera titolare', attachments: [] },
-        { id: 'tk-vedettes', title: 'Vedettes du Pont Neuf', cat: 'Ristoranti', owner: 'Entrambi', day: '2026-12-29', time: 'Mar 29 dic · 16:30', sortTime: '16:30', addr: 'Square du Vert-Galant, Paris', code: '', link: '', notes: 'Square du Vert-Galant · imbarco 16:00, app audio IT + auricolari', attachments: [] },
-        { id: 'tk-catacombe', title: 'Catacombe di Parigi', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-30', time: 'Mer 30 dic · 10:30', sortTime: '10:30', addr: '1 Avenue du Colonel Henri Rol-Tanguy, Paris', code: '', link: '', notes: 'Arriva alle 10:15 · Documenti originali + capo caldo', attachments: [] },
-        { id: 'tk-gp', title: 'Pass GrandPalais+ Jeune Duo', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-30', time: 'Mer 30 dic · 17:30', sortTime: '17:30', addr: 'Grand Palais, Paris', code: '', link: '', notes: 'PDF/QR + ID originali entrambi (18–30 anni)', attachments: [] }
+        { id: 'tk-hotel', title: 'Residhome Neuilly Bords de Marne', category: 'Hotel', status: 'missing', owner: 'Entrambi', day: '2026-12-26', time: '22:00', pnr: '', location: HOTEL_ADDR, url: '', notes: 'Neuilly-Plaisance · RER A', attachments: [], updatedAt: now },
+        { id: 'tk-aerobus', title: 'Navetta Aérobus Beauvais A/R', category: 'Trasporti', status: 'missing', owner: 'Entrambi', day: '2026-12-26', time: '19:00', pnr: '', location: 'Porte Maillot, Paris', url: 'https://www.aerobus.fr', notes: 'A01 Porte Maillot / A04 La Villette (A02 sospesa)', attachments: [], updatedAt: now },
+        { id: 'tk-versailles', title: 'Reggia di Versailles', category: 'Musei & Pass', status: 'missing', owner: 'Entrambi', day: '2026-12-27', time: '09:00', pnr: '', location: 'Château de Versailles, Versailles', url: '', notes: 'Portare documenti originali (Anna under 26 UE)', attachments: [], updatedAt: now },
+        { id: 'tk-disney', title: 'Disneyland Paris', category: 'Musei & Pass', status: 'missing', owner: 'Entrambi', day: '2026-12-28', time: '09:00', pnr: '', location: 'Disneyland Paris, Chessy', url: '', notes: 'RER A diretta da Neuilly-Plaisance', attachments: [], updatedAt: now },
+        { id: 'tk-cb', title: 'Carte Blanche Duo Jeunes', category: 'Musei & Pass', status: 'missing', owner: 'Entrambi', day: '2026-12-29', time: '08:45', pnr: '', location: "Musée d'Orsay, Entrée Parvis, Paris", url: '', notes: 'Entrée Parvis Orsay · portare ID + fototessera titolare', attachments: [], updatedAt: now },
+        { id: 'tk-vedettes', title: 'Vedettes du Pont Neuf', category: 'Ristoranti', status: 'missing', owner: 'Entrambi', day: '2026-12-29', time: '16:30', pnr: '', location: 'Square du Vert-Galant, Paris', url: '', notes: 'Imbarco 16:00 · app audio IT + auricolari', attachments: [], updatedAt: now },
+        { id: 'tk-catacombe', title: 'Catacombe di Parigi', category: 'Musei & Pass', status: 'missing', owner: 'Entrambi', day: '2026-12-30', time: '10:30', pnr: '', location: '1 Avenue du Colonel Henri Rol-Tanguy, Paris', url: '', notes: 'Arriva alle 10:15 · Documenti originali + capo caldo', attachments: [], updatedAt: now },
+        { id: 'tk-gp', title: 'Pass GrandPalais+ Jeune Duo', category: 'Musei & Pass', status: 'missing', owner: 'Entrambi', day: '2026-12-30', time: '17:30', pnr: '', location: 'Grand Palais, Paris', url: '', notes: 'PDF/QR + ID originali entrambi (18–30 anni)', attachments: [], updatedAt: now }
       ];
     }
 
-    function defaultRoomData() {
-      const checklist = {};
-      BASE_CHECK_BOOKINGS.forEach(c => { checklist[c.id] = c.def; });
-      BASE_CHECK_PACKING.forEach(c => { checklist[c.id] = c.def; });
-      return {
-        checklist,
-        customChecklist: {},
-        expenses: {
-          'exp-cb': { desc: 'Carte Blanche Duo Jeunes', amount: 40, pagatoDa: 'Matteo', category: 'Musei', date: '2026-12-18', ts: 1 },
-          'exp-gp': { desc: 'Pass GrandPalais+ Jeune Duo', amount: 49, pagatoDa: 'Matteo', category: 'Musei', date: '2026-12-19', ts: 2 },
-          'exp-ved': { desc: 'Vedettes du Pont Neuf (x2)', amount: 30, pagatoDa: 'Anna', category: 'Musei', date: '2026-12-22', ts: 3 }
-        },
-        restaurants: {},
-        itineraryDone: {},
-        customStops: {},
-        gps: {}
-      };
-    }
-
     // =========================================================================
-    // 3. STATO LOCALE & HELPER
+    // 3. HELPER & SANITIZZAZIONE
     // =========================================================================
     function sanitizeRoom(r) {
-      const clean = String(r || '').trim().toUpperCase().replace(/[.#$\[\]\/\s]/g, '');
+      const clean = String(r || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       return clean || 'PARIGI-2026';
     }
-    function lsGet(k, fb = null) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } }
-    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
-    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function mapsUrl(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+    function sanitizeForFirebase(obj) {
+      return JSON.parse(JSON.stringify(obj, (k, v) => (v === undefined || (typeof v === 'number' && isNaN(v))) ? null : v));
+    }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function mapsUrl(q) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q || 'Paris');
+    }
+    function lsGet(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+
+    function toast(msg, type) {
+      const w = document.getElementById('toast-wrap');
+      const d = document.createElement('div');
+      d.className = 'toast' + (type ? ' ' + type : '');
+      d.textContent = msg;
+      w.appendChild(d);
+      setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity .25s'; setTimeout(() => d.remove(), 260); }, 2800);
+    }
+
+    function copyText(txt, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(msg || 'Copiato!', 'ok'); } catch (e) { toast('Copia non riuscita', 'err'); }
+      ta.remove();
+    }
+
     function haversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
       const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
@@ -859,263 +751,402 @@
       if (!ts) return '';
       const m = Math.floor((Date.now() - ts) / 60000);
       if (m < 1) return 'adesso';
-      if (m < 60) return `${m} min fa`;
-      return `${Math.floor(m / 60)} h fa`;
-    }
-    function toast(msg) {
-      const w = document.getElementById('toast-wrap');
-      const d = document.createElement('div');
-      d.className = 'toast';
-      d.textContent = msg;
-      w.appendChild(d);
-      setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity .25s'; setTimeout(() => d.remove(), 250); }, 2600);
-    }
-    function copyText(txt, msg = 'Copiato!') {
-      const ta = document.createElement('textarea');
-      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); toast(msg); } catch { toast('Copia non riuscita'); }
-      ta.remove();
+      if (m < 60) return m + ' min fa';
+      return Math.floor(m / 60) + ' h fa';
     }
 
-    const state = {
+    // =========================================================================
+    // 4. STATO VIAGGIO (LOCAL-FIRST + NORMALIZZAZIONE DIFENSIVA FIREBASE)
+    // =========================================================================
+    function createDefaultTripState() {
+      return {
+        updatedAt: 0,
+        customEvents: [],
+        eventOverrides: {}, // { [id]: { done, title, time, desc, deleted } }
+        checklist: BASE_CHECKLIST.map(c => ({ ...c })),
+        expenses: [
+          { id: 'exp-cb', desc: 'Carte Blanche Duo Jeunes', amount: 40, pagatoDa: 'Matteo', category: 'Musei', date: '2026-12-18', ts: 1 },
+          { id: 'exp-gp', desc: 'Pass GrandPalais+ Jeune Duo', amount: 49, pagatoDa: 'Matteo', category: 'Musei', date: '2026-12-19', ts: 2 },
+          { id: 'exp-ved', desc: 'Vedettes du Pont Neuf (x2)', amount: 30, pagatoDa: 'Anna', category: 'Musei', date: '2026-12-22', ts: 3 }
+        ],
+        restaurantVotes: {},   // { [restId]: { matteo: bool, anna: bool } }
+        restaurantBooked: {},  // { [restId]: { day, time, note } }
+        gps: {},               // { matteo: {...}, anna: {...} }
+        passNotes: { cb: '', gp: '' }
+      };
+    }
+
+    function normalizeTripState(raw) {
+      const def = createDefaultTripState();
+      if (!raw || typeof raw !== 'object') return def;
+      return {
+        updatedAt: Number(raw.updatedAt) || 0,
+        customEvents: Array.isArray(raw.customEvents) ? raw.customEvents.filter(Boolean) : [],
+        eventOverrides: (raw.eventOverrides && typeof raw.eventOverrides === 'object') ? raw.eventOverrides : {},
+        checklist: Array.isArray(raw.checklist) && raw.checklist.length ? raw.checklist.filter(Boolean) : def.checklist,
+        expenses: Array.isArray(raw.expenses) ? raw.expenses.filter(Boolean) : (raw.expenses === null ? [] : def.expenses),
+        restaurantVotes: (raw.restaurantVotes && typeof raw.restaurantVotes === 'object') ? raw.restaurantVotes : {},
+        restaurantBooked: (raw.restaurantBooked && typeof raw.restaurantBooked === 'object') ? raw.restaurantBooked : {},
+        gps: (raw.gps && typeof raw.gps === 'object') ? raw.gps : {},
+        passNotes: (raw.passNotes && typeof raw.passNotes === 'object') ? { cb: raw.passNotes.cb || '', gp: raw.passNotes.gp || '' } : { cb: '', gp: '' }
+      };
+    }
+
+    const ui = {
       tab: 'home',
       day: '2026-12-26',
       extraSub: 'pass',
       foodFilter: 'Tutti',
       walletCat: 'Tutti',
       walletOwner: 'Tutti',
-      user: lsGet(LS.user, 'matteo') === 'anna' ? 'anna' : 'matteo',
-      roomId: sanitizeRoom(lsGet(LS.room, 'PARIGI-2026')),
-      connected: false,
-      data: defaultRoomData(),
-      tickets: defaultTickets(),
-      lastLocalWrite: 0
+      user: lsGet('parigi_user_v3', 'matteo') === 'anna' ? 'anna' : 'matteo',
+      roomId: sanitizeRoom(lsGet('parigi_room_v3', 'PARIGI-2026')),
+      fbStatus: 'offline', // 'live' | 'offline' | 'error'
+      fbError: fbErrorMsg || '',
+      isLocalWriting: false
     };
 
-    try {
-      const c = lsGet(LS.cache);
-      if (c) state.data = mergeRoomData(JSON.parse(c));
-      const tk = lsGet(LS.tickets);
-      if (tk) state.tickets = JSON.parse(tk);
-    } catch {}
+    let tripState = createDefaultTripState();
+    let walletTickets = [];
 
-    function mergeRoomData(raw) {
-      const base = defaultRoomData();
-      if (!raw || typeof raw !== 'object') return base;
-      return {
-        checklist: { ...base.checklist, ...(raw.checklist || {}) },
-        customChecklist: raw.customChecklist || {},
-        expenses: raw.expenses !== undefined ? (raw.expenses || {}) : base.expenses,
-        restaurants: raw.restaurants || {},
-        itineraryDone: raw.itineraryDone || {},
-        customStops: raw.customStops || {},
-        gps: raw.gps || {}
-      };
+    function tripStorageKey(room) { return 'parigi_trip_state_v3_' + sanitizeRoom(room); }
+
+    function loadLocalTripState(room) {
+      try {
+        const raw = lsGet(tripStorageKey(room), null);
+        if (raw) return normalizeTripState(JSON.parse(raw));
+      } catch (e) {}
+      return createDefaultTripState();
     }
 
-    function saveCache() { lsSet(LS.cache, JSON.stringify(state.data)); }
-    function saveTicketsLocal() { lsSet(LS.tickets, JSON.stringify(state.tickets)); }
+    let fbSyncTimer = null;
+    function commitTripState(toastMsg) {
+      tripState.updatedAt = Date.now();
+      ui.isLocalWriting = true;
 
-    // =========================================================================
-    // 4. FIREBASE REALTIME LISTENERS
-    // =========================================================================
-    let unsubRoom = null;
-    let firstSnapshot = true;
+      // 1. Salvataggio locale sincrono IMMEDIATO (Local-First)
+      const clean = sanitizeForFirebase(tripState);
+      lsSet(tripStorageKey(ui.roomId), JSON.stringify(clean));
 
-    onValue(ref(db, '.info/connected'), (snap) => {
-      state.connected = !!snap.val();
-      const el = document.getElementById('fb-status');
-      if (el) {
-        el.textContent = state.connected ? '🟢 Live' : '🟠 Offline (locale)';
-        el.className = 'fb-badge ' + (state.connected ? 'live' : 'offline');
+      // 2. Aggiornamento UI immediato
+      render();
+      if (toastMsg) toast(toastMsg, 'ok');
+
+      // 3. Invio a Firebase RTDB con gestione errori esplicita
+      if (fbDb) {
+        clearTimeout(fbSyncTimer);
+        fbSyncTimer = setTimeout(() => {
+          fbDb.ref('rooms/' + ui.roomId).set(clean)
+            .then(() => {
+              ui.fbError = '';
+              setTimeout(() => { ui.isLocalWriting = false; }, 600);
+            })
+            .catch(err => {
+              ui.isLocalWriting = false;
+              ui.fbStatus = 'error';
+              ui.fbError = (err && (err.code || err.message)) ? (err.code || err.message) : 'Errore scrittura Firebase';
+              updateStatusBadge();
+              toast('⚠️ Salvato in locale, errore sync cloud: ' + ui.fbError, 'err');
+            });
+        }, 120);
+      } else {
+        ui.isLocalWriting = false;
       }
-    });
+    }
 
-    function subscribeRoom(roomId) {
-      if (unsubRoom) { unsubRoom(); unsubRoom = null; }
-      firstSnapshot = true;
-      state.roomId = sanitizeRoom(roomId);
-      lsSet(LS.room, state.roomId);
+    // Listener Firebase
+    let currentRoomRef = null;
+    let firstRoomLoad = true;
+
+    function updateStatusBadge() {
+      const el = document.getElementById('fb-status');
+      if (!el) return;
+      if (ui.fbStatus === 'error') {
+        el.textContent = '🔴 Errore Sync';
+        el.className = 'fb-badge error';
+      } else if (ui.fbStatus === 'live') {
+        el.textContent = '🟢 Live';
+        el.className = 'fb-badge live';
+      } else {
+        el.textContent = '🟡 Offline';
+        el.className = 'fb-badge offline';
+      }
+    }
+
+    function connectFirebaseRoom(roomId) {
+      if (currentRoomRef) { currentRoomRef.off(); currentRoomRef = null; }
+      ui.roomId = sanitizeRoom(roomId);
+      lsSet('parigi_room_v3', ui.roomId);
       const lbl = document.getElementById('room-code-lbl');
-      if (lbl) lbl.textContent = state.roomId;
+      if (lbl) lbl.textContent = ui.roomId;
 
-      const roomRef = ref(db, 'rooms/' + state.roomId);
-      unsubRoom = onValue(roomRef, (snapshot) => {
-        const val = snapshot.val();
+      tripState = loadLocalTripState(ui.roomId);
+      firstRoomLoad = true;
+      render();
+
+      if (!fbDb) {
+        ui.fbStatus = 'offline';
+        updateStatusBadge();
+        return;
+      }
+
+      fbDb.ref('.info/connected').off();
+      fbDb.ref('.info/connected').on('value', snap => {
+        if (ui.fbStatus !== 'error') {
+          ui.fbStatus = snap.val() ? 'live' : 'offline';
+          updateStatusBadge();
+        }
+      });
+
+      currentRoomRef = fbDb.ref('rooms/' + ui.roomId);
+      currentRoomRef.on('value', snap => {
+        if (ui.isLocalWriting) return;
+        const val = snap.val();
         if (!val) {
-          state.lastLocalWrite = Date.now();
-          set(roomRef, state.data).catch(() => {});
+          // Stanza nuova su Firebase: carica lo stato locale
+          const clean = sanitizeForFirebase(tripState);
+          currentRoomRef.set(clean).catch(() => {});
         } else {
-          state.data = mergeRoomData(val);
-          saveCache();
-          if (!firstSnapshot && Date.now() - state.lastLocalWrite > 900) {
-            toast('🔄 Aggiornato in tempo reale');
+          const remote = normalizeTripState(val);
+          // Protezione anti-sovrascrittura tramite timestamp
+          if (remote.updatedAt >= tripState.updatedAt || firstRoomLoad) {
+            tripState = remote;
+            lsSet(tripStorageKey(ui.roomId), JSON.stringify(sanitizeForFirebase(tripState)));
+            if (!firstRoomLoad) toast('🔄 Aggiornato in tempo reale');
+            render();
           }
         }
-        firstSnapshot = false;
-        render();
-      }, () => {
-        const st = document.getElementById('fb-status');
-        if (st) { st.textContent = '🟠 Offline (locale)'; st.className = 'fb-badge offline'; }
+        firstRoomLoad = false;
+        ui.fbStatus = 'live';
+        ui.fbError = '';
+        updateStatusBadge();
+      }, err => {
+        ui.fbStatus = 'error';
+        ui.fbError = (err && (err.code || err.message)) ? (err.code || err.message) : 'PERMISSION_DENIED';
+        updateStatusBadge();
       });
     }
 
-    function fbSet(path, value) {
-      state.lastLocalWrite = Date.now();
-      saveCache();
-      set(ref(db, `rooms/${state.roomId}/${path}`), value).catch(() => {});
-    }
-    function fbUpdate(path, patch) {
-      state.lastLocalWrite = Date.now();
-      saveCache();
-      update(ref(db, `rooms/${state.roomId}/${path}`), patch).catch(() => {});
-    }
-    function fbRemove(path) {
-      state.lastLocalWrite = Date.now();
-      saveCache();
-      remove(ref(db, `rooms/${state.roomId}/${path}`)).catch(() => {});
-    }
+    // =========================================================================
+    // 5. WALLET STORE (IndexedDB v3 + Fallback garantito su localStorage)
+    // =========================================================================
+    const WalletStore = {
+      dbName: 'ParigiWalletDB_v3',
+      storeName: 'tickets',
+      db: null,
+      mode: 'idb', // 'idb' | 'fallback'
+      error: '',
 
-    // =========================================================================
-    // 5. INDEXEDDB MULTI-ALLEGATO (PRIVACY-FIRST, SOLO LOCALE)
-    // =========================================================================
-    let idbRef = null;
-    function openIDB() {
-      return new Promise(resolve => {
-        if (idbRef) return resolve(idbRef);
-        if (!window.indexedDB) return resolve(null);
+      init() {
+        return new Promise(resolve => {
+          if (!window.indexedDB) {
+            this.mode = 'fallback';
+            this.error = 'IndexedDB non supportato';
+            return resolve(false);
+          }
+          try {
+            const req = indexedDB.open(this.dbName, 1);
+            req.onupgradeneeded = e => {
+              const d = e.target.result;
+              if (!d.objectStoreNames.contains(this.storeName)) {
+                d.createObjectStore(this.storeName, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = e => {
+              this.db = e.target.result;
+              this.mode = 'idb';
+              resolve(true);
+            };
+            req.onerror = e => {
+              this.mode = 'fallback';
+              this.error = 'IndexedDB bloccato (navigazione privata?)';
+              resolve(false);
+            };
+          } catch (e) {
+            this.mode = 'fallback';
+            this.error = e.message || 'Errore IndexedDB';
+            resolve(false);
+          }
+        });
+      },
+
+      getAll() {
+        if (this.mode !== 'idb' || !this.db) {
+          try {
+            const raw = lsGet('parigi_wallet_fallback_v3', '[]');
+            return Promise.resolve(JSON.parse(raw) || []);
+          } catch (e) { return Promise.resolve([]); }
+        }
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = this.db.transaction(this.storeName, 'readonly');
+            const req = tx.objectStore(this.storeName).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error || new Error('Errore lettura IndexedDB'));
+          } catch (e) { reject(e); }
+        });
+      },
+
+      put(ticket) {
+        if (this.mode !== 'idb' || !this.db) {
+          const list = walletTickets.filter(t => t.id !== ticket.id);
+          list.unshift(ticket);
+          lsSet('parigi_wallet_fallback_v3', JSON.stringify(list));
+          return Promise.resolve(true);
+        }
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = this.db.transaction(this.storeName, 'readwrite');
+            tx.objectStore(this.storeName).put(ticket);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error || new Error('Errore salvataggio IndexedDB'));
+          } catch (e) { reject(e); }
+        });
+      },
+
+      delete(id) {
+        if (this.mode !== 'idb' || !this.db) {
+          const list = walletTickets.filter(t => t.id !== id);
+          lsSet('parigi_wallet_fallback_v3', JSON.stringify(list));
+          return Promise.resolve(true);
+        }
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = this.db.transaction(this.storeName, 'readwrite');
+            tx.objectStore(this.storeName).delete(id);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error || new Error('Errore eliminazione IndexedDB'));
+          } catch (e) { reject(e); }
+        });
+      },
+
+      bulkPut(list) {
+        if (this.mode !== 'idb' || !this.db) {
+          lsSet('parigi_wallet_fallback_v3', JSON.stringify(list));
+          return Promise.resolve(true);
+        }
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = this.db.transaction(this.storeName, 'readwrite');
+            const store = tx.objectStore(this.storeName);
+            list.forEach(item => store.put(item));
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error || new Error('Errore bulkPut IndexedDB'));
+          } catch (e) { reject(e); }
+        });
+      }
+    };
+
+    async function initWallet() {
+      await WalletStore.init();
+      let list = [];
+      try { list = await WalletStore.getAll(); } catch (e) { list = []; }
+
+      // Seed intelligente SOLO se completamente vuoto e mai inizializzato
+      if (list.length === 0 && lsGet('parigi_wallet_seeded_v3', '') !== '1') {
+        const seed = getSeedTickets();
         try {
-          const req = indexedDB.open('ParigiInDueWalletDB_v2', 1);
-          req.onupgradeneeded = e => {
-            const d = e.target.result;
-            if (!d.objectStoreNames.contains('attachments')) d.createObjectStore('attachments', { keyPath: 'id' });
-          };
-          req.onsuccess = e => { idbRef = e.target.result; resolve(idbRef); };
-          req.onerror = () => resolve(null);
-        } catch { resolve(null); }
-      });
-    }
-    async function idbPut(obj) {
-      const d = await openIDB(); if (!d) return false;
-      return new Promise(res => {
-        const tx = d.transaction('attachments', 'readwrite');
-        tx.objectStore('attachments').put(obj);
-        tx.oncomplete = () => res(true); tx.onerror = () => res(false);
-      });
-    }
-    async function idbGet(id) {
-      const d = await openIDB(); if (!d) return null;
-      return new Promise(res => {
-        const tx = d.transaction('attachments', 'readonly');
-        const req = tx.objectStore('attachments').get(id);
-        req.onsuccess = () => res(req.result || null); req.onerror = () => res(null);
-      });
-    }
-    async function idbDel(id) {
-      const d = await openIDB(); if (!d) return;
-      const tx = d.transaction('attachments', 'readwrite');
-      tx.objectStore('attachments').delete(id);
-    }
-    async function idbAll() {
-      const d = await openIDB(); if (!d) return [];
-      return new Promise(res => {
-        const tx = d.transaction('attachments', 'readonly');
-        const req = tx.objectStore('attachments').getAll();
-        req.onsuccess = () => res(req.result || []); req.onerror = () => res([]);
-      });
+          await WalletStore.bulkPut(seed);
+          lsSet('parigi_wallet_seeded_v3', '1');
+          list = seed;
+        } catch (e) {
+          list = seed;
+        }
+      }
+      walletTickets = list;
+      render();
     }
 
-    function processImageFile(file) {
+    // =========================================================================
+    // 6. ELABORAZIONE FILE (IMMAGINI QR + PDF) CON FALLBACK GARANTITO
+    // =========================================================================
+    function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         const fr = new FileReader();
-        fr.onload = ev => {
+        fr.onload = ev => resolve(ev.target.result);
+        fr.onerror = () => reject(new Error('Impossibile leggere il file'));
+        fr.readAsDataURL(file);
+      });
+    }
+
+    async function processUploadFile(file) {
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (isPdf) {
+        if (file.size > 12 * 1024 * 1024) {
+          toast('⚠️ PDF > 12MB: il caricamento potrebbe richiedere qualche secondo');
+        }
+        const dataUrl = await readFileAsDataUrl(file);
+        return {
+          id: 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          label: '',
+          name: file.name,
+          mime: 'application/pdf',
+          size: file.size,
+          dataUrl
+        };
+      }
+
+      // Immagine: prova compressione canvas (max 1400px, JPEG 0.85), altrimenti fallback al dataUrl originale
+      const rawDataUrl = await readFileAsDataUrl(file);
+      let finalDataUrl = rawDataUrl;
+      try {
+        finalDataUrl = await new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error('timeout')), 4000);
           const img = new Image();
           img.onload = () => {
-            // High-res per QR nitidi (max 1400px)
-            const max = 1400; let w = img.width, h = img.height;
-            if (w > max || h > max) {
-              if (w > h) { h = Math.round(h * max / w); w = max; }
-              else { w = Math.round(w * max / h); h = max; }
-            }
-            const c = document.createElement('canvas'); c.width = w; c.height = h;
-            const ctx = c.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = c.toDataURL('image/jpeg', 0.88);
-
-            // Mini-thumbnail per la card (max 120px)
-            const tw = 120, th = Math.max(60, Math.round(h * 120 / w));
-            const tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
-            const tctx = tc.getContext('2d'); tctx.fillStyle = '#FFFFFF'; tctx.fillRect(0, 0, tw, th);
-            tctx.drawImage(img, 0, 0, tw, th);
-            const thumb = tc.toDataURL('image/jpeg', 0.7);
-
-            resolve({ type: 'image', name: file.name, dataUrl, thumb });
+            clearTimeout(timer);
+            try {
+              const max = 1400;
+              let w = img.width, h = img.height;
+              if (w > max || h > max) {
+                if (w > h) { h = Math.round(h * max / w); w = max; }
+                else { w = Math.round(w * max / h); h = max; }
+              }
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const ctx = c.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL('image/jpeg', 0.85));
+            } catch (err) { reject(err); }
           };
-          img.onerror = reject; img.src = ev.target.result;
-        };
-        fr.onerror = reject; fr.readAsDataURL(file);
-      });
-    }
+          img.onerror = () => { clearTimeout(timer); reject(new Error('img error')); };
+          img.src = rawDataUrl;
+        });
+      } catch (e) {
+        finalDataUrl = rawDataUrl;
+      }
 
-    function processPdfFile(file) {
-      return new Promise((resolve, reject) => {
-        const fr = new FileReader();
-        fr.onload = ev => resolve({ type: 'pdf', name: file.name, dataUrl: ev.target.result, thumb: '' });
-        fr.onerror = reject; fr.readAsDataURL(file);
-      });
+      return {
+        id: 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        label: '',
+        name: file.name,
+        mime: 'image/jpeg',
+        size: file.size,
+        dataUrl: finalDataUrl
+      };
     }
 
     function dataUrlToBlobUrl(dataUrl) {
       try {
         const parts = dataUrl.split(',');
-        const mime = parts[0].match(/:(.*?);/)[1];
+        const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'application/pdf';
         const bin = atob(parts[1]);
         const arr = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
         return URL.createObjectURL(new Blob([arr], { type: mime }));
-      } catch {
+      } catch (e) {
         return dataUrl;
       }
     }
 
     // =========================================================================
-    // 6. CALCOLI CONDIVISI
+    // 7. CALCOLI E HELPER UI
     // =========================================================================
-    function computeBalance() {
-      const entries = Object.entries(state.data.expenses || {}).filter(([, e]) => e && typeof e.amount === 'number');
-      const total = entries.reduce((s, [, e]) => s + e.amount, 0);
-      const mSum = entries.filter(([, e]) => e.pagatoDa === 'Matteo').reduce((s, [, e]) => s + e.amount, 0);
-      const aSum = entries.filter(([, e]) => e.pagatoDa === 'Anna').reduce((s, [, e]) => s + e.amount, 0);
-      const diff = (mSum - aSum) / 2;
-      let text = 'Siete in pari! ✨';
-      if (diff > 0.01) text = `Anna deve €${diff.toFixed(2)} a Matteo`;
-      else if (diff < -0.01) text = `Matteo deve €${Math.abs(diff).toFixed(2)} ad Anna`;
-      return { entries, total, mSum, aSum, text };
-    }
-
-    function getNextFixedStop() {
-      const fixed = BASE_ITINERARY.filter(s => ['FISSATA', 'FISSATO', 'CARTE BLANCHE', 'PASS+'].includes(s.status) && !state.data.itineraryDone?.[s.id]);
-      const now = new Date();
-      for (const s of fixed) {
-        if (new Date(`${s.day}T${s.sort}:00`) >= now) return s;
-      }
-      return fixed[0] || BASE_ITINERARY[0];
-    }
-
     function isTicketReady(t) {
-      return (t.attachments && t.attachments.length > 0) || !!(t.code && t.code.trim());
+      return t.status === 'ready' || (t.attachments && t.attachments.length > 0) || !!(t.pnr && t.pnr.trim());
     }
-
-    function getNextTicket() {
-      const sorted = [...state.tickets].sort((a, b) => `${a.day}T${a.sortTime || '09:00'}`.localeCompare(`${b.day}T${b.sortTime || '09:00'}`));
-      const now = new Date();
-      for (const t of sorted) {
-        if (new Date(`${t.day}T${t.sortTime || '09:00'}:00`) >= now) return t;
-      }
-      return sorted[0] || null;
-    }
-
     function catMeta(cat) {
       if (cat === 'Trasporti') return { ico: '🚌', stripe: 'stripe-trasporti' };
       if (cat === 'Hotel') return { ico: '🏨', stripe: 'stripe-hotel' };
@@ -1127,19 +1158,73 @@
       if (o === 'Anna') return '👩 Anna';
       return '👫 Entrambi';
     }
+    function getNextTicket() {
+      const sorted = [...walletTickets].sort((a, b) => (a.day + 'T' + (a.time || '09:00')).localeCompare(b.day + 'T' + (b.time || '09:00')));
+      const now = new Date();
+      for (const t of sorted) {
+        if (new Date((t.day || '2026-12-26') + 'T' + (t.time || '09:00') + ':00') >= now) return t;
+      }
+      return sorted[0] || null;
+    }
+
+    function computeBalance() {
+      const list = tripState.expenses || [];
+      const total = list.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const mSum = list.filter(e => e.pagatoDa === 'Matteo').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const aSum = list.filter(e => e.pagatoDa === 'Anna').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const diff = (mSum - aSum) / 2;
+      let text = 'Siete in pari! ✨';
+      if (diff > 0.01) text = 'Anna deve €' + diff.toFixed(2) + ' a Matteo';
+      else if (diff < -0.01) text = 'Matteo deve €' + Math.abs(diff).toFixed(2) + ' ad Anna';
+      return { list, total, mSum, aSum, text };
+    }
+
+    function getDayEvents(dayId) {
+      const ov = tripState.eventOverrides || {};
+      const base = BASE_ITINERARY.filter(s => s.day === dayId && !(ov[s.id] && ov[s.id].deleted)).map(s => {
+        const o = ov[s.id] || {};
+        return { ...s, title: o.title || s.title, time: o.time || s.time, desc: o.desc !== undefined ? o.desc : s.desc, done: !!o.done, isBase: true };
+      });
+      const custom = (tripState.customEvents || []).filter(c => c.day === dayId).map(c => ({ ...c, isCustom: true }));
+      const bookedRests = BASE_RESTAURANTS.filter(r => {
+        const b = tripState.restaurantBooked && tripState.restaurantBooked[r.id];
+        return b && b.day === dayId;
+      }).map(r => {
+        const b = tripState.restaurantBooked[r.id];
+        const id = 'rest_' + r.id;
+        return {
+          id, day: dayId, time: b.time || '20:00', status: 'PRENOTATO',
+          title: '🍽️ ' + r.name, desc: r.addr + (b.note ? ' · ' + b.note : ''),
+          addr: r.addr, done: !!(ov[id] && ov[id].done), isRest: true
+        };
+      });
+      return [...base, ...custom, ...bookedRests].sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+    }
+
+    function getNextFixedStop() {
+      const ov = tripState.eventOverrides || {};
+      const fixed = BASE_ITINERARY.filter(s => ['FISSATA', 'FISSATO', 'CARTE BLANCHE', 'PASS+'].includes(s.status) && !(ov[s.id] && (ov[s.id].done || ov[s.id].deleted)));
+      const now = new Date();
+      for (const s of fixed) {
+        if (new Date(s.day + 'T' + (s.time || '09:00') + ':00') >= now) return s;
+      }
+      return fixed[0] || BASE_ITINERARY[0];
+    }
 
     // =========================================================================
-    // 7. RENDERING PRINCIPALE
+    // 8. RENDERING PRINCIPALE
     // =========================================================================
     function render() {
-      document.getElementById('sw-matteo').className = 'user-btn' + (state.user === 'matteo' ? ' active-matteo' : '');
-      document.getElementById('sw-anna').className = 'user-btn' + (state.user === 'anna' ? ' active-anna' : '');
-      const m = document.getElementById('app-main');
-      if (state.tab === 'home') m.innerHTML = renderHome();
-      else if (state.tab === 'itinerary') m.innerHTML = renderItinerary();
-      else if (state.tab === 'wallet') m.innerHTML = renderWallet();
-      else if (state.tab === 'food') m.innerHTML = renderFood();
-      else if (state.tab === 'extra') m.innerHTML = renderExtra();
+      document.getElementById('sw-matteo').className = 'user-btn' + (ui.user === 'matteo' ? ' active-matteo' : '');
+      document.getElementById('sw-anna').className = 'user-btn' + (ui.user === 'anna' ? ' active-anna' : '');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.tab));
+
+      const main = document.getElementById('app-main');
+      if (ui.tab === 'home') main.innerHTML = renderHome();
+      else if (ui.tab === 'itinerary') main.innerHTML = renderItinerary();
+      else if (ui.tab === 'wallet') main.innerHTML = renderWallet();
+      else if (ui.tab === 'food') main.innerHTML = renderFood();
+      else if (ui.tab === 'extra') main.innerHTML = renderExtra();
     }
 
     // --- A) HOME ---
@@ -1147,22 +1232,26 @@
       const next = getNextFixedStop();
       const nextDay = DAYS.find(d => d.id === next.day) || DAYS[0];
       const bal = computeBalance();
-      const bkDone = BASE_CHECK_BOOKINGS.filter(c => state.data.checklist?.[c.id]).length;
-      const matches = BASE_RESTAURANTS.filter(r => state.data.restaurants?.[r.id]?.matteo && state.data.restaurants?.[r.id]?.anna).length;
-      const tkReady = state.tickets.filter(isTicketReady).length;
-      const otherKey = state.user === 'matteo' ? 'anna' : 'matteo';
+      const bkList = (tripState.checklist || []).filter(c => c.group === 'bookings');
+      const bkDone = bkList.filter(c => c.done).length;
+      const matches = BASE_RESTAURANTS.filter(r => {
+        const v = tripState.restaurantVotes && tripState.restaurantVotes[r.id];
+        return v && v.matteo && v.anna;
+      }).length;
+      const tkReady = walletTickets.filter(isTicketReady).length;
+      const otherKey = ui.user === 'matteo' ? 'anna' : 'matteo';
       const otherName = otherKey === 'anna' ? 'Anna' : 'Matteo';
-      const otherLoc = state.data.gps?.[otherKey];
+      const otherLoc = tripState.gps && tripState.gps[otherKey];
 
       return `
         <div class="stack">
           <section class="card-hero">
             <div class="row-between" style="margin-bottom:8px;">
-              <span class="badge" style="background:rgba(212,175,106,.26);color:#F8F2E4;border-color:rgba(212,175,106,.45);">PROSSIMA TAPPA FISSATA</span>
-              <span class="text-xs bold" style="color:rgba(255,255,255,.85);">${esc(nextDay.short)} · ${esc(next.time)}</span>
+              <span class="badge" style="background:rgba(200,164,100,.26);color:#E6CFA0;border-color:rgba(230,207,160,.45);">PROSSIMA TAPPA FISSATA</span>
+              <span class="text-xs bold" style="color:rgba(255,255,255,.88);">${esc(nextDay.short)} · ${esc(next.time)}</span>
             </div>
             <div class="serif" style="font-size:21px;font-weight:700;line-height:1.2;">${esc(next.title)}</div>
-            <p class="text-sm" style="color:rgba(255,255,255,.8);margin:6px 0 12px;">${esc(next.desc)}</p>
+            <p class="text-sm" style="color:rgba(255,255,255,.82);margin:6px 0 12px;">${esc(next.desc)}</p>
             <div class="row wrap">
               ${next.ticketId ? `<button type="button" class="btn btn-gold btn-sm" onclick="openQr('${next.ticketId}')">🎫 Apri al Tornello</button>` : ''}
               <a class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;" href="${mapsUrl(next.addr)}" target="_blank" rel="noopener">Maps ↗</a>
@@ -1173,51 +1262,56 @@
           <section class="grid-2">
             <a class="tile" href="${mapsUrl(HOTEL_ADDR)}" target="_blank" rel="noopener">
               <div class="tile-icon" style="background:var(--navy-soft);">🏨</div>
-              <div class="bold text-sm" style="color:var(--navy-deep);">Torna in Hotel</div>
+              <div class="bold text-sm">Torna in Hotel</div>
               <div class="text-xs muted">Residhome · RER A</div>
             </a>
             <button type="button" class="tile" onclick="openGpsModal()">
               <div class="tile-icon" style="background:var(--sage-soft);">📍</div>
-              <div class="bold text-sm" style="color:var(--navy-deep);">Raggiungimi! (GPS)</div>
-              <div class="text-xs muted">${otherLoc ? `${otherName}: ${relTime(otherLoc.timestamp)}` : 'Posizione live'}</div>
+              <div class="bold text-sm">Invia GPS Live</div>
+              <div class="text-xs muted">${otherLoc ? otherName + ': ' + relTime(otherLoc.timestamp) : 'Posizione condivisa'}</div>
             </button>
             <button type="button" class="tile" onclick="openUnder26Modal()">
               <div class="tile-icon" style="background:var(--gold-soft);">🪪</div>
-              <div class="bold text-sm" style="color:var(--navy-deep);">Regola Under 26 UE</div>
+              <div class="bold text-sm">Regola Under 26 UE</div>
               <div class="text-xs muted">Anna 23 · Matteo 27</div>
             </button>
-            <button type="button" class="tile" onclick="goToExpenses()">
+            <button type="button" class="tile" onclick="goToExtra('expenses')">
               <div class="tile-icon" style="background:var(--navy-soft);">💶</div>
-              <div class="bold text-sm" style="color:var(--navy-deep);">Bilancio Spese</div>
+              <div class="bold text-sm">Bilancio Spese</div>
               <div class="text-xs muted">${esc(bal.text)}</div>
             </button>
           </section>
 
           <section class="card">
-            <div class="bold text-sm" style="color:var(--navy-deep);margin-bottom:10px;">Riepilogo rapido viaggio</div>
+            <div class="bold text-sm" style="margin-bottom:10px;">Riepilogo rapido viaggio</div>
             <div class="grid-3">
-              <div class="card-cream" style="border-radius:14px;padding:10px;text-align:center;cursor:pointer;" onclick="state.extraSub='checklist';setTab('extra')">
-                <div class="serif bold" style="font-size:20px;color:var(--navy-deep);">${bkDone}/${BASE_CHECK_BOOKINGS.length}</div>
+              <div class="card-cream" style="border-radius:14px;padding:10px;text-align:center;cursor:pointer;" onclick="goToExtra('checklist')">
+                <div class="serif bold" style="font-size:20px;color:var(--navy-deep);">${bkDone}/${bkList.length}</div>
                 <div class="text-xs muted">Prenotazioni</div>
               </div>
-              <div class="card-cream" style="border-radius:14px;padding:10px;text-align:center;cursor:pointer;" onclick="state.foodFilter='✨ Match';setTab('food')">
+              <div class="card-cream" style="border-radius:14px;padding:10px;text-align:center;cursor:pointer;" onclick="goToFoodMatch()">
                 <div class="serif bold" style="font-size:20px;color:var(--gold-dark);">${matches}</div>
                 <div class="text-xs muted">✨ Match</div>
               </div>
               <div class="card-cream" style="border-radius:14px;padding:10px;text-align:center;cursor:pointer;" onclick="setTab('wallet')">
-                <div class="serif bold" style="font-size:20px;color:var(--sage);">${tkReady}/${state.tickets.length}</div>
+                <div class="serif bold" style="font-size:20px;color:var(--sage);">${tkReady}/${walletTickets.length}</div>
                 <div class="text-xs muted">Portafoglio</div>
               </div>
             </div>
+          </section>
+
+          <section class="card" style="background:var(--terra-soft);border-color:rgba(184,74,57,.28);">
+            <div class="bold text-xs" style="color:var(--terra);">⚠️ AVVISO CHIUSURE FESTIVE</div>
+            <div class="text-xs" style="margin-top:4px;">31 dic: Arco chiude 16:00 (ult. 15:15) · Grand Palais 16:30–18:00 · Torre Eiffel 19:00 · RATP gratis 31/12 17:00 → 1/1 12:00.</div>
           </section>
         </div>
       `;
     }
 
-    // --- B) PORTAFOGLIO EVOLUTO (REDESIGN COMPLETO) ---
+    // --- B) PORTAFOGLIO (STILE APPLE WALLET) ---
     function renderWallet() {
-      const total = state.tickets.length;
-      const readyCount = state.tickets.filter(isTicketReady).length;
+      const total = walletTickets.length;
+      const readyCount = walletTickets.filter(isTicketReady).length;
       const pct = total ? Math.round((readyCount / total) * 100) : 0;
       const nextTk = getNextTicket();
       const nextReady = nextTk ? isTicketReady(nextTk) : false;
@@ -1225,66 +1319,63 @@
       const catFilters = ['Tutti', 'Pronti ✓', 'Da caricare', 'Musei & Pass', 'Trasporti', 'Hotel', 'Ristoranti'];
       const ownerFilters = ['Tutti', 'Entrambi', 'Matteo', 'Anna'];
 
-      const filtered = state.tickets.filter(t => {
+      const filtered = walletTickets.filter(t => {
         const rdy = isTicketReady(t);
-        if (state.walletCat === 'Pronti ✓' && !rdy) return false;
-        if (state.walletCat === 'Da caricare' && rdy) return false;
-        if (!['Tutti', 'Pronti ✓', 'Da caricare'].includes(state.walletCat) && t.cat !== state.walletCat) return false;
-        if (state.walletOwner !== 'Tutti' && t.owner !== state.walletOwner) return false;
+        if (ui.walletCat === 'Pronti ✓' && !rdy) return false;
+        if (ui.walletCat === 'Da caricare' && rdy) return false;
+        if (!['Tutti', 'Pronti ✓', 'Da caricare'].includes(ui.walletCat) && t.category !== ui.walletCat) return false;
+        if (ui.walletOwner !== 'Tutti' && t.owner !== ui.walletOwner) return false;
         return true;
       });
 
       return `
         <div class="stack">
-          <!-- 1. BARRA DI STATO COMPATTA + PROGRESS BAR DORATA -->
           <section class="card" style="padding:12px 14px;">
             <div class="row-between">
               <div>
-                <div class="serif bold" style="font-size:19px;color:var(--navy-deep);">Portafoglio Biglietti</div>
-                <div class="text-xs muted"><strong>${readyCount} / ${total}</strong> pronti offline · Privacy-first</div>
+                <div class="serif bold" style="font-size:19px;">Portafoglio Biglietti</div>
+                <div class="text-xs muted"><strong>${readyCount} / ${total}</strong> pronti offline · IndexedDB v3</div>
               </div>
-              <button type="button" class="btn btn-navy btn-sm" onclick="openTicketModal()">+ Nuovo</button>
+              <button type="button" class="btn btn-navy btn-sm" onclick="openTicketModal(null)">+ Aggiungi Biglietto</button>
             </div>
             <div class="wallet-progress-track">
               <div class="wallet-progress-bar" style="width:${pct}%;"></div>
             </div>
           </section>
 
-          <!-- 2. HERO CARD "PROSSIMO INGRESSO" -->
           ${nextTk ? `
             <section class="card-hero">
               <div class="row-between" style="margin-bottom:6px;">
-                <span class="badge" style="background:rgba(212,175,106,.28);color:#F8F2E4;border-color:rgba(212,175,106,.45);">PROSSIMO INGRESSO</span>
-                <span class="text-xs bold" style="color:#F8F2E4;">${esc(nextTk.time)}</span>
+                <span class="badge" style="background:rgba(200,164,100,.28);color:#E6CFA0;border-color:rgba(230,207,160,.45);">PROSSIMO INGRESSO</span>
+                <span class="text-xs bold" style="color:#E6CFA0;">${esc((DAYS.find(d=>d.id===nextTk.day)||{}).short || nextTk.day)} · ${esc(nextTk.time || '')}</span>
               </div>
-              <div class="serif" style="font-size:20px;font-weight:700;line-height:1.2;">${catMeta(nextTk.cat).ico} ${esc(nextTk.title)}</div>
-              ${nextTk.addr ? `<div class="text-xs" style="color:rgba(255,255,255,.78);margin-top:4px;">📍 ${esc(nextTk.addr)}</div>` : ''}
+              <div class="serif" style="font-size:20px;font-weight:700;line-height:1.2;">${catMeta(nextTk.category).ico} ${esc(nextTk.title)}</div>
+              ${nextTk.location ? `<div class="text-xs" style="color:rgba(255,255,255,.8);margin-top:4px;">📍 ${esc(nextTk.location)}</div>` : ''}
               <div style="margin-top:12px;">
                 ${nextReady
                   ? `<button type="button" class="btn btn-gold btn-full" onclick="openQr('${nextTk.id}')">🎫 Apri al Tornello</button>`
-                  : `<button type="button" class="btn btn-gold btn-full" onclick="triggerQuickUpload('${nextTk.id}')">📷 Carica QR / PDF ora</button>`
+                  : `<button type="button" class="btn btn-gold btn-full" onclick="triggerQuickUpload('${nextTk.id}', false)">📷 Carica QR / PDF ora</button>`
                 }
               </div>
             </section>
           ` : ''}
 
-          <!-- 3. FILTRI RAPIDI (2 RIGHE) -->
           <div class="stack" style="gap:6px;">
             <div class="chips-row">
-              ${catFilters.map(f => `<button type="button" class="chip ${state.walletCat===f ? 'active' : ''}" onclick="setWalletCat('${f}')">${f}</button>`).join('')}
+              ${catFilters.map(f => `<button type="button" class="chip ${ui.walletCat===f ? 'active' : ''}" onclick="setWalletCat('${f}')">${f}</button>`).join('')}
             </div>
             <div class="chips-row">
-              ${ownerFilters.map(o => `<button type="button" class="chip ${state.walletOwner===o ? 'active-gold' : ''}" onclick="setWalletOwner('${o}')">${o === 'Tutti' ? 'Tutti' : ownerBadge(o)}</button>`).join('')}
+              ${ownerFilters.map(o => `<button type="button" class="chip ${ui.walletOwner===o ? 'active-gold' : ''}" onclick="setWalletOwner('${o}')">${o === 'Tutti' ? 'Tutti' : ownerBadge(o)}</button>`).join('')}
             </div>
           </div>
 
-          <!-- 4. LISTA CARD STILE BOARDING PASS -->
           <div class="stack">
             ${filtered.length ? filtered.map(t => {
-              const meta = catMeta(t.cat);
+              const meta = catMeta(t.category);
               const atts = t.attachments || [];
               const ready = isTicketReady(t);
-              const firstImg = atts.find(a => a.type === 'image' && a.thumb);
+              const firstImg = atts.find(a => a.mime && a.mime.startsWith('image/'));
+              const dayShort = (DAYS.find(d => d.id === t.day) || {}).short || t.day || '';
               return `
                 <article class="bp-card">
                   <div class="bp-stripe ${meta.stripe}"></div>
@@ -1292,14 +1383,17 @@
                     <div class="row-between" style="align-items:flex-start;">
                       <div style="min-width:0;">
                         <div class="row wrap" style="gap:5px;margin-bottom:4px;">
-                          <span class="badge b-navy">${meta.ico} ${esc(t.cat)}</span>
+                          <span class="badge b-navy">${meta.ico} ${esc(t.category)}</span>
                           <span class="badge b-muted">${ownerBadge(t.owner)}</span>
-                          ${ready ? '<span class="badge b-sage">✓ Pronto offline</span>' : '<span class="badge b-amber">Da caricare</span>'}
+                          ${ready ? '<span class="badge b-sage">✓ Pronto</span>' : '<span class="badge b-amber">Da caricare</span>'}
                         </div>
-                        <div class="serif bold" style="font-size:16px;color:var(--navy-deep);line-height:1.2;">${esc(t.title)}</div>
-                        <div class="text-xs bold" style="color:var(--gold-dark);margin-top:2px;">🗓️ ${esc(t.time || t.day)}</div>
+                        <div class="serif bold" style="font-size:16px;line-height:1.2;">${esc(t.title)}</div>
+                        <div class="text-xs bold" style="color:var(--gold-dark);margin-top:2px;">🗓️ ${esc(dayShort)}${t.time ? ' · ' + esc(t.time) : ''}</div>
                       </div>
-                      <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;min-height:32px;" onclick="openTicketModal('${t.id}')" title="Modifica">✏️</button>
+                      <div class="row" style="gap:2px;">
+                        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 7px;min-height:32px;" onclick="openTicketModal('${t.id}')" title="Modifica">✏️</button>
+                        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 7px;min-height:32px;color:var(--terra);" onclick="confirmDeleteTicket('${t.id}')" title="Elimina">🗑️</button>
+                      </div>
                     </div>
 
                     ${t.notes ? `<div class="text-xs muted">${esc(t.notes)}</div>` : ''}
@@ -1307,25 +1401,25 @@
                     ${ready ? `
                       <div class="row" style="gap:10px;margin-top:2px;">
                         ${firstImg
-                          ? `<img src="${firstImg.thumb}" alt="QR" class="bp-thumb" onclick="openQr('${t.id}')" />`
+                          ? `<img src="${firstImg.dataUrl}" alt="QR" class="bp-thumb" onclick="openQr('${t.id}')" />`
                           : atts.length
                             ? `<div class="bp-thumb" onclick="openQr('${t.id}')">📄</div>`
                             : ''
                         }
                         <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;">
                           <button type="button" class="btn btn-navy btn-sm btn-full" onclick="openQr('${t.id}')">
-                            🎫 Mostra QR / Apri ${atts.length > 1 ? `(${atts.length} file)` : ''}
+                            🎫 Apri Tornello ${atts.length > 1 ? '(' + atts.length + ' file)' : ''}
                           </button>
-                          ${t.code ? `
-                            <button type="button" class="pnr-pill" onclick="copyText('${esc(t.code)}','PNR copiato!')">
-                              PNR: ${esc(t.code)} 📋
+                          ${t.pnr ? `
+                            <button type="button" class="pnr-pill" onclick="copyText('${esc(t.pnr)}','PNR copiato!')">
+                              PNR: ${esc(t.pnr)} 📋
                             </button>
                           ` : ''}
                         </div>
                       </div>
                     ` : `
                       <div class="row" style="margin-top:2px;">
-                        <button type="button" class="btn btn-amber btn-sm btn-full" onclick="triggerQuickUpload('${t.id}')">
+                        <button type="button" class="btn btn-amber btn-sm btn-full" onclick="triggerQuickUpload('${t.id}', false)">
                           📷 Carica QR o PDF ora
                         </button>
                       </div>
@@ -1336,10 +1430,9 @@
             }).join('') : '<div class="card muted" style="text-align:center;">Nessun biglietto in questo filtro.</div>'}
           </div>
 
-          <!-- 5. CONDIVISIONE CON ANNA (OFFLINE & PRIVATO) -->
           <section class="card card-cream">
-            <div class="bold text-sm" style="color:var(--navy-deep);">Condividi biglietti con Anna (Offline &amp; Privato)</div>
-            <p class="text-xs muted" style="margin:3px 0 10px;">I file restano solo sui vostri telefoni (IndexedDB). Esporta e invia su WhatsApp, oppure importa con merge intelligente.</p>
+            <div class="bold text-sm">Condividi biglietti con Anna (Offline &amp; Privato)</div>
+            <p class="text-xs muted" style="margin:3px 0 10px;">I file restano solo sui vostri telefoni. Esporta e invia su WhatsApp, oppure importa con merge intelligente.</p>
             <div class="grid-2">
               <button type="button" class="btn btn-navy btn-sm" onclick="shareWalletWithAnna()">📤 Invia ad Anna</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="triggerImportWallet()">📥 Importa file</button>
@@ -1351,34 +1444,22 @@
 
     // --- C) ITINERARIO ---
     function statusBadge(s) {
-      if (s === 'FISSATA' || s === 'FISSATO' || s === 'PRENOTATO') return `<span class="badge b-sage">${esc(s)}</span>`;
+      if (['FISSATA', 'FISSATO', 'PRENOTATO'].includes(s)) return `<span class="badge b-sage">${esc(s)}</span>`;
       if (s === 'PASS+') return `<span class="badge b-gold">${esc(s)}</span>`;
       if (s === 'CARTE BLANCHE') return `<span class="badge b-navy">${esc(s)}</span>`;
-      if (s === 'DA PRENOTARE' || s === 'CHIUSURA ANT.') return `<span class="badge b-terra">${esc(s)}</span>`;
+      if (['DA PRENOTARE', 'CHIUSURA ANT.'].includes(s)) return `<span class="badge b-terra">${esc(s)}</span>`;
       if (s === 'GRATIS') return `<span class="badge b-sage">GRATIS</span>`;
-      return `<span class="badge b-muted">${esc(s)}</span>`;
+      return `<span class="badge b-muted">${esc(s || 'INFO')}</span>`;
     }
 
     function renderItinerary() {
-      const dMeta = DAYS.find(d => d.id === state.day) || DAYS[0];
-      const base = BASE_ITINERARY.filter(s => s.day === state.day);
-      const custom = Object.entries(state.data.customStops || {})
-        .filter(([, v]) => v && v.day === state.day)
-        .map(([id, v]) => ({ id, custom: true, sort: v.time || '12:00', ...v }));
-      const bookedRests = BASE_RESTAURANTS.filter(r => {
-        const st = state.data.restaurants?.[r.id];
-        return st && st.booked && st.day === state.day;
-      }).map(r => {
-        const st = state.data.restaurants[r.id];
-        return { id: 'rest-' + r.id, time: st.time || '20:00', sort: st.time || '20:00', status: 'PRENOTATO', title: `🍽️ ${r.name}`, desc: `${r.addr}${st.note ? ' · ' + st.note : ''}`, addr: r.addr };
-      });
-
-      const items = [...base, ...custom, ...bookedRests].sort((a, b) => (a.sort || '99').localeCompare(b.sort || '99'));
+      const dMeta = DAYS.find(d => d.id === ui.day) || DAYS[0];
+      const items = getDayEvents(ui.day);
 
       return `
         <div class="stack">
           <div class="chips-row">
-            ${DAYS.map(d => `<button type="button" class="chip ${d.id===state.day?'active':''}" onclick="selectDay('${d.id}')">${d.short}${d.fixed?' •':''}</button>`).join('')}
+            ${DAYS.map(d => `<button type="button" class="chip ${d.id===ui.day?'active':''}" onclick="selectDay('${d.id}')">${d.short}${d.fixed?' •':''}</button>`).join('')}
           </div>
 
           <div class="row-between">
@@ -1386,38 +1467,40 @@
               <h2 class="section-title">${dMeta.label}</h2>
               <p class="section-sub">${dMeta.sub}</p>
             </div>
-            <button type="button" class="btn btn-navy btn-sm" onclick="openAddStopModal()">+ Tappa</button>
+            <button type="button" class="btn btn-navy btn-sm" onclick="openEventModal(null)">+ Aggiungi tappa</button>
           </div>
 
           ${dMeta.alert ? `<div class="card" style="background:var(--terra-soft);border-color:rgba(184,74,57,.28);color:var(--terra);font-size:12px;font-weight:600;">⚠️ ${esc(dMeta.alert)}</div>` : ''}
 
           <div class="stack">
-            ${items.map(it => {
-              const done = !!state.data.itineraryDone?.[it.id];
-              return `
-                <article class="card" style="${done ? 'background:var(--sage-soft);border-color:rgba(30,107,69,.3);' : ''}">
-                  <div class="row-between" style="margin-bottom:5px;">
-                    <div class="row wrap" style="gap:5px;">
-                      <strong style="color:var(--navy-deep);font-size:12px;">${esc(it.time)}</strong>
-                      ${statusBadge(it.status || 'INFO')}
-                    </div>
-                    <label class="row" style="gap:4px;font-size:11px;font-weight:600;color:var(--sage);cursor:pointer;">
-                      <input type="checkbox" ${done?'checked':''} onchange="toggleStopDone('${it.id}', this.checked)" style="width:18px;height:18px;accent-color:var(--sage);" />
-                      Fatto
-                    </label>
+            ${items.map(it => `
+              <article class="card" style="${it.done ? 'background:var(--sage-soft);border-color:rgba(30,107,69,.3);' : ''}">
+                <div class="row-between" style="margin-bottom:5px;">
+                  <div class="row wrap" style="gap:5px;">
+                    <strong style="color:var(--navy-deep);font-size:12px;">${esc(it.time)}</strong>
+                    ${statusBadge(it.status)}
                   </div>
-                  <div class="serif" style="font-size:16px;font-weight:700;${done?'text-decoration:line-through;color:var(--muted);':'color:var(--text);'}">${esc(it.title)}</div>
-                  ${it.desc ? `<p class="text-sm muted" style="margin:4px 0 0;">${esc(it.desc)}</p>` : ''}
-                  <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
-                    <div class="row">
-                      <a class="btn btn-outline btn-sm" href="${mapsUrl(it.addr || it.title + ', Paris')}" target="_blank" rel="noopener">Maps ↗</a>
-                      ${it.ticketId ? `<button type="button" class="btn btn-gold btn-sm" onclick="openQr('${it.ticketId}')">🎫 Biglietto</button>` : ''}
-                    </div>
-                    ${it.custom ? `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);" onclick="deleteCustomStop('${it.id}')">Elimina</button>` : ''}
+                  <label class="row" style="gap:4px;font-size:11px;font-weight:600;color:var(--sage);cursor:pointer;">
+                    <input type="checkbox" ${it.done?'checked':''} onchange="toggleEventDone('${it.id}', ${!!it.isCustom}, this.checked)" style="width:18px;height:18px;accent-color:var(--sage);" />
+                    Fatto
+                  </label>
+                </div>
+                <div class="serif" style="font-size:16px;font-weight:700;${it.done?'text-decoration:line-through;color:var(--muted);':''}">${esc(it.title)}</div>
+                ${it.desc ? `<p class="text-sm muted" style="margin:4px 0 0;">${esc(it.desc)}</p>` : ''}
+                <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+                  <div class="row wrap">
+                    <a class="btn btn-outline btn-sm" href="${mapsUrl(it.addr || it.title + ', Paris')}" target="_blank" rel="noopener">Maps ↗</a>
+                    ${it.ticketId ? `<button type="button" class="btn btn-gold btn-sm" onclick="openQr('${it.ticketId}')">🎫 Apri biglietto</button>` : ''}
                   </div>
-                </article>
-              `;
-            }).join('')}
+                  ${!it.isRest ? `
+                    <div class="row" style="gap:4px;">
+                      <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 7px;" onclick="openEventModal('${it.id}', ${!!it.isCustom})">✏️</button>
+                      <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 7px;color:var(--terra);" onclick="deleteEvent('${it.id}', ${!!it.isCustom})">🗑️</button>
+                    </div>
+                  ` : ''}
+                </div>
+              </article>
+            `).join('')}
           </div>
         </div>
       `;
@@ -1427,10 +1510,11 @@
     function renderFood() {
       const filters = ['Tutti', '✨ Match', 'Prenotati', 'Disneyland', 'Saint-Germain / 29 dic', 'Catacombe / Grand Palais', 'Capodanno 31 dic', 'Cocktail Bar', 'Classici'];
       const list = BASE_RESTAURANTS.filter(r => {
-        const st = state.data.restaurants?.[r.id] || {};
-        if (state.foodFilter === '✨ Match') return !!(st.matteo && st.anna);
-        if (state.foodFilter === 'Prenotati') return !!st.booked;
-        if (state.foodFilter !== 'Tutti') return r.cat === state.foodFilter;
+        const v = (tripState.restaurantVotes && tripState.restaurantVotes[r.id]) || {};
+        const b = tripState.restaurantBooked && tripState.restaurantBooked[r.id];
+        if (ui.foodFilter === '✨ Match') return !!(v.matteo && v.anna);
+        if (ui.foodFilter === 'Prenotati') return !!b;
+        if (ui.foodFilter !== 'Tutti') return r.cat === ui.foodFilter;
         return true;
       });
 
@@ -1438,26 +1522,27 @@
         <div class="stack">
           <div>
             <h2 class="section-title">Food &amp; Drink</h2>
-            <p class="section-sub">Voti separati live · Doppio cuore = ✨ MATCH!</p>
+            <p class="section-sub">25+ locali · Doppio cuore = ✨ MATCH live!</p>
           </div>
 
           <div class="chips-row">
-            ${filters.map(f => `<button type="button" class="chip ${state.foodFilter===f ? (f==='✨ Match'?'active-gold':'active') : ''}" onclick="setFoodFilter('${f}')">${f}</button>`).join('')}
+            ${filters.map(f => `<button type="button" class="chip ${ui.foodFilter===f ? (f==='✨ Match'?'active-gold':'active') : ''}" onclick="setFoodFilter('${f}')">${f}</button>`).join('')}
           </div>
 
           <div class="stack">
             ${list.length ? list.map(r => {
-              const st = state.data.restaurants?.[r.id] || {};
-              const vM = !!st.matteo, vA = !!st.anna, match = vM && vA;
+              const v = (tripState.restaurantVotes && tripState.restaurantVotes[r.id]) || {};
+              const b = tripState.restaurantBooked && tripState.restaurantBooked[r.id];
+              const vM = !!v.matteo, vA = !!v.anna, match = vM && vA;
               return `
-                <article class="card" style="${st.booked ? 'border-color:rgba(30,107,69,.45);' : match ? 'border-color:var(--gold);' : ''}">
+                <article class="card" style="${b ? 'border-color:rgba(30,107,69,.45);' : match ? 'border-color:var(--gold);' : ''}">
                   <div class="row wrap" style="gap:5px;margin-bottom:4px;">
                     <span class="badge b-navy">${esc(r.cat)}</span>
                     ${match ? '<span class="badge b-match">✨ MATCH!</span>' : ''}
                     ${r.full31 ? '<span class="badge b-terra">COMPLETA 31/12</span>' : ''}
                     <span class="text-xs muted">${esc(r.price)}</span>
                   </div>
-                  <div class="serif" style="font-size:16px;font-weight:700;color:var(--navy-deep);">${esc(r.name)}</div>
+                  <div class="serif" style="font-size:16px;font-weight:700;">${esc(r.name)}</div>
                   <div class="text-xs muted">${esc(r.addr)}</div>
                   <div class="text-sm" style="margin-top:4px;">${esc(r.rule)}</div>
 
@@ -1466,11 +1551,11 @@
                     <button type="button" class="btn btn-sm ${vA ? 'btn-gold' : 'btn-outline'}" onclick="toggleVote('${r.id}','anna')">Anna ${vA ? '❤️' : '🤍'}</button>
                   </div>
 
-                  ${st.booked ? `<div class="badge b-sage" style="margin-top:8px;">✓ Prenotato: ${esc((DAYS.find(d=>d.id===st.day)||{}).short || st.day)} ${esc(st.time||'')}</div>` : ''}
+                  ${b ? `<div class="badge b-sage" style="margin-top:8px;">✓ Prenotato: ${esc((DAYS.find(d=>d.id===b.day)||{}).short || b.day)} ${esc(b.time||'')}</div>` : ''}
 
                   <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
                     <a class="btn btn-outline btn-sm" href="${mapsUrl(r.addr)}" target="_blank" rel="noopener">Maps ↗</a>
-                    <button type="button" class="btn btn-sm ${st.booked ? 'btn-soft' : 'btn-sage'}" onclick="openBookModal('${r.id}')">${st.booked ? 'Modifica' : 'Segna come Prenotato'}</button>
+                    <button type="button" class="btn btn-sm ${b ? 'btn-soft' : 'btn-sage'}" onclick="openBookModal('${r.id}')">${b ? 'Modifica' : 'Segna Prenotato'}</button>
                   </div>
                 </article>
               `;
@@ -1480,32 +1565,38 @@
       `;
     }
 
-    // --- E) ALTRO (PASS & INFO, CHECKLIST, SPESE) ---
+    // --- E) EXTRA (PASS, CHECKLIST, SPESE) ---
     function renderExtra() {
       return `
         <div class="stack">
           <div class="segmented">
-            <button type="button" class="seg-btn ${state.extraSub==='pass'?'active':''}" onclick="setExtraSub('pass')">Pass &amp; Info</button>
-            <button type="button" class="seg-btn ${state.extraSub==='checklist'?'active':''}" onclick="setExtraSub('checklist')">Checklist</button>
-            <button type="button" class="seg-btn ${state.extraSub==='expenses'?'active':''}" onclick="setExtraSub('expenses')">Spese</button>
+            <button type="button" class="seg-btn ${ui.extraSub==='pass'?'active':''}" onclick="setExtraSub('pass')">Pass</button>
+            <button type="button" class="seg-btn ${ui.extraSub==='checklist'?'active':''}" onclick="setExtraSub('checklist')">Checklist</button>
+            <button type="button" class="seg-btn ${ui.extraSub==='expenses'?'active':''}" onclick="setExtraSub('expenses')">Spese</button>
           </div>
-          ${state.extraSub === 'pass' ? renderExtraPass() : state.extraSub === 'checklist' ? renderExtraChecklist() : renderExtraExpenses()}
+          ${ui.extraSub === 'pass' ? renderExtraPass() : ui.extraSub === 'checklist' ? renderExtraChecklist() : renderExtraExpenses()}
         </div>
       `;
     }
 
     function renderExtraPass() {
+      const notes = tripState.passNotes || { cb: '', gp: '' };
       return `
         <div class="stack">
           <section class="card">
             <span class="badge b-navy">40 € · Da attivare</span>
-            <h3 class="serif" style="margin:6px 0;color:var(--navy-deep);">Carte Blanche Duo Jeunes</h3>
-            <p class="text-sm muted" style="margin:0;">Musée d'Orsay + Musée de l'Orangerie. Attivazione mar 29 ore 08:45 allo sportello <strong>Entrée Parvis</strong> (documento + fototessera titolare). Fila prioritaria all'Orangerie mer 30.</p>
+            <h3 class="serif" style="margin:6px 0;">Carte Blanche Duo Jeunes</h3>
+            <p class="text-sm muted" style="margin:0 0 8px;">Musée d'Orsay + Musée de l'Orangerie. Attivazione mar 29 ore 08:45 allo sportello <strong>Entrée Parvis</strong> (documento + fototessera titolare). Fila prioritaria all'Orangerie mer 30.</p>
+            <label class="label">Note / Codice Carte Blanche (live)</label>
+            <div class="row">
+              <input id="note-cb" class="input" value="${esc(notes.cb)}" placeholder="Es. Numero tessera o promemoria" />
+              <button type="button" class="btn btn-navy btn-sm" onclick="savePassNotes()">Salva</button>
+            </div>
           </section>
 
           <section class="card">
             <span class="badge b-gold">49 € · Digitale PDF/QR</span>
-            <h3 class="serif" style="margin:6px 0 8px;color:var(--navy-deep);">Pass GrandPalais+ Jeune Duo</h3>
+            <h3 class="serif" style="margin:6px 0 8px;">Pass GrandPalais+ Jeune Duo</h3>
             <table class="pass-table">
               <thead><tr><th>Mostra</th><th>Ingresso esatto</th><th>Orari 29–31 dic</th></tr></thead>
               <tbody>
@@ -1516,56 +1607,55 @@
                 <tr><td><strong>Musée de Cluny</strong></td><td>28 rue du Sommerard</td><td>9:30–18:15<br><span style="color:var(--terra);">31: 9:30–17</span></td></tr>
               </tbody>
             </table>
-          </section>
-
-          <section class="card" style="background:var(--terra-soft);border-color:rgba(184,74,57,.25);">
-            <div class="bold text-sm" style="color:var(--terra);margin-bottom:4px;">Chiusure &amp; Aérobus BVA</div>
-            <div class="text-xs">• <strong>Chiusure settimanali:</strong> Lun Orsay/Cluny · Mar Louvre/Orangerie/Bourse.<br>• <strong>31 dic anticipate:</strong> Arco 16:00 (ult. 15:15) · Eiffel 19:00 · RATP gratis 17:00–12:00.<br>• <strong>Aérobus Beauvais:</strong> A01 Porte Maillot (RER A) o A04 La Villette; <strong>A02 sospesa</strong>.</div>
+            <div style="margin-top:10px;">
+              <label class="label">Note / Codice Pass+ (live)</label>
+              <div class="row">
+                <input id="note-gp" class="input" value="${esc(notes.gp)}" placeholder="Es. Note ingressi" />
+                <button type="button" class="btn btn-navy btn-sm" onclick="savePassNotes()">Salva</button>
+              </div>
+            </div>
           </section>
         </div>
       `;
     }
 
     function renderExtraChecklist() {
-      const custom = Object.entries(state.data.customChecklist || {}).map(([id, v]) => ({ id, custom: true, ...v }));
+      const list = tripState.checklist || [];
       const group = (title, items) => `
         <section class="card">
-          <div class="bold text-sm" style="color:var(--navy-deep);margin-bottom:8px;">${title}</div>
+          <div class="bold text-sm" style="margin-bottom:8px;">${title}</div>
           <div class="stack" style="gap:7px;">
-            ${items.map(c => {
-              const done = !!state.data.checklist?.[c.id];
-              return `
-                <label class="check-row ${done?'done':''}">
-                  <input type="checkbox" ${done?'checked':''} onchange="toggleCheck('${c.id}', this.checked)" />
-                  <div style="flex:1;min-width:0;">
-                    <div class="check-text bold text-sm">${esc(c.text)}</div>
-                    ${c.sub ? `<div class="text-xs muted">${esc(c.sub)}</div>` : ''}
-                  </div>
-                  ${c.custom ? `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);min-height:28px;padding:2px 6px;" onclick="event.preventDefault();deleteCustomCheck('${c.id}')">✕</button>` : ''}
-                </label>
-              `;
-            }).join('')}
+            ${items.map(c => `
+              <label class="check-row ${c.done?'done':''}">
+                <input type="checkbox" ${c.done?'checked':''} onchange="toggleCheck('${c.id}', this.checked)" />
+                <div style="flex:1;min-width:0;">
+                  <div class="check-text bold text-sm">${esc(c.text)}</div>
+                  ${c.sub ? `<div class="text-xs muted">${esc(c.sub)}</div>` : ''}
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);min-height:28px;padding:2px 6px;" onclick="event.preventDefault();deleteCheck('${c.id}')">✕</button>
+              </label>
+            `).join('')}
           </div>
         </section>
       `;
       return `
         <div class="stack">
-          <button type="button" class="btn btn-navy btn-full" onclick="openAddCheckModal()">+ Aggiungi voce</button>
-          ${group('Prenotazioni', [...BASE_CHECK_BOOKINGS, ...custom.filter(c=>c.group==='bookings')])}
-          ${group('In borsa / Valigia', [...BASE_CHECK_PACKING, ...custom.filter(c=>c.group!=='bookings')])}
+          <button type="button" class="btn btn-navy btn-full" onclick="openAddCheckModal()">+ Aggiungi voce checklist</button>
+          ${group('Prenotazioni', list.filter(c => c.group === 'bookings'))}
+          ${group('Valigia / Borsa', list.filter(c => c.group !== 'bookings'))}
         </div>
       `;
     }
 
     function renderExtraExpenses() {
       const bal = computeBalance();
-      const sorted = [...bal.entries].sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+      const sorted = [...bal.list].sort((a, b) => (b.ts || 0) - (a.ts || 0));
       return `
         <div class="stack">
           <section class="card-hero">
             <div class="text-xs" style="color:rgba(255,255,255,.78);">Totale viaggio condiviso</div>
             <div class="serif" style="font-size:30px;font-weight:700;">€${bal.total.toFixed(2)}</div>
-            <div style="margin-top:8px;background:rgba(212,175,106,.28);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:#F8F2E4;">⚖️ ${esc(bal.text)}</div>
+            <div style="margin-top:8px;background:rgba(200,164,100,.28);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:#E6CFA0;">⚖️ ${esc(bal.text)}</div>
             <div class="grid-2" style="margin-top:8px;font-size:12px;color:rgba(255,255,255,.88);">
               <div>Matteo: <strong>€${bal.mSum.toFixed(2)}</strong></div>
               <div>Anna: <strong>€${bal.aSum.toFixed(2)}</strong></div>
@@ -1573,7 +1663,7 @@
           </section>
 
           <section class="card">
-            <div class="bold text-sm" style="color:var(--navy-deep);margin-bottom:8px;">Aggiungi spesa</div>
+            <div class="bold text-sm" style="margin-bottom:8px;">Aggiungi spesa</div>
             <div class="stack" style="gap:8px;">
               <input id="ex-desc" class="input" placeholder="Descrizione (es. Cena bistrot)" />
               <div class="grid-2">
@@ -1581,15 +1671,15 @@
                 <select id="ex-cat" class="select"><option>Cibo</option><option>Trasporti</option><option>Musei</option><option>Shopping</option><option>Altro</option></select>
               </div>
               <div class="grid-2">
-                <select id="ex-who" class="select"><option value="Matteo" ${state.user==='matteo'?'selected':''}>Pagato da: Matteo</option><option value="Anna" ${state.user==='anna'?'selected':''}>Pagato da: Anna</option></select>
+                <select id="ex-who" class="select"><option value="Matteo" ${ui.user==='matteo'?'selected':''}>Pagato da: Matteo</option><option value="Anna" ${ui.user==='anna'?'selected':''}>Pagato da: Anna</option></select>
                 <button type="button" class="btn btn-navy" onclick="addExpense()">+ Aggiungi</button>
               </div>
             </div>
           </section>
 
           <section class="card stack" style="gap:8px;">
-            <div class="bold text-sm" style="color:var(--navy-deep);">Lista spese</div>
-            ${sorted.length ? sorted.map(([id, e]) => `
+            <div class="bold text-sm">Lista spese (${sorted.length})</div>
+            ${sorted.length ? sorted.map(e => `
               <div class="row-between" style="padding:8px 10px;border-radius:12px;background:var(--cream);border:1px solid #E3D9C6;">
                 <div>
                   <div class="bold text-sm">${esc(e.desc)}</div>
@@ -1597,7 +1687,7 @@
                 </div>
                 <div class="row">
                   <strong style="color:var(--navy-deep);">€${Number(e.amount).toFixed(2)}</strong>
-                  <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);min-height:28px;padding:2px 6px;" onclick="deleteExpense('${id}')">✕</button>
+                  <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);min-height:28px;padding:2px 6px;" onclick="deleteExpense('${e.id}')">✕</button>
                 </div>
               </div>
             `).join('') : '<div class="text-xs muted">Nessuna spesa inserita.</div>'}
@@ -1607,65 +1697,68 @@
     }
 
     // =========================================================================
-    // 8. MODALITÀ TORNELLO (FULL-SCREEN PASS VIEWER CON ZOOM & MULTI-ALLEGATO)
+    // 9. MODALITÀ TORNELLO (FULL-SCREEN VIEWER QR / PDF)
     // =========================================================================
-    let viewerState = { ticketId: null, attIndex: 0, zoom: 100, blobUrl: null };
+    let viewer = { ticketId: null, attIndex: 0, zoom: 100, blobUrl: null };
 
-    async function openQr(ticketId, attIndex = 0) {
-      const t = state.tickets.find(x => x.id === ticketId);
-      if (!t) return;
-      if (viewerState.blobUrl) { URL.revokeObjectURL(viewerState.blobUrl); viewerState.blobUrl = null; }
+    function openQr(ticketId, attIndex) {
+      const t = walletTickets.find(x => x.id === ticketId);
+      if (!t) return toast('Biglietto non trovato', 'err');
+      if (viewer.blobUrl) { URL.revokeObjectURL(viewer.blobUrl); viewer.blobUrl = null; }
+
       const atts = t.attachments || [];
-      const safeIdx = Math.min(Math.max(0, attIndex), Math.max(0, atts.length - 1));
-      viewerState = { ticketId, attIndex: safeIdx, zoom: 100, blobUrl: null };
+      const idx = Math.min(Math.max(0, attIndex || 0), Math.max(0, atts.length - 1));
+      viewer = { ticketId, attIndex: idx, zoom: 100, blobUrl: null };
 
-      const activeMeta = atts[safeIdx] || null;
-      const activeData = activeMeta ? await idbGet(activeMeta.id) : null;
-      if (activeData && activeData.type === 'pdf') {
-        viewerState.blobUrl = dataUrlToBlobUrl(activeData.dataUrl);
+      const active = atts[idx] || null;
+      const isPdf = active && active.mime === 'application/pdf';
+      if (isPdf && active.dataUrl) {
+        viewer.blobUrl = dataUrlToBlobUrl(active.dataUrl);
       }
+
+      const dayShort = (DAYS.find(d => d.id === t.day) || {}).short || t.day || '';
 
       document.getElementById('qr-inner').innerHTML = `
         <div class="row-between" style="border-bottom:1px solid #E2E8F0;padding-bottom:10px;">
           <div class="row" style="gap:6px;">
-            <span class="badge b-navy">${catMeta(t.cat).ico} ${esc(t.cat)}</span>
+            <span class="badge b-navy">${catMeta(t.category).ico} ${esc(t.category)}</span>
             <span class="badge b-muted">${ownerBadge(t.owner)}</span>
           </div>
           <button type="button" class="btn btn-soft btn-sm" onclick="closeQr()">Chiudi ✕</button>
         </div>
 
         <div>
-          <h2 class="serif" style="margin:0;font-size:22px;color:#0F172A;line-height:1.2;">${esc(t.title)}</h2>
-          <div class="text-xs bold" style="color:var(--gold-dark);margin-top:4px;">🗓️ ${esc(t.time || t.day)}</div>
-          ${t.addr ? `
+          <h2 class="serif" style="margin:0;font-size:22px;color:#0F1B33;line-height:1.2;">${esc(t.title)}</h2>
+          <div class="text-xs bold" style="color:var(--gold-dark);margin-top:4px;">🗓️ ${esc(dayShort)}${t.time ? ' · ' + esc(t.time) : ''}</div>
+          ${t.location ? `
             <div class="row-between" style="margin-top:6px;">
-              <span class="text-xs muted">📍 ${esc(t.addr)}</span>
-              <a class="btn btn-outline btn-sm" style="min-height:30px;padding:4px 9px;" href="${mapsUrl(t.addr)}" target="_blank" rel="noopener">Maps ↗</a>
+              <span class="text-xs muted">📍 ${esc(t.location)}</span>
+              <a class="btn btn-outline btn-sm" style="min-height:30px;padding:4px 9px;" href="${mapsUrl(t.location)}" target="_blank" rel="noopener">Maps ↗</a>
             </div>
           ` : ''}
         </div>
 
-        ${t.code ? `
+        ${t.pnr ? `
           <div class="card card-cream row-between" style="padding:10px 12px;">
             <div>
               <div class="label" style="margin:0;">Codice / PNR</div>
-              <div class="mono bold" style="font-size:20px;color:#0F172A;">${esc(t.code)}</div>
+              <div class="mono bold" style="font-size:20px;color:#0F1B33;">${esc(t.pnr)}</div>
             </div>
-            <button type="button" class="btn btn-navy btn-sm" onclick="copyText('${esc(t.code)}','PNR copiato!')">Copia 📋</button>
+            <button type="button" class="btn btn-navy btn-sm" onclick="copyText('${esc(t.pnr)}','PNR copiato!')">Copia 📋</button>
           </div>
         ` : ''}
 
         ${atts.length > 1 ? `
           <div class="chips-row" style="margin:0;padding:0;">
-            ${atts.map((a, idx) => `
-              <button type="button" class="chip ${idx === safeIdx ? 'active' : ''}" onclick="openQr('${t.id}', ${idx})">
-                ${a.type === 'pdf' ? '📄' : '🖼️'} ${esc(a.label || 'Allegato ' + (idx + 1))}
+            ${atts.map((a, i) => `
+              <button type="button" class="chip ${i === idx ? 'active' : ''}" onclick="openQr('${t.id}', ${i})">
+                ${a.mime === 'application/pdf' ? '📄' : '🖼️'} ${esc(a.label || 'File ' + (i + 1))}
               </button>
             `).join('')}
           </div>
         ` : ''}
 
-        ${activeData && activeData.type === 'image' ? `
+        ${active && !isPdf ? `
           <div class="row-between">
             <span class="text-xs bold muted">Modalità Tornello · Alza luminosità</span>
             <div class="row" style="gap:4px;">
@@ -1675,15 +1768,18 @@
             </div>
           </div>
           <div class="qr-stage">
-            <img id="qr-img" src="${activeData.dataUrl}" alt="Biglietto QR" style="width:100%;" />
+            <img id="qr-img" src="${active.dataUrl}" alt="Biglietto QR" style="width:100%;" />
           </div>
-        ` : activeData && activeData.type === 'pdf' ? `
-          <div class="card card-cream" style="text-align:center;padding:18px;">
-            <div style="font-size:38px;">📄</div>
-            <div class="bold text-sm" style="margin:4px 0 12px;">${esc(activeMeta.label || activeMeta.name)}</div>
-            <a class="btn btn-navy btn-full" href="${viewerState.blobUrl}" target="_blank" rel="noopener">📄 Apri PDF a schermo intero / Nuova scheda</a>
+        ` : active && isPdf ? `
+          <div class="card card-cream" style="text-align:center;padding:16px;">
+            <div style="font-size:36px;">📄</div>
+            <div class="bold text-sm" style="margin:4px 0 10px;">${esc(active.label || active.name)}</div>
+            <div class="grid-2">
+              <a class="btn btn-navy btn-sm" href="${viewer.blobUrl}" target="_blank" rel="noopener">Apri PDF ↗</a>
+              <a class="btn btn-outline btn-sm" href="${viewer.blobUrl}" download="${esc(active.name || 'biglietto.pdf')}">Scarica PDF</a>
+            </div>
             <div style="margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--border);height:320px;background:#fff;">
-              <iframe src="${viewerState.blobUrl}" style="width:100%;height:100%;border:none;" title="Anteprima PDF"></iframe>
+              <iframe src="${viewer.blobUrl}" style="width:100%;height:100%;border:none;" title="Anteprima PDF"></iframe>
             </div>
           </div>
         ` : `
@@ -1693,16 +1789,11 @@
           </div>
         `}
 
-        ${t.notes ? `
-          <div class="card" style="background:#FFFBEB;border-color:#FDE68A;color:#92400E;font-size:12px;font-weight:600;">
-            💡 ${esc(t.notes)}
-          </div>
-        ` : ''}
-
-        ${t.link ? `<a class="btn btn-soft btn-full" href="${esc(t.link)}" target="_blank" rel="noopener">Apri link prenotazione ↗</a>` : ''}
+        ${t.notes ? `<div class="card" style="background:#FFFBEB;border-color:#FDE68A;color:#92400E;font-size:12px;font-weight:600;">💡 ${esc(t.notes)}</div>` : ''}
+        ${t.url ? `<a class="btn btn-soft btn-full" href="${esc(t.url)}" target="_blank" rel="noopener">Apri link prenotazione ↗</a>` : ''}
 
         <div class="row-between" style="padding-top:10px;border-top:1px solid #E2E8F0;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="triggerQuickUpload('${t.id}', true)">+ Aggiungi altro file</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="triggerQuickUpload('${t.id}', true)">+ Aggiungi file</button>
           <button type="button" class="btn btn-navy btn-sm" onclick="closeQr();openTicketModal('${t.id}')">✏️ Modifica</button>
         </div>
       `;
@@ -1710,93 +1801,91 @@
     }
 
     function setQrZoom(delta) {
-      viewerState.zoom = delta === 0 ? 100 : Math.min(250, Math.max(75, viewerState.zoom + delta));
+      viewer.zoom = delta === 0 ? 100 : Math.min(250, Math.max(75, viewer.zoom + delta));
       const img = document.getElementById('qr-img');
       const lbl = document.getElementById('qr-zoom-lbl');
-      if (img) img.style.width = viewerState.zoom + '%';
-      if (lbl) lbl.textContent = viewerState.zoom + '%';
+      if (img) img.style.width = viewer.zoom + '%';
+      if (lbl) lbl.textContent = viewer.zoom + '%';
     }
 
     function closeQr() {
-      if (viewerState.blobUrl) { URL.revokeObjectURL(viewerState.blobUrl); viewerState.blobUrl = null; }
+      if (viewer.blobUrl) { URL.revokeObjectURL(viewer.blobUrl); viewer.blobUrl = null; }
       document.getElementById('qr-overlay').classList.remove('open');
     }
 
     // =========================================================================
-    // 9. CARICAMENTO RAPIDO 1-TAP & MODALE AGGIUNGI/MODIFICA BIGLIETTO
+    // 10. FLUSSO AGGIUNGI / MODIFICA BIGLIETTO 100% DETERMINISTICO
     // =========================================================================
-    let quickUploadTarget = { ticketId: null, reopenViewer: false };
-    function triggerQuickUpload(ticketId, reopenViewer = false) {
-      quickUploadTarget = { ticketId, reopenViewer };
-      document.getElementById('quick-upload-input').click();
-    }
+    let ticketDraft = null;
+    let pendingUploads = 0;
 
-    document.getElementById('quick-upload-input').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      e.target.value = '';
-      if (!files.length || !quickUploadTarget.ticketId) return;
-      const t = state.tickets.find(x => x.id === quickUploadTarget.ticketId);
-      if (!t) return;
-      if (!t.attachments) t.attachments = [];
-      toast(`Caricamento di ${files.length} file…`);
-      for (const f of files) {
-        try {
-          const proc = f.type === 'application/pdf' ? await processPdfFile(f) : await processImageFile(f);
-          const attId = 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-          await idbPut({ id: attId, ticketId: t.id, type: proc.type, name: proc.name, dataUrl: proc.dataUrl });
-          const defaultLbl = t.attachments.length === 0 ? 'Matteo' : (t.attachments.length === 1 ? 'Anna' : `File ${t.attachments.length + 1}`);
-          t.attachments.push({ id: attId, label: defaultLbl, type: proc.type, name: proc.name, thumb: proc.thumb });
-        } catch {}
+    function openTicketModal(id) {
+      const ex = id ? walletTickets.find(x => x.id === id) : null;
+      if (ex) {
+        ticketDraft = JSON.parse(JSON.stringify(ex));
+        ticketDraft.isNew = false;
+        if (!Array.isArray(ticketDraft.attachments)) ticketDraft.attachments = [];
+      } else {
+        ticketDraft = {
+          id: 'tkt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          isNew: true,
+          title: '',
+          category: 'Musei & Pass',
+          status: 'missing',
+          day: ui.day || '2026-12-26',
+          time: '10:00',
+          owner: 'Entrambi',
+          pnr: '',
+          location: '',
+          notes: '',
+          url: '',
+          attachments: []
+        };
       }
-      saveTicketsLocal();
-      toast('Biglietto pronto offline ✓');
-      render();
-      if (quickUploadTarget.reopenViewer) openQr(t.id, t.attachments.length - 1);
-    });
-
-    // Modale Aggiungi / Modifica Biglietto (Bottom Sheet)
-    let draftTicket = null;
-    let draftNewFiles = []; // { id, label, type, name, dataUrl, thumb }
-    let draftRemovedIds = [];
-
-    function openTicketModal(id = null) {
-      const ex = id ? state.tickets.find(x => x.id === id) : null;
-      draftTicket = ex
-        ? JSON.parse(JSON.stringify(ex))
-        : { id: 'tk-' + Date.now(), title: '', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-26', time: '', sortTime: '10:00', addr: '', code: '', link: '', notes: '', attachments: [] };
-      draftNewFiles = [];
-      draftRemovedIds = [];
-      renderTicketModalContent(!!ex);
+      pendingUploads = 0;
+      renderTicketModal();
     }
 
-    function renderTicketModalContent(isEdit) {
-      const t = draftTicket;
-      const allAtts = [...(t.attachments || []), ...draftNewFiles];
+    function syncDraftFromDom() {
+      if (!ticketDraft) return;
+      const g = id => { const el = document.getElementById(id); return el ? el.value : null; };
+      if (g('tk-title') !== null) ticketDraft.title = g('tk-title');
+      if (g('tk-cat') !== null) ticketDraft.category = g('tk-cat');
+      if (g('tk-owner') !== null) ticketDraft.owner = g('tk-owner');
+      if (g('tk-day') !== null) ticketDraft.day = g('tk-day');
+      if (g('tk-time') !== null) ticketDraft.time = g('tk-time');
+      if (g('tk-pnr') !== null) ticketDraft.pnr = g('tk-pnr');
+      if (g('tk-loc') !== null) ticketDraft.location = g('tk-loc');
+      if (g('tk-notes') !== null) ticketDraft.notes = g('tk-notes');
+      if (g('tk-url') !== null) ticketDraft.url = g('tk-url');
+    }
+
+    function renderTicketModal() {
+      const t = ticketDraft;
       openModal(`
         <div class="row-between" style="margin-bottom:12px;">
-          <h3 class="serif" style="margin:0;color:var(--navy-deep);">${isEdit ? 'Modifica Biglietto' : 'Nuovo Biglietto'}</h3>
+          <h3 class="serif" style="margin:0;">${t.isNew ? 'Nuovo Biglietto' : 'Modifica Biglietto'}</h3>
           <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
         </div>
 
         <div class="stack">
-          <!-- DROPZONE MULTI-FILE -->
           <label class="dropzone">
-            <div style="font-size:26px;">📷 📄</div>
-            <div class="bold text-sm" style="color:var(--navy-deep);margin-top:4px;">Tocca per scegliere screenshot QR o PDF</div>
-            <div class="text-xs muted">Puoi selezionare più file insieme (es. Matteo + Anna)</div>
-            <input type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="handleModalFiles(this)" />
+            <div style="font-size:24px;">📷 📄</div>
+            <div class="bold text-sm" style="margin-top:4px;">Tocca per allegare screenshot QR o PDF</div>
+            <div class="text-xs muted" id="upload-status-txt">${pendingUploads > 0 ? '⏳ Caricamento file in corso…' : 'Supporta più file insieme (es. Matteo + Anna)'}</div>
+            <input type="file" id="modal-file-inp" accept="image/*,application/pdf,.pdf" multiple style="display:none;" onchange="handleModalFileUpload(this)" />
           </label>
 
-          ${allAtts.length ? `
+          ${t.attachments.length ? `
             <div class="stack" style="gap:6px;">
-              ${allAtts.map((a, idx) => `
+              ${t.attachments.map((a, idx) => `
                 <div class="att-item">
-                  ${a.type === 'image' && a.thumb
-                    ? `<img src="${a.thumb}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />`
+                  ${a.mime && a.mime.startsWith('image/')
+                    ? `<img src="${a.dataUrl}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />`
                     : `<div style="width:36px;height:36px;border-radius:8px;background:var(--navy-soft);display:flex;align-items:center;justify-content:center;">📄</div>`
                   }
-                  <input class="input" style="padding:6px 9px;font-size:13px;" value="${esc(a.label || '')}" placeholder="Etichetta (es. Matteo)" oninput="renameDraftAtt('${a.id}', this.value)" />
-                  <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);min-height:32px;padding:4px 8px;" onclick="removeDraftAtt('${a.id}', ${isEdit})">✕</button>
+                  <input class="input" style="padding:6px 9px;font-size:13px;" value="${esc(a.label || '')}" placeholder="Etichetta (es. Matteo)" onchange="renameTicketAtt(${idx}, this.value)" />
+                  <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);min-height:32px;padding:4px 8px;" onclick="removeTicketAtt(${idx})">✕</button>
                 </div>
               `).join('')}
             </div>
@@ -1804,19 +1893,19 @@
 
           <div>
             <label class="label">Titolo *</label>
-            <input id="tk-title" class="input" value="${esc(t.title)}" placeholder="Es. Catacombe di Parigi" oninput="draftTicket.title=this.value" />
+            <input id="tk-title" class="input" value="${esc(t.title)}" placeholder="Es. Catacombe di Parigi" />
           </div>
 
           <div class="grid-2">
             <div>
               <label class="label">Categoria</label>
-              <select id="tk-cat" class="select" onchange="draftTicket.cat=this.value">
-                ${['Musei & Pass', 'Trasporti', 'Hotel', 'Ristoranti'].map(c => `<option ${t.cat===c?'selected':''}>${c}</option>`).join('')}
+              <select id="tk-cat" class="select">
+                ${['Musei & Pass', 'Trasporti', 'Hotel', 'Ristoranti'].map(c => `<option ${t.category===c?'selected':''}>${c}</option>`).join('')}
               </select>
             </div>
             <div>
               <label class="label">Intestatario</label>
-              <select id="tk-owner" class="select" onchange="draftTicket.owner=this.value">
+              <select id="tk-owner" class="select">
                 ${['Entrambi', 'Matteo', 'Anna'].map(o => `<option value="${o}" ${t.owner===o?'selected':''}>${ownerBadge(o)}</option>`).join('')}
               </select>
             </div>
@@ -1825,127 +1914,211 @@
           <div class="grid-2">
             <div>
               <label class="label">Giorno</label>
-              <select id="tk-day" class="select" onchange="draftTicket.day=this.value">
+              <select id="tk-day" class="select">
                 ${DAYS.map(d => `<option value="${d.id}" ${t.day===d.id?'selected':''}>${d.short}</option>`).join('')}
               </select>
             </div>
             <div>
               <label class="label">Orario</label>
-              <input id="tk-time" class="input" value="${esc(t.time)}" placeholder="Es. Mer 30 · 10:30" oninput="draftTicket.time=this.value" />
+              <input id="tk-time" class="input" value="${esc(t.time)}" placeholder="Es. 10:30" />
             </div>
           </div>
 
-          <details ${t.code || t.addr || t.notes || t.link ? 'open' : ''}>
-            <summary>Dettagli utili (PNR, Ingresso, Note, Link)</summary>
-            <div class="stack" style="margin-top:8px;">
-              <div><label class="label">Codice / PNR</label><input class="input mono" value="${esc(t.code)}" placeholder="Es. ABC123" oninput="draftTicket.code=this.value" /></div>
-              <div><label class="label">Indirizzo / Ingresso</label><input class="input" value="${esc(t.addr)}" placeholder="Es. Entrée Parvis" oninput="draftTicket.addr=this.value" /></div>
-              <div><label class="label">Promemoria / Note</label><textarea class="textarea" rows="2" oninput="draftTicket.notes=this.value">${esc(t.notes)}</textarea></div>
-              <div><label class="label">Link esterno (opz.)</label><input class="input" value="${esc(t.link)}" placeholder="https://..." oninput="draftTicket.link=this.value" /></div>
+          <div class="grid-2">
+            <div>
+              <label class="label">Codice / PNR</label>
+              <input id="tk-pnr" class="input mono" value="${esc(t.pnr)}" placeholder="Es. ABC123" />
             </div>
-          </details>
+            <div>
+              <label class="label">Indirizzo / Ingresso</label>
+              <input id="tk-loc" class="input" value="${esc(t.location)}" placeholder="Es. Entrée Parvis" />
+            </div>
+          </div>
+
+          <div>
+            <label class="label">Note / Promemoria</label>
+            <textarea id="tk-notes" class="textarea" rows="2" placeholder="Es. Portare documenti originali">${esc(t.notes)}</textarea>
+          </div>
+
+          <div>
+            <label class="label">Link esterno (opzionale)</label>
+            <input id="tk-url" class="input" value="${esc(t.url)}" placeholder="https://..." />
+          </div>
 
           <div class="row-between" style="margin-top:6px;">
-            ${isEdit ? `<button type="button" class="btn btn-terra btn-sm" onclick="deleteTicket('${t.id}')">Elimina</button>` : '<span></span>'}
+            ${!t.isNew ? `<button type="button" class="btn btn-terra btn-sm" onclick="confirmDeleteTicket('${t.id}')">Elimina</button>` : '<span></span>'}
             <div class="row">
               <button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button>
-              <button type="button" class="btn btn-navy" onclick="saveTicketModal(${isEdit})">Salva</button>
+              <button type="button" id="btn-save-ticket" class="btn btn-navy" ${pendingUploads > 0 ? 'disabled' : ''} onclick="saveTicket()">${pendingUploads > 0 ? 'Attendi file…' : 'Salva Biglietto'}</button>
             </div>
           </div>
         </div>
       `);
     }
 
-    async function handleModalFiles(inp) {
-      const files = Array.from(inp.files || []);
-      if (!files.length) return;
-      toast(`Elaborazione ${files.length} file…`);
-      const existingCount = (draftTicket.attachments || []).length + draftNewFiles.length;
-      for (let i = 0; i < files.length; i++) {
-        const f = files[i];
+    async function handleModalFileUpload(input) {
+      const files = Array.from(input.files || []);
+      input.value = '';
+      if (!files.length || !ticketDraft) return;
+      syncDraftFromDom();
+      pendingUploads += files.length;
+      const btn = document.getElementById('btn-save-ticket');
+      const txt = document.getElementById('upload-status-txt');
+      if (btn) { btn.disabled = true; btn.textContent = 'Caricamento file…'; }
+      if (txt) txt.textContent = '⏳ Elaborazione di ' + files.length + ' file…';
+
+      for (const f of files) {
         try {
-          const proc = f.type === 'application/pdf' ? await processPdfFile(f) : await processImageFile(f);
-          const attId = 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-          const idx = existingCount + i;
-          const lbl = idx === 0 ? 'Matteo' : (idx === 1 ? 'Anna' : `File ${idx + 1}`);
-          draftNewFiles.push({ id: attId, label: lbl, ...proc });
-        } catch {}
+          const att = await processUploadFile(f);
+          const idx = ticketDraft.attachments.length;
+          att.label = idx === 0 ? 'Matteo' : (idx === 1 ? 'Anna' : 'File ' + (idx + 1));
+          ticketDraft.attachments.push(att);
+        } catch (err) {
+          toast('Errore lettura file: ' + f.name, 'err');
+        } finally {
+          pendingUploads = Math.max(0, pendingUploads - 1);
+        }
       }
-      renderTicketModalContent(state.tickets.some(x => x.id === draftTicket.id));
+      renderTicketModal();
     }
 
-    function renameDraftAtt(attId, val) {
-      const a1 = (draftTicket.attachments || []).find(x => x.id === attId);
-      if (a1) a1.label = val;
-      const a2 = draftNewFiles.find(x => x.id === attId);
-      if (a2) a2.label = val;
-    }
-
-    function removeDraftAtt(attId, isEdit) {
-      draftTicket.attachments = (draftTicket.attachments || []).filter(x => x.id !== attId);
-      draftNewFiles = draftNewFiles.filter(x => x.id !== attId);
-      draftRemovedIds.push(attId);
-      renderTicketModalContent(isEdit);
-    }
-
-    async function saveTicketModal(isEdit) {
-      if (!draftTicket.title.trim()) return toast('Inserisci un titolo');
-      for (const id of draftRemovedIds) await idbDel(id);
-      for (const nf of draftNewFiles) {
-        await idbPut({ id: nf.id, ticketId: draftTicket.id, type: nf.type, name: nf.name, dataUrl: nf.dataUrl });
-        draftTicket.attachments.push({ id: nf.id, label: nf.label, type: nf.type, name: nf.name, thumb: nf.thumb });
+    function renameTicketAtt(idx, val) {
+      if (ticketDraft && ticketDraft.attachments[idx]) {
+        ticketDraft.attachments[idx].label = val;
       }
-      if (isEdit) {
-        const idx = state.tickets.findIndex(x => x.id === draftTicket.id);
-        if (idx >= 0) state.tickets[idx] = draftTicket;
-      } else {
-        state.tickets.push(draftTicket);
-      }
-      saveTicketsLocal();
-      closeModal();
-      toast('Biglietto salvato offline ✓');
-      render();
     }
 
-    async function deleteTicket(id) {
-      const t = state.tickets.find(x => x.id === id);
-      if (t && t.attachments) {
-        for (const a of t.attachments) await idbDel(a.id);
-      }
-      state.tickets = state.tickets.filter(x => x.id !== id);
-      saveTicketsLocal();
-      closeModal();
-      closeQr();
-      toast('Biglietto eliminato');
-      render();
+    function removeTicketAtt(idx) {
+      syncDraftFromDom();
+      ticketDraft.attachments.splice(idx, 1);
+      renderTicketModal();
     }
 
-    // Condivisione con Anna (navigator.share -> WhatsApp + fallback download)
+    async function saveTicket() {
+      if (!ticketDraft) return;
+      if (pendingUploads > 0) return toast('Attendi il completamento del caricamento file…');
+      syncDraftFromDom();
+
+      const titleEl = document.getElementById('tk-title');
+      if (!ticketDraft.title.trim()) {
+        if (titleEl) { titleEl.classList.add('err'); titleEl.focus(); }
+        return toast('Inserisci un titolo per il biglietto', 'err');
+      }
+
+      const isNew = ticketDraft.isNew;
+      const hasContent = ticketDraft.attachments.length > 0 || !!ticketDraft.pnr.trim();
+      const ticketObj = {
+        id: ticketDraft.id,
+        title: ticketDraft.title.trim(),
+        category: ticketDraft.category || 'Musei & Pass',
+        status: hasContent ? 'ready' : 'missing',
+        owner: ticketDraft.owner || 'Entrambi',
+        day: ticketDraft.day || '2026-12-26',
+        time: (ticketDraft.time || '').trim(),
+        pnr: (ticketDraft.pnr || '').trim(),
+        location: (ticketDraft.location || '').trim(),
+        notes: (ticketDraft.notes || '').trim(),
+        url: (ticketDraft.url || '').trim(),
+        attachments: [...ticketDraft.attachments],
+        updatedAt: Date.now()
+      };
+
+      try {
+        await WalletStore.put(ticketObj);
+        const idx = walletTickets.findIndex(x => x.id === ticketObj.id);
+        if (idx >= 0) walletTickets[idx] = ticketObj;
+        else walletTickets.unshift(ticketObj);
+        closeModal();
+        render();
+        toast(isNew ? '✅ Nuovo biglietto aggiunto' : '✅ Modifiche biglietto salvate', 'ok');
+      } catch (err) {
+        toast('❌ Errore salvataggio: ' + (err && err.message ? err.message : 'spazio esaurito'), 'err');
+      }
+    }
+
+    function confirmDeleteTicket(id) {
+      const t = walletTickets.find(x => x.id === id);
+      if (!t) return;
+      openModal(`
+        <h3 class="serif" style="margin:0 0 8px;">Elimina biglietto</h3>
+        <p class="text-sm muted" style="margin:0 0 14px;">Vuoi eliminare definitivamente <strong>${esc(t.title)}</strong> dal Portafoglio?</p>
+        <div class="row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button>
+          <button type="button" class="btn btn-terra" onclick="executeDeleteTicket('${id}')">Elimina</button>
+        </div>
+      `);
+    }
+
+    async function executeDeleteTicket(id) {
+      try {
+        await WalletStore.delete(id);
+        walletTickets = walletTickets.filter(x => x.id !== id);
+        closeModal();
+        closeQr();
+        render();
+        toast('🗑️ Biglietto eliminato', 'ok');
+      } catch (err) {
+        toast('Errore eliminazione biglietto', 'err');
+      }
+    }
+
+    // Caricamento rapido 1-tap dalla card
+    let quickTarget = { id: null, reopen: false };
+    function triggerQuickUpload(ticketId, reopen) {
+      quickTarget = { id: ticketId, reopen: !!reopen };
+      document.getElementById('quick-upload-input').click();
+    }
+
+    document.getElementById('quick-upload-input').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (!files.length || !quickTarget.id) return;
+      const t = walletTickets.find(x => x.id === quickTarget.id);
+      if (!t) return;
+      if (!Array.isArray(t.attachments)) t.attachments = [];
+      toast('Caricamento di ' + files.length + ' file…');
+      for (const f of files) {
+        try {
+          const att = await processUploadFile(f);
+          const idx = t.attachments.length;
+          att.label = idx === 0 ? 'Matteo' : (idx === 1 ? 'Anna' : 'File ' + (idx + 1));
+          t.attachments.push(att);
+        } catch (err) {
+          toast('Errore file: ' + f.name, 'err');
+        }
+      }
+      t.status = 'ready';
+      t.updatedAt = Date.now();
+      try {
+        await WalletStore.put(t);
+        render();
+        toast('✅ Biglietto caricato e salvato offline', 'ok');
+        if (quickTarget.reopen) openQr(t.id, t.attachments.length - 1);
+      } catch (err) {
+        toast('Errore salvataggio file', 'err');
+      }
+    });
+
+    // Export / Import JSON con Anna
     async function shareWalletWithAnna() {
-      const attachments = await idbAll();
-      const payload = JSON.stringify({ v: 2, tickets: state.tickets, attachments });
+      const payload = JSON.stringify({ v: 3, exportedAt: Date.now(), tickets: walletTickets });
       const fileName = 'Portafoglio_Parigi_Matteo_Anna.json';
       const blob = new Blob([payload], { type: 'application/json' });
       const file = new File([blob], fileName, { type: 'application/json' });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({
-            files: [file],
-            title: 'Portafoglio Parigi in Due',
-            text: 'Ecco i nostri biglietti aggiornati per Parigi! Importali nel Portafoglio.'
-          });
-          toast('Condiviso con successo ✓');
+          await navigator.share({ files: [file], title: 'Portafoglio Parigi in Due', text: 'Ecco i nostri biglietti aggiornati per Parigi!' });
+          toast('✅ Condiviso con successo', 'ok');
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
         }
       }
-      // Fallback download
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = fileName;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-      toast('File scaricato! Invialo ad Anna su WhatsApp ✓');
+      toast('✅ File scaricato! Invialo ad Anna su WhatsApp', 'ok');
     }
 
     function triggerImportWallet() {
@@ -1958,45 +2131,131 @@
       if (!f) return;
       try {
         const d = JSON.parse(await f.text());
-        if (!Array.isArray(d.tickets)) throw new Error('invalid');
-        // Salva tutti gli allegati in IndexedDB
-        if (Array.isArray(d.attachments)) {
-          for (const att of d.attachments) {
-            if (att && att.id) await idbPut(att);
-          }
-        }
-        // Merge intelligente per ID
+        if (!Array.isArray(d.tickets)) throw new Error('Formato non valido');
+        const map = new Map(walletTickets.map(t => [t.id, t]));
         let added = 0, updated = 0;
-        const map = new Map(state.tickets.map(t => [t.id, t]));
-        for (const incoming of d.tickets) {
-          if (map.has(incoming.id)) {
-            const cur = map.get(incoming.id);
+        for (const inc of d.tickets) {
+          if (!inc || !inc.id) continue;
+          if (map.has(inc.id)) {
+            const cur = map.get(inc.id);
             const mergedAtts = new Map((cur.attachments || []).map(a => [a.id, a]));
-            (incoming.attachments || []).forEach(a => mergedAtts.set(a.id, a));
-            map.set(incoming.id, {
-              ...cur,
-              ...incoming,
-              code: incoming.code || cur.code,
-              notes: incoming.notes || cur.notes,
-              attachments: Array.from(mergedAtts.values())
+            (inc.attachments || []).forEach(a => mergedAtts.set(a.id, a));
+            map.set(inc.id, {
+              ...cur, ...inc,
+              pnr: inc.pnr || cur.pnr || '',
+              notes: inc.notes || cur.notes || '',
+              attachments: Array.from(mergedAtts.values()),
+              updatedAt: Math.max(cur.updatedAt || 0, inc.updatedAt || Date.now())
             });
             updated++;
           } else {
-            map.set(incoming.id, incoming);
+            map.set(inc.id, inc);
             added++;
           }
         }
-        state.tickets = Array.from(map.values());
-        saveTicketsLocal();
-        toast(`Importati: ${added} nuovi, ${updated} aggiornati ✓`);
+        walletTickets = Array.from(map.values());
+        await WalletStore.bulkPut(walletTickets);
         render();
-      } catch {
-        toast('File JSON non valido');
+        toast('✅ Importati: ' + added + ' nuovi, ' + updated + ' aggiornati', 'ok');
+      } catch (err) {
+        toast('❌ File JSON non valido', 'err');
       }
     });
 
     // =========================================================================
-    // 10. ALTRE AZIONI & MODALI
+    // 11. PANNELLO DIAGNOSTICA & TEST SALVATAGGIO
+    // =========================================================================
+    function openDiagnosticsModal() {
+      const rulesJson = `{\n  "rules": {\n    "rooms": {\n      "$roomId": {\n        ".read": true,\n        ".write": true\n      }\n    }\n  }\n}`;
+      openModal(`
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3 class="serif" style="margin:0;">⚙️ Diagnostica &amp; Sync</h3>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="stack">
+          <div class="card card-cream" style="padding:10px 12px;">
+            <div class="row-between">
+              <span class="bold text-xs">Firebase RTDB</span>
+              <span class="badge ${ui.fbStatus==='live'?'b-sage':ui.fbStatus==='error'?'b-terra':'b-amber'}">${ui.fbStatus==='live'?'🟢 Connesso':ui.fbStatus==='error'?'🔴 Errore':'🟡 Offline'}</span>
+            </div>
+            ${ui.fbError ? `
+              <div class="text-xs" style="color:#B91C1C;margin-top:6px;"><strong>Dettaglio:</strong> ${esc(ui.fbError)}</div>
+              <div class="text-xs muted" style="margin-top:4px;">Se vedi PERMISSION_DENIED, incolla queste regole in Firebase → Realtime Database → Regole:</div>
+              <div class="code-box" style="margin-top:6px;">${esc(rulesJson)}</div>
+              <button type="button" class="btn btn-outline btn-sm btn-full" style="margin-top:6px;" onclick="copyText(${JSON.stringify(rulesJson)}, 'Regole copiate!')">Copia Regole JSON 📋</button>
+            ` : ''}
+          </div>
+
+          <div class="card" style="padding:10px 12px;">
+            <div class="row-between">
+              <span class="bold text-xs">Portafoglio IndexedDB v3</span>
+              <span class="badge ${WalletStore.mode==='idb'?'b-sage':'b-amber'}">${WalletStore.mode==='idb'?'OK · '+walletTickets.length+' biglietti':'Fallback locale'}</span>
+            </div>
+            ${WalletStore.error ? `<div class="text-xs muted" style="margin-top:4px;">${esc(WalletStore.error)}</div>` : ''}
+          </div>
+
+          <div>
+            <label class="label">Codice Viaggio (Stanza condivisa)</label>
+            <div class="row">
+              <input id="diag-room" class="input mono" value="${esc(ui.roomId)}" />
+              <button type="button" class="btn btn-soft btn-sm" onclick="copyText('${esc(ui.roomId)}','Codice copiato!')">Copia</button>
+            </div>
+            <button type="button" class="btn btn-navy btn-sm btn-full" style="margin-top:6px;" onclick="applyRoomFromDiag()">Applica Codice Stanza</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <button type="button" class="btn btn-gold btn-full" onclick="runSaveDiagnostics()">🧪 Esegui Test Salvataggio</button>
+          <div id="diag-test-out" class="text-xs"></div>
+        </div>
+      `);
+    }
+
+    function applyRoomFromDiag() {
+      const v = sanitizeRoom(document.getElementById('diag-room').value);
+      closeModal();
+      connectFirebaseRoom(v);
+      toast('✅ Stanza attiva: ' + v, 'ok');
+    }
+
+    async function runSaveDiagnostics() {
+      const out = document.getElementById('diag-test-out');
+      if (!out) return;
+      out.innerHTML = '⏳ Test in corso…';
+      const res = [];
+
+      // Test 1: localStorage
+      const lsOk = lsSet('parigi_diag_test', String(Date.now()));
+      res.push(lsOk ? '✅ localStorage: OK' : '❌ localStorage: Bloccato');
+
+      // Test 2: IndexedDB
+      try {
+        const testId = '__diag_test__';
+        await WalletStore.put({ id: testId, title: 'test', updatedAt: Date.now(), attachments: [] });
+        await WalletStore.delete(testId);
+        res.push('✅ IndexedDB (' + WalletStore.mode + '): Scrittura/Eliminazione OK');
+      } catch (e) {
+        res.push('❌ IndexedDB: ' + (e.message || 'Errore'));
+      }
+
+      // Test 3: Firebase
+      if (fbDb) {
+        try {
+          await fbDb.ref('rooms/' + ui.roomId + '/_ping').set(Date.now());
+          res.push('✅ Firebase RTDB: Scrittura live OK');
+        } catch (e) {
+          res.push('❌ Firebase RTDB: ' + (e.code || e.message || 'Errore'));
+        }
+      } else {
+        res.push('⚠️ Firebase RTDB: Non inizializzato');
+      }
+
+      out.innerHTML = '<div class="card card-cream" style="padding:10px;">' + res.join('<br>') + '</div>';
+    }
+
+    // =========================================================================
+    // 12. CRUD ITINERARIO, RISTORANTI, CHECKLIST, SPESE, GPS
     // =========================================================================
     function openModal(html) {
       document.getElementById('modal-sheet').innerHTML = html;
@@ -2004,54 +2263,207 @@
     }
     function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); }
 
-    function setTab(t) {
-      state.tab = t;
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function switchUser(u) { state.user = u; lsSet(LS.user, u); toast(`Profilo: ${u === 'matteo' ? 'Matteo' : 'Anna'}`); render(); }
-    function selectDay(d) { state.day = d; render(); }
-    function goToDay(d) { state.day = d; setTab('itinerary'); }
-    function goToExpenses() { state.extraSub = 'expenses'; setTab('extra'); }
-    function setExtraSub(s) { state.extraSub = s; render(); }
-    function setFoodFilter(f) { state.foodFilter = f; render(); }
-    function setWalletCat(c) { state.walletCat = c; render(); }
-    function setWalletOwner(o) { state.walletOwner = o; render(); }
+    function setTab(t) { ui.tab = t; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function switchUser(u) { ui.user = u; lsSet('parigi_user_v3', u); toast('Profilo: ' + (u === 'matteo' ? 'Matteo' : 'Anna'), 'ok'); render(); }
+    function selectDay(d) { ui.day = d; render(); }
+    function goToDay(d) { ui.day = d; setTab('itinerary'); }
+    function goToExtra(sub) { ui.extraSub = sub; setTab('extra'); }
+    function goToFoodMatch() { ui.foodFilter = '✨ Match'; setTab('food'); }
+    function setExtraSub(s) { ui.extraSub = s; render(); }
+    function setFoodFilter(f) { ui.foodFilter = f; render(); }
+    function setWalletCat(c) { ui.walletCat = c; render(); }
+    function setWalletOwner(o) { ui.walletOwner = o; render(); }
 
-    function openRoomModal() {
+    // Itinerario CRUD
+    function toggleEventDone(id, isCustom, val) {
+      if (isCustom) {
+        const item = (tripState.customEvents || []).find(x => x.id === id);
+        if (item) item.done = !!val;
+      } else {
+        if (!tripState.eventOverrides[id]) tripState.eventOverrides[id] = {};
+        tripState.eventOverrides[id].done = !!val;
+      }
+      commitTripState();
+    }
+
+    function openEventModal(id, isCustom) {
+      let ev = { id: null, day: ui.day, time: '15:00', title: '', desc: '', addr: '', isCustom: true };
+      if (id) {
+        if (isCustom) {
+          const c = (tripState.customEvents || []).find(x => x.id === id);
+          if (c) ev = { ...c, isCustom: true };
+        } else {
+          const b = BASE_ITINERARY.find(x => x.id === id);
+          const o = tripState.eventOverrides[id] || {};
+          if (b) ev = { ...b, title: o.title || b.title, time: o.time || b.time, desc: o.desc !== undefined ? o.desc : b.desc, isCustom: false };
+        }
+      }
       openModal(`
-        <div class="row-between" style="margin-bottom:10px;">
-          <h3 class="serif" style="margin:0;color:var(--navy-deep);">Codice Viaggio (Live)</h3>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
-        </div>
-        <p class="text-sm muted" style="margin-top:0;">Matteo e Anna devono usare lo stesso codice per sincronizzare tutto in tempo reale.</p>
+        <h3 class="serif" style="margin:0 0 12px;">${id ? 'Modifica Tappa' : 'Nuova Tappa · ' + (DAYS.find(d=>d.id===ui.day)||{}).short}</h3>
         <div class="stack">
-          <div class="row">
-            <input id="rm-inp" class="input mono" value="${esc(state.roomId)}" />
-            <button type="button" class="btn btn-soft btn-sm" onclick="copyText('${esc(state.roomId)}','Codice copiato!')">Copia</button>
+          <div><label class="label">Orario</label><input id="ev-time" type="time" class="input" value="${esc(ev.time || '15:00')}" /></div>
+          <div><label class="label">Titolo *</label><input id="ev-title" class="input" value="${esc(ev.title)}" placeholder="Es. Pausa macarons" /></div>
+          <div><label class="label">Note / Descrizione</label><textarea id="ev-desc" class="textarea" rows="2">${esc(ev.desc || '')}</textarea></div>
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button>
+            <button type="button" class="btn btn-navy" onclick="saveEvent('${id || ''}', ${!!ev.isCustom})">Salva Tappa</button>
           </div>
-          <button type="button" class="btn btn-navy btn-full" onclick="applyRoomCode()">Cambia stanza</button>
         </div>
       `);
     }
-    function applyRoomCode() {
-      const v = sanitizeRoom(document.getElementById('rm-inp').value);
+
+    function saveEvent(id, isCustom) {
+      const title = (document.getElementById('ev-title').value || '').trim();
+      const time = (document.getElementById('ev-time').value || '15:00').trim();
+      const desc = (document.getElementById('ev-desc').value || '').trim();
+      if (!title) return toast('Inserisci un titolo', 'err');
+
+      if (!id) {
+        tripState.customEvents.push({
+          id: 'ev_' + Date.now(), day: ui.day, time, status: 'INFO', title, desc, addr: title + ', Paris', done: false
+        });
+      } else if (isCustom) {
+        const item = tripState.customEvents.find(x => x.id === id);
+        if (item) { item.title = title; item.time = time; item.desc = desc; }
+      } else {
+        if (!tripState.eventOverrides[id]) tripState.eventOverrides[id] = {};
+        tripState.eventOverrides[id].title = title;
+        tripState.eventOverrides[id].time = time;
+        tripState.eventOverrides[id].desc = desc;
+      }
       closeModal();
-      subscribeRoom(v);
-      toast('Stanza attiva: ' + v);
+      commitTripState(id ? '✅ Tappa aggiornata' : '✅ Nuova tappa aggiunta');
     }
 
+    function deleteEvent(id, isCustom) {
+      if (isCustom) {
+        tripState.customEvents = tripState.customEvents.filter(x => x.id !== id);
+      } else {
+        if (!tripState.eventOverrides[id]) tripState.eventOverrides[id] = {};
+        tripState.eventOverrides[id].deleted = true;
+      }
+      commitTripState('🗑️ Tappa rimossa');
+    }
+
+    // Ristoranti CRUD
+    function toggleVote(restId, who) {
+      if (!tripState.restaurantVotes[restId]) tripState.restaurantVotes[restId] = { matteo: false, anna: false };
+      tripState.restaurantVotes[restId][who] = !tripState.restaurantVotes[restId][who];
+      const v = tripState.restaurantVotes[restId];
+      commitTripState(v.matteo && v.anna ? '✨ MATCH! Piace a entrambi!' : '');
+    }
+
+    function openBookModal(restId) {
+      const r = BASE_RESTAURANTS.find(x => x.id === restId);
+      if (!r) return;
+      const b = tripState.restaurantBooked[restId] || {};
+      openModal(`
+        <h3 class="serif" style="margin:0 0 10px;">Prenota · ${esc(r.name)}</h3>
+        <div class="stack">
+          <div><label class="label">Giorno</label><select id="bk-day" class="select">${DAYS.map(d=>`<option value="${d.id}" ${(b.day||'2026-12-31')===d.id?'selected':''}>${d.label}</option>`).join('')}</select></div>
+          <div><label class="label">Orario</label><input id="bk-time" type="time" class="input" value="${esc(b.time||'20:00')}" /></div>
+          <div><label class="label">Note</label><input id="bk-note" class="input" value="${esc(b.note||'')}" placeholder="Es. A nome Matteo" /></div>
+          <div class="row-between">
+            ${b.day ? `<button type="button" class="btn btn-terra btn-sm" onclick="saveBook('${restId}', false)">Rimuovi</button>` : '<span></span>'}
+            <div class="row">
+              <button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button>
+              <button type="button" class="btn btn-sage" onclick="saveBook('${restId}', true)">Salva</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveBook(restId, booked) {
+      if (booked) {
+        tripState.restaurantBooked[restId] = {
+          day: document.getElementById('bk-day').value,
+          time: document.getElementById('bk-time').value || '20:00',
+          note: (document.getElementById('bk-note').value || '').trim()
+        };
+      } else {
+        delete tripState.restaurantBooked[restId];
+      }
+      closeModal();
+      commitTripState(booked ? '✅ Prenotato e aggiunto in Itinerario' : 'Prenotazione rimossa');
+    }
+
+    // Pass Notes
+    function savePassNotes() {
+      const cb = document.getElementById('note-cb');
+      const gp = document.getElementById('note-gp');
+      tripState.passNotes = { cb: cb ? cb.value.trim() : '', gp: gp ? gp.value.trim() : '' };
+      commitTripState('✅ Note Pass salvate');
+    }
+
+    // Checklist CRUD
+    function toggleCheck(id, val) {
+      const item = tripState.checklist.find(c => c.id === id);
+      if (item) item.done = !!val;
+      commitTripState();
+    }
+
+    function openAddCheckModal() {
+      openModal(`
+        <h3 class="serif" style="margin:0 0 12px;">Nuova voce checklist</h3>
+        <div class="stack">
+          <div><label class="label">Testo *</label><input id="ck-txt" class="input" placeholder="Es. Adattatore USB" /></div>
+          <div><label class="label">Gruppo</label><select id="ck-grp" class="select"><option value="packing">Valigia / Borsa</option><option value="bookings">Prenotazioni</option></select></div>
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button>
+            <button type="button" class="btn btn-navy" onclick="saveNewCheck()">Aggiungi</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewCheck() {
+      const text = (document.getElementById('ck-txt').value || '').trim();
+      if (!text) return toast('Inserisci un testo', 'err');
+      tripState.checklist.push({ id: 'ck_' + Date.now(), group: document.getElementById('ck-grp').value, text, sub: '', done: false });
+      closeModal();
+      commitTripState('✅ Voce aggiunta');
+    }
+
+    function deleteCheck(id) {
+      tripState.checklist = tripState.checklist.filter(c => c.id !== id);
+      commitTripState('🗑️ Voce eliminata');
+    }
+
+    // Spese CRUD
+    function addExpense() {
+      const desc = (document.getElementById('ex-desc').value || '').trim();
+      const amount = parseFloat(document.getElementById('ex-amt').value);
+      if (!desc || isNaN(amount) || amount <= 0) return toast('Inserisci descrizione e importo valido', 'err');
+      tripState.expenses.push({
+        id: 'exp_' + Date.now(),
+        desc,
+        amount,
+        pagatoDa: document.getElementById('ex-who').value,
+        category: document.getElementById('ex-cat').value,
+        date: new Date().toISOString().slice(0, 10),
+        ts: Date.now()
+      });
+      commitTripState('✅ Spesa aggiunta');
+    }
+
+    function deleteExpense(id) {
+      tripState.expenses = tripState.expenses.filter(e => e.id !== id);
+      commitTripState('🗑️ Spesa eliminata');
+    }
+
+    // GPS & Under 26
     function openGpsModal() {
-      const who = state.user === 'matteo' ? 'Matteo' : 'Anna';
-      const locM = state.data.gps?.matteo, locA = state.data.gps?.anna;
+      const who = ui.user === 'matteo' ? 'Matteo' : 'Anna';
+      const locM = tripState.gps.matteo, locA = tripState.gps.anna;
       const dist = (locM && locA) ? (() => {
         const km = haversineKm(locM.lat, locM.lng, locA.lat, locA.lng);
-        return km < 1 ? `${Math.round(km * 1000)} m tra voi` : `${km.toFixed(2)} km tra voi`;
+        return km < 1 ? Math.round(km * 1000) + ' m tra voi' : km.toFixed(2) + ' km tra voi';
       })() : '';
+
       openModal(`
         <div class="row-between" style="margin-bottom:8px;">
-          <h3 class="serif" style="margin:0;color:var(--navy-deep);">📍 Raggiungimi! (GPS Live)</h3>
+          <h3 class="serif" style="margin:0;">📍 Raggiungimi! (GPS Live)</h3>
           <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
         </div>
         ${dist ? `<div class="badge b-sage" style="margin-bottom:10px;">Distanza attuale: ${dist}</div>` : ''}
@@ -2060,11 +2472,11 @@
           <button type="button" class="btn btn-sage btn-full" onclick="sendGps()">Invia posizione di ${who}</button>
           <div class="divider"></div>
           ${['matteo','anna'].map(k => {
-            const l = state.data.gps?.[k], nm = k === 'matteo' ? 'Matteo' : 'Anna';
+            const l = tripState.gps[k], nm = k === 'matteo' ? 'Matteo' : 'Anna';
             return l ? `
               <div class="row-between" style="font-size:12px;">
                 <div>
-                  <strong>${nm}</strong> · <span class="muted">${relTime(l.timestamp)}${l.accuracy ? ` (±${Math.round(l.accuracy)}m)` : ''}</span>
+                  <strong>${nm}</strong> · <span class="muted">${relTime(l.timestamp)}</span>
                   ${l.note ? `<div class="text-xs" style="color:var(--navy);">“${esc(l.note)}”</div>` : ''}
                 </div>
                 <a class="btn btn-navy btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}&travelmode=walking" target="_blank" rel="noopener">A piedi ↗</a>
@@ -2074,24 +2486,22 @@
         </div>
       `);
     }
+
     function sendGps() {
-      if (!navigator.geolocation) return toast('GPS non supportato');
-      const note = (document.getElementById('gps-note')?.value || '').trim();
+      if (!navigator.geolocation) return toast('GPS non supportato', 'err');
+      const note = (document.getElementById('gps-note').value || '').trim();
       toast('Rilevamento GPS…');
       navigator.geolocation.getCurrentPosition(pos => {
-        const obj = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy || 0, timestamp: Date.now(), note };
-        if (!state.data.gps) state.data.gps = {};
-        state.data.gps[state.user] = obj;
-        fbSet(`gps/${state.user}`, obj);
-        toast('Posizione inviata! 📍');
+        tripState.gps[ui.user] = { lat: pos.coords.latitude, lng: pos.coords.longitude, timestamp: Date.now(), note };
+        commitTripState('📍 Posizione inviata!');
         openGpsModal();
-      }, () => toast('Permesso GPS negato (serve HTTPS)'));
+      }, () => toast('Permesso GPS negato (serve HTTPS)', 'err'));
     }
 
     function openUnder26Modal() {
       openModal(`
         <div class="row-between" style="margin-bottom:8px;">
-          <h3 class="serif" style="margin:0;color:var(--navy-deep);">Regola Under 26 UE</h3>
+          <h3 class="serif" style="margin:0;">Regola Under 26 UE</h3>
           <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
         </div>
         <div class="stack text-sm">
@@ -2102,146 +2512,13 @@
       `);
     }
 
-    function toggleStopDone(id, val) {
-      if (!state.data.itineraryDone) state.data.itineraryDone = {};
-      state.data.itineraryDone[id] = !!val;
-      fbSet(`itineraryDone/${id}`, !!val);
-      render();
-    }
-    function openAddStopModal() {
-      openModal(`
-        <h3 class="serif" style="margin:0 0 12px;color:var(--navy-deep);">Nuova tappa · ${DAYS.find(d=>d.id===state.day)?.short}</h3>
-        <div class="stack">
-          <div><label class="label">Orario</label><input id="cs-time" type="time" class="input" value="15:00" /></div>
-          <div><label class="label">Titolo *</label><input id="cs-title" class="input" placeholder="Es. Pausa macarons" /></div>
-          <div><label class="label">Note</label><textarea id="cs-desc" class="textarea" rows="2"></textarea></div>
-          <div class="row" style="justify-content:flex-end;">
-            <button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button>
-            <button type="button" class="btn btn-navy" onclick="saveCustomStop()">Aggiungi</button>
-          </div>
-        </div>
-      `);
-    }
-    function saveCustomStop() {
-      const title = document.getElementById('cs-title').value.trim();
-      if (!title) return toast('Inserisci un titolo');
-      const id = 'cs-' + Date.now();
-      const obj = { day: state.day, time: document.getElementById('cs-time').value || '15:00', status: 'INFO', title, desc: document.getElementById('cs-desc').value.trim(), addr: title + ', Paris' };
-      if (!state.data.customStops) state.data.customStops = {};
-      state.data.customStops[id] = obj;
-      fbSet(`customStops/${id}`, obj);
-      closeModal(); toast('Tappa aggiunta ✓'); render();
-    }
-    function deleteCustomStop(id) {
-      delete state.data.customStops[id];
-      fbRemove(`customStops/${id}`);
-      toast('Tappa eliminata'); render();
-    }
-
-    function toggleVote(restId, who) {
-      if (!state.data.restaurants) state.data.restaurants = {};
-      if (!state.data.restaurants[restId]) state.data.restaurants[restId] = {};
-      const next = !state.data.restaurants[restId][who];
-      state.data.restaurants[restId][who] = next;
-      fbSet(`restaurants/${restId}/${who}`, next);
-      if (state.data.restaurants[restId].matteo && state.data.restaurants[restId].anna) toast('✨ MATCH! Piace a entrambi!');
-      render();
-    }
-    function openBookModal(restId) {
-      const r = BASE_RESTAURANTS.find(x => x.id === restId); if (!r) return;
-      const st = state.data.restaurants?.[restId] || {};
-      openModal(`
-        <h3 class="serif" style="margin:0 0 10px;color:var(--navy-deep);">Prenota · ${esc(r.name)}</h3>
-        <div class="stack">
-          <div><label class="label">Giorno</label><select id="bk-day" class="select">${DAYS.map(d=>`<option value="${d.id}" ${(st.day||'2026-12-31')===d.id?'selected':''}>${d.label}</option>`).join('')}</select></div>
-          <div><label class="label">Orario</label><input id="bk-time" type="time" class="input" value="${esc(st.time||'20:00')}" /></div>
-          <div><label class="label">Note</label><input id="bk-note" class="input" value="${esc(st.note||'')}" placeholder="Es. A nome Matteo" /></div>
-          <div class="row-between">
-            ${st.booked ? `<button type="button" class="btn btn-terra btn-sm" onclick="saveBook('${restId}',false)">Rimuovi</button>` : '<span></span>'}
-            <div class="row"><button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button><button type="button" class="btn btn-sage" onclick="saveBook('${restId}',true)">Salva</button></div>
-          </div>
-        </div>
-      `);
-    }
-    function saveBook(restId, booked) {
-      if (!state.data.restaurants) state.data.restaurants = {};
-      if (!state.data.restaurants[restId]) state.data.restaurants[restId] = {};
-      const patch = booked ? {
-        booked: true,
-        day: document.getElementById('bk-day').value,
-        time: document.getElementById('bk-time').value,
-        note: document.getElementById('bk-note').value.trim()
-      } : { booked: false, day: null, time: null, note: '' };
-      Object.assign(state.data.restaurants[restId], patch);
-      fbUpdate(`restaurants/${restId}`, patch);
-      closeModal(); toast(booked ? 'Prenotato e aggiunto in Itinerario ✓' : 'Prenotazione rimossa'); render();
-    }
-
-    function toggleCheck(id, val) {
-      if (!state.data.checklist) state.data.checklist = {};
-      state.data.checklist[id] = !!val;
-      fbSet(`checklist/${id}`, !!val);
-      render();
-    }
-    function openAddCheckModal() {
-      openModal(`
-        <h3 class="serif" style="margin:0 0 12px;color:var(--navy-deep);">Nuova voce checklist</h3>
-        <div class="stack">
-          <div><label class="label">Testo *</label><input id="ck-txt" class="input" /></div>
-          <div><label class="label">Gruppo</label><select id="ck-grp" class="select"><option value="packing">In borsa / Valigia</option><option value="bookings">Prenotazioni</option></select></div>
-          <div class="row" style="justify-content:flex-end;"><button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button><button type="button" class="btn btn-navy" onclick="saveCustomCheck()">Aggiungi</button></div>
-        </div>
-      `);
-    }
-    function saveCustomCheck() {
-      const text = document.getElementById('ck-txt').value.trim(); if (!text) return toast('Inserisci testo');
-      const id = 'cc-' + Date.now();
-      const obj = { text, group: document.getElementById('ck-grp').value, sub: '' };
-      if (!state.data.customChecklist) state.data.customChecklist = {};
-      state.data.customChecklist[id] = obj;
-      fbSet(`customChecklist/${id}`, obj);
-      closeModal(); toast('Voce aggiunta ✓'); render();
-    }
-    function deleteCustomCheck(id) {
-      delete state.data.customChecklist[id];
-      delete state.data.checklist[id];
-      fbRemove(`customChecklist/${id}`);
-      fbRemove(`checklist/${id}`);
-      render();
-    }
-    function addExpense() {
-      const desc = document.getElementById('ex-desc').value.trim();
-      const amount = parseFloat(document.getElementById('ex-amt').value);
-      if (!desc || isNaN(amount)) return toast('Inserisci descrizione e importo');
-      const id = 'exp-' + Date.now();
-      const obj = { desc, amount, pagatoDa: document.getElementById('ex-who').value, category: document.getElementById('ex-cat').value, date: new Date().toISOString().slice(0,10), ts: Date.now() };
-      if (!state.data.expenses) state.data.expenses = {};
-      state.data.expenses[id] = obj;
-      fbSet(`expenses/${id}`, obj);
-      toast('Spesa aggiunta ✓'); render();
-    }
-    function deleteExpense(id) {
-      delete state.data.expenses[id];
-      fbRemove(`expenses/${id}`);
-      toast('Spesa eliminata'); render();
-    }
-
-    // Esposizione globale per gli handler HTML
-    Object.assign(window, {
-      setTab, switchUser, selectDay, goToDay, goToExpenses, setExtraSub, setFoodFilter,
-      setWalletCat, setWalletOwner,
-      openRoomModal, applyRoomCode, openGpsModal, sendGps, openUnder26Modal, closeModal,
-      toggleStopDone, openAddStopModal, saveCustomStop, deleteCustomStop,
-      toggleVote, openBookModal, saveBook, toggleCheck, openAddCheckModal, saveCustomCheck,
-      deleteCustomCheck, addExpense, deleteExpense,
-      openQr, setQrZoom, closeQr, triggerQuickUpload, openTicketModal, handleModalFiles,
-      renameDraftAtt, removeDraftAtt, saveTicketModal, deleteTicket,
-      shareWalletWithAnna, triggerImportWallet, copyText
+    // =========================================================================
+    // 13. AVVIO APPLICAZIONE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initWallet();
+      connectFirebaseRoom(ui.roomId);
     });
-
-    // Avvio
-    render();
-    subscribeRoom(state.roomId);
   </script>
 </body>
 </html>
