@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Parigi in Due — Matteo & Anna · 26 Dic – 1 Gen</title>
+
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1B2A4A',
+            slateBlue: '#334D73',
+            navyLight: '#EDF0F6',
+            champagne: '#B89352',
+            champagneTint: '#F9F3E8',
+            cream: '#FAF8F5',
+            cardBorder: '#E8E2D9',
+            sage: '#2E6F40',
+            sageTint: '#EAF4ED',
+            terracotta: '#B84A39',
+            terracottaTint: '#FCEEEB',
+            charcoal: '#1E2024',
+            muted: '#6B7280',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      background-color: #FAF8F5;
+      color: #1E2024;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .glass-header {
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeSlide 0.2s ease-out forwards; }
+
+    /* Effetto biglietto / boarding pass */
+    .ticket-notch {
+      position: relative;
+    }
+    .ticket-notch::before, .ticket-notch::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #FAF8F5;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid #E8E2D9;
+    }
+    .ticket-notch::before { left: -8px; }
+    .ticket-notch::after { right: -8px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER STICKY GLASSMORFICO                                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 glass-header border-b border-cardBorder">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="font-serif text-lg sm:text-xl font-bold text-navy leading-tight truncate">
+          Parigi in Due <span class="text-champagne font-normal italic">· Matteo & Anna</span>
+        </h1>
+        <div class="flex items-center gap-2 text-[11px] text-muted mt-0.5">
+          <span>26 Dic – 1 Gen</span>
+          <span>·</span>
+          <span id="sync-status-indicator" class="inline-flex items-center gap-1 font-medium text-sage">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+            <span id="sync-status-text">Locale</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Switch rapido Matteo / Anna -->
+        <div class="inline-flex bg-white border border-cardBorder rounded-full p-0.5 shadow-2xs">
+          <button data-switch-user="matteo" class="btn-switch-user px-2.5 py-1 rounded-full text-[11px] font-semibold transition bg-navy text-white">
+            Matteo
+          </button>
+          <button data-switch-user="anna" class="btn-switch-user px-2.5 py-1 rounded-full text-[11px] font-semibold transition text-muted">
+            Anna
+          </button>
+        </div>
+
+        <!-- Stanza Condivisa -->
+        <button id="btn-room-modal" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-champagne text-white text-[11px] font-semibold shadow-2xs active:scale-95 transition" title="Codice Viaggio condiviso">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          <span id="room-code-badge" class="hidden sm:inline">PARIGI-2026</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENUTO PRINCIPALE (5 TAB)                                          -->
+  <!-- ===================================================================== -->
+  <main id="app-content" class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 pb-6"></main>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM TAB BAR FISSA A 5 TAB                                          -->
+  <!-- ===================================================================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 glass-nav border-t border-cardBorder shadow-[0_-4px_20px_rgba(27,42,74,0.06)]">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
+      <button data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition text-navy">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>Home</span>
+      </button>
+      <button data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition text-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span>Itinerario</span>
+      </button>
+      <button data-tab="wallet" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition text-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+        <span>Portafoglio</span>
+      </button>
+      <button data-tab="food" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition text-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Food & Drink</span>
+      </button>
+      <button data-tab="checklist" class="nav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition text-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span>Checklist</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL STANDARD -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 bg-navy/45 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modal-box" class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-cardBorder shadow-2xl max-h-[90vh] overflow-y-auto p-5 animate-fade"></div>
+  </div>
+
+  <!-- VISUALIZZATORE FULL-SCREEN QR / TORNELLO -->
+  <div id="qr-backdrop" class="fixed inset-0 z-50 bg-white hidden flex-col overflow-y-auto animate-fade">
+    <div id="qr-content" class="max-w-lg w-full mx-auto flex-1 flex flex-col p-4 pb-8"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-[90%] max-w-sm"></div>
+
+  <!-- INPUT NASCOSTO PER IMPORTAZIONE JSON PORTAFOGLIO -->
+  <input type="file" id="import-wallet-input" accept="application/json" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- LOGICA APP + INDEXEDDB + LOCALSTORAGE + FIREBASE OPZIONALE            -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Configurazione ambiente (opzionale: se assente su GitHub Pages usa automaticamente localStorage + IndexedDB)
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'parigi-matteo-anna-2026';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeRoom = null;
+
+    // -----------------------------------------------------------------------
+    // INDEXEDDB PER ALLEGATI BIGLIETTI (PDF & IMMAGINI QR OFFLINE)
+    // -----------------------------------------------------------------------
+    const IDB_NAME = 'ParigiInDueWalletDB';
+    const IDB_STORE = 'attachments';
+    let idbPromise = null;
+
+    function openWalletDB() {
+      if (idbPromise) return idbPromise;
+      idbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains(IDB_STORE)) {
+            idb.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+      return idbPromise;
+    }
+
+    async function saveAttachment(ticketId, attachmentObj) {
+      try {
+        const idb = await openWalletDB();
+        if (!idb) return false;
+        return new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put({ id: ticketId, ...attachmentObj });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {
+        console.error('IDB save error:', e);
+        return false;
+      }
+    }
+
+    async function getAttachment(ticketId) {
+      try {
+        const idb = await openWalletDB();
+        if (!idb) return null;
+        return new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(ticketId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function deleteAttachment(ticketId) {
+      try {
+        const idb = await openWalletDB();
+        if (!idb) return;
+        const tx = idb.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(ticketId);
+      } catch (e) {}
+    }
+
+    async function getAllAttachments() {
+      try {
+        const idb = await openWalletDB();
+        if (!idb) return [];
+        return new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // Compressione immagine client-side (JPG/PNG/WebP -> max 1200px)
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1200;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+            resolve({ type: 'image', mime: 'image/jpeg', name: file.name, dataUrl });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readPdfFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => resolve({ type: 'pdf', mime: 'application/pdf', name: file.name, dataUrl: ev.target.result });
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // STATO UI E COSTANTI
+    // -----------------------------------------------------------------------
+    const TRAVELERS = {
+      matteo: { id: 'matteo', name: 'Matteo', age: 27 },
+      anna: { id: 'anna', name: 'Anna', age: 23 }
+    };
+
+    const TICKET_CATEGORIES = {
+      'Voli & Trasporti': { short: 'Trasporti', icon: '✈️', bg: 'bg-sky-50', text: 'text-sky-800', border: 'border-sky-200', accent: '#0369A1' },
+      'Musei & Attrazioni': { short: 'Musei', icon: '🏛️', bg: 'bg-navyLight', text: 'text-navy', border: 'border-navy/20', accent: '#1B2A4A' },
+      'Pass & Abbonamenti': { short: 'Pass', icon: '🪪', bg: 'bg-champagneTint', text: 'text-champagne', border: 'border-champagne/30', accent: '#B89352' },
+      'Ristoranti': { short: 'Ristoranti', icon: '🍽️', bg: 'bg-terracottaTint', text: 'text-terracotta', border: 'border-terracotta/25', accent: '#B84A39' },
+      'Hotel': { short: 'Hotel', icon: '🏨', bg: 'bg-sageTint', text: 'text-sage', border: 'border-sage/25', accent: '#2E6F40' },
+      'Altro': { short: 'Altro', icon: '🎫', bg: 'bg-stone-100', text: 'text-charcoal', border: 'border-stone-200', accent: '#334D73' }
+    };
+
+    const DAYS_META = [
+      { id: '2026-12-26', short: 'Sab 26', label: 'Sabato 26 Dicembre', subtitle: 'Arrivo a Parigi', closures: null },
+      { id: '2026-12-27', short: 'Dom 27', label: 'Domenica 27 Dicembre', subtitle: 'Reggia di Versailles', closures: null },
+      { id: '2026-12-28', short: 'Lun 28', label: 'Lunedì 28 Dicembre', subtitle: 'Disneyland Paris', closures: 'Chiusi oggi: Musée d\'Orsay, Cluny, Mika Ninagawa (perfetto per Disneyland).' },
+      { id: '2026-12-29', short: 'Mar 29', label: 'Martedì 29 Dicembre', subtitle: 'Orsay, Île de la Cité & Crociera', closures: 'Chiusi oggi: Louvre, Orangerie, Bourse de Commerce.' },
+      { id: '2026-12-30', short: 'Mer 30', label: 'Mercoledì 30 Dicembre', subtitle: 'Catacombe, Orangerie & Grand Palais', closures: 'Giornata top: Cezanne al Grand Palais aperto fino alle 22:00.' },
+      { id: '2026-12-31', short: 'Gio 31', label: 'Giovedì 31 Dicembre', subtitle: 'San Silvestro & Capodanno', closures: 'Chiusure anticipate: Arco 16:00 · Mika Ninagawa/Girls. 16:30 · Cluny 17:00 · Cezanne/Luxembourg 18:00 · Eiffel 19:00.' },
+      { id: '2027-01-01', short: 'Ven 01', label: 'Venerdì 1° Gennaio', subtitle: 'Rientro a Beauvais', closures: 'Mezzi RATP gratuiti fino alle 12:00 (escluse zone aeroportuali).' },
+    ];
+
+    const uiState = {
+      activeTab: 'home',
+      selectedDay: '2026-12-26',
+      walletSubTab: 'tickets', // 'tickets' | 'passes'
+      walletCatFilter: 'Tutti',
+      walletOwnerFilter: 'Tutti',
+      walletSearch: '',
+      foodFilter: 'Tutti',
+      foodTypeFilter: 'Tutti', // 'Tutti' | 'Ristorante' | 'Cocktail Bar'
+      foodSubFilter: 'all', // 'all' | 'match' | 'myfav' | 'booked'
+      checklistMode: 'checklist', // 'checklist' | 'expenses'
+      roomCode: 'PARIGI-2026',
+      activeUser: 'matteo'
+    };
+
+    // -----------------------------------------------------------------------
+    // DATI INIZIALI COMPLETI (NESSUN CODICE PERSONALE HARDCODED)
+    // -----------------------------------------------------------------------
+    function getInitialTripData() {
+      return {
+        sharedGps: null,
+        tickets: [
+          {
+            id: 'tk-hotel', title: 'Hotel Residhome Neuilly Bords de Marne', category: 'Hotel',
+            owner: 'Entrambi', day: '2026-12-26', time: '21:00',
+            place: 'Neuilly-Plaisance · RER A', code: '', link: '',
+            hasAttachment: false, attachmentType: null, attachmentName: '',
+            notes: 'Check-in 26 dic sera – Check-out 1° gen mattina.'
+          },
+          {
+            id: 'tk-versailles', title: 'Reggia di Versailles', category: 'Musei & Attrazioni',
+            owner: 'Entrambi', day: '2026-12-27', time: '09:00',
+            place: 'Château de Versailles (09:00–17:30)', code: '', link: '',
+            hasAttachment: false, attachmentType: null, attachmentName: '',
+            notes: 'Portare documenti d\'identità originali per controllo under 26 Anna.'
+          },
+          {
+            id: 'tk-disney', title: 'Disneyland Paris', category: 'Musei & Attrazioni',
+            owner: 'Entrambi', day: '2026-12-28', time: '09:00',
+            place: 'Disneyland Paris · RER A (09:00–22:00)', code: '', link: '',
+            hasAttachment: false, attachmentType: null, attachmentName: '',
+            notes: 'Diretto con RER A da Neuilly-Plaisance.'
+          },
+          {
+            id: 'tk-cb', title: 'Carte Blanche Duo Jeunes — Orsay & Orangerie', category: 'Pass & Abbonamenti',
+            owner: 'Entrambi', day: '2026-12-29', time: '08:45',
+            place: 'Musée d\'Orsay · Entrée Parvis', code: '', link: '',
+            hasAttachment: false, attachmentType: null, attachmentName: '',
+            notes: 'Attivazione allo sportello: portare documenti originali di Matteo e Anna + fototessera cartacea del titolare.'
+          },
+          {
+            id: 'tk-vedettes', title: 'Vedettes du Pont Neuf (Crociera 1 h)', category: 'Musei & Attrazioni',
+            owner: 'Entrambi', day: '2026-12-29', time: '16:30',
+            place: 'Square du Vert-Galant (imbarco 16:00–16:10)', code: '', link: '',
+            hasAttachment: false, attachmentType: null, attachmentName: '',
+            notes: 'Scaricare app audio in italiano + portare auricolari. Blue hour e Torre Eiffel verso le 17:00.'
+          },
+          {
+            id: 'tk-catacombe', title: 'Catacombe di Parigi', category: 'Musei & Attrazioni',
+            owner: 'Entrambi', day: '2026-12-30', time: '10:30',
+            place: '1 Av. du Colonel Henri Rol-Tanguy (arrivo 10:15)', code: '', link: '',
+            hasAttachment: false, attachmentType: null, attachmentName: '',
+            notes: 'Arrivare alle 10:15. QR offline + documenti originali + capo caldo (fresco umido sotto terra).'
+          },
+          {
+            id: 'tk-gp', title: 'Pass GrandPalais+ Jeune Duo', category: 'Pass & Abbonamenti',
+            owner: 'Entrambi', day: '2026-12-30', time: '17:30',
+            place: 'Grand Palais (ingressi distinti per mostra)', code: '', link: '',
+            hasAttachment: false, attachmentType: null, attachmentName: '',
+            notes: 'PDF/QR digitale senza prenotazione + documenti originali (fascia 18–30 anni). Cezanne aperto fino alle 22:00!'
+          }
+        ],
+
+        itinerary: [
+          // SAB 26
+          {
+            id: 'it-26-1', day: '2026-12-26', time: 'Sera', sortTime: '19:00', status: 'DA PRENOTARE',
+            title: 'Aérobus Beauvais → Parigi',
+            desc: 'A01 Porte Maillot consigliata per RER A (~17,90 € / 29,90 € A/R online), oppure A04 Parc de la Villette (solo online). Nota: linea A02 sospesa dal 26/01/2026.',
+            cost: '~29,90 € A/R', address: 'Aéroport de Paris-Beauvais Tillé', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-26-2', day: '2026-12-26', time: 'Tarda sera', sortTime: '22:00', status: 'FISSATO',
+            title: 'Check-in Residhome Neuilly Bords de Marne',
+            desc: 'Arrivo con RER A (Neuilly-Plaisance) + cena comoda vicino hotel e riposo.',
+            cost: 'Confermato', address: 'Appart Hôtel - Residhome Neuilly Bords de Marne, Neuilly-Plaisance', done: false, note: '', ticketId: 'tk-hotel'
+          },
+          // DOM 27
+          {
+            id: 'it-27-1', day: '2026-12-27', time: '09:00–17:30', sortTime: '09:00', status: 'FISSATO',
+            title: 'Reggia di Versailles',
+            desc: 'Intera giornata al palazzo e ai giardini. Controllare coincidenze RER e orario ingresso sul biglietto.',
+            cost: 'Confermato', address: 'Château de Versailles, Versailles', done: false, note: '', ticketId: 'tk-versailles'
+          },
+          {
+            id: 'it-27-2', day: '2026-12-27', time: 'Sera', sortTime: '20:30', status: 'PROMEMORIA',
+            title: 'Slot gratuito Notre-Dame (per il 29 dic)',
+            desc: 'Collegarsi su notredamedeparis.fr per prenotare lo slot gratuito di martedì 29 dicembre.',
+            cost: 'Gratis', address: 'Cathédrale Notre-Dame de Paris', done: false, note: '', ticketId: null
+          },
+          // LUN 28
+          {
+            id: 'it-28-1', day: '2026-12-28', time: '09:00–22:00', sortTime: '09:00', status: 'FISSATO',
+            title: 'Disneyland Paris',
+            desc: 'Diretto con RER A da Neuilly-Plaisance. Lunedì Orsay e Cluny sono chiusi. Cena consigliata: Brasserie Rosalie al Disney Village.',
+            cost: 'Confermato', address: 'Disneyland Paris, Chessy', done: false, note: '', ticketId: 'tk-disney'
+          },
+          // MAR 29
+          {
+            id: 'it-29-1', day: '2026-12-29', time: '08:45–12:00', sortTime: '08:45', status: 'CARTE BLANCHE',
+            title: 'Musée d\'Orsay (Attivazione Carte Blanche)',
+            desc: 'Fila Entrée Parvis (lavori fino estate 2028). Documenti originali di Matteo e Anna + fototessera cartacea del titolare. Mostre: Bartholdi & Mary Cassatt. Audioguida 4 €.',
+            cost: 'Incluso CB', address: 'Musée d\'Orsay, Paris', done: false, note: '', ticketId: 'tk-cb'
+          },
+          {
+            id: 'it-29-2', day: '2026-12-29', time: '12:00–13:30', sortTime: '12:00', status: 'INFO',
+            title: 'Pranzo e passeggiata lungo la Senna',
+            desc: 'Camminata rilassata verso l\'Île de la Cité.',
+            cost: 'Libero', address: 'Île de la Cité, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-29-3', day: '2026-12-29', time: '13:30–14:30', sortTime: '13:30', status: 'INFO',
+            title: 'Conciergerie (al posto della Sainte-Chapelle)',
+            desc: 'Aperta 9:30–18:00. Biglietti anche in cassa: ~13 € Matteo / 0 € Anna (under 26 UE). Histopad incluso; installazione La naissance des vagues.',
+            cost: '~13 € M / 0 € A', address: 'Conciergerie, 2 Boulevard du Palais, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-29-4', day: '2026-12-29', time: '14:45–15:40', sortTime: '14:45', status: 'GRATIS',
+            title: 'Cattedrale di Notre-Dame',
+            desc: 'Gratis fino alle 19:00. Accesso con slot online prenotato o fila libera.',
+            cost: 'Gratis', address: 'Cathédrale Notre-Dame de Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-29-5', day: '2026-12-29', time: '16:30–17:30', sortTime: '16:30', status: 'FISSATO',
+            title: 'Vedettes du Pont Neuf (Crociera 1 h)',
+            desc: 'Square du Vert-Galant, promo web 15 €. Arrivo 16:00–16:10! App gratuita audio IT + auricolari; no bagni a bordo; blue hour e Torre Eiffel verso le 17:00.',
+            cost: 'Confermato', address: 'Vedettes du Pont Neuf, Square du Vert-Galant, Paris', done: false, note: '', ticketId: 'tk-vedettes'
+          },
+          {
+            id: 'it-29-6', day: '2026-12-29', time: 'Dalle 17:30', sortTime: '18:00', status: 'INFO',
+            title: 'Serata Saint-Germain / Quartiere Latino',
+            desc: 'Passeggiata e cena in zona (Brasserie des Prés, Bistro des lettres, Grouvie, Prescription).',
+            cost: 'Libero', address: 'Saint-Germain-des-Prés, Paris', done: false, note: '', ticketId: null
+          },
+          // MER 30
+          {
+            id: 'it-30-1', day: '2026-12-30', time: '10:30–11:30', sortTime: '10:30', status: 'FISSATO',
+            title: 'Catacombe di Parigi',
+            desc: 'Arrivo ~10:15! QR offline, documenti originali di Matteo e Anna, capo caldo per il fresco umido sotterraneo.',
+            cost: 'Confermato', address: 'Les Catacombes de Paris, 1 Avenue du Colonel Henri Rol-Tanguy, Paris', done: false, note: '', ticketId: 'tk-catacombe'
+          },
+          {
+            id: 'it-30-2', day: '2026-12-30', time: '11:45–13:15', sortTime: '11:45', status: 'INFO',
+            title: 'Pranzo e risalita verso il centro',
+            desc: 'Pranzo zona 14° arr. (es. Le Jéroboam). Opzione vicina inclusa nel Pass+: Musée du Luxembourg – Andy Warhol.',
+            cost: 'Libero', address: 'Musée du Luxembourg, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-30-3', day: '2026-12-30', time: '13:30–15:00', sortTime: '13:30', status: 'CARTE BLANCHE',
+            title: 'Musée de l\'Orangerie',
+            desc: 'Priorità Carte Blanche senza prenotazione per le Ninfee di Monet. VR Monet esclusa (~7 €).',
+            cost: 'Incluso CB', address: 'Musée de l\'Orangerie, Jardin des Tuileries, Paris', done: false, note: '', ticketId: 'tk-cb'
+          },
+          {
+            id: 'it-30-4', day: '2026-12-30', time: '15:00–16:00', sortTime: '15:00', status: 'GRATIS',
+            title: 'Tuileries & Piramide del Louvre (esterno)',
+            desc: 'Mercatino di Natale delle Tuileries gratis (11:00–23:45) e passeggiata nella Cour Napoléon.',
+            cost: 'Gratis', address: 'Jardin des Tuileries, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-30-5', day: '2026-12-30', time: '16:15–17:15', sortTime: '16:15', status: 'GRATIS',
+            title: 'Petit Palais',
+            desc: 'Gratis fino alle 18:00, di fronte al Grand Palais. Alternative: Musée de Cluny (Pass+) o Invalides.',
+            cost: 'Gratis', address: 'Petit Palais, Avenue Winston-Churchill, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-30-6', day: '2026-12-30', time: '17:30–21:30', sortTime: '17:30', status: 'PASS+',
+            title: 'Grand Palais serale (senza prenotazione)',
+            desc: 'Ingressi distinti: Mika Ninagawa (Rotonde Clarence Dillon, fino 20:00), Girls. (3 Av. Gén. Eisenhower, fino 19:30), Cezanne et nous (Square Jean Perrin, fino 22:00). Extra opzionale: Grand Palais des Glaces (20:00–02:00, 39 €, guanti obbligatori).',
+            cost: 'Incluso Pass+', address: 'Grand Palais, 3 Avenue du Général Eisenhower, Paris', done: false, note: '', ticketId: 'tk-gp'
+          },
+          // GIO 31
+          {
+            id: 'it-31-1', day: '2026-12-31', time: '09:00–11:00', sortTime: '09:00', status: 'CHIUSURA ANT.',
+            title: 'Torre Eiffel',
+            desc: 'Chiude 19:00. Biglietti scale alle casse sul posto: 2° piano ~14,80 € Matteo / 7,40 € Anna; scale+cima ~28 € / 14 €.',
+            cost: '~14,80–28 €', address: 'Tour Eiffel, Champ de Mars, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-31-2', day: '2026-12-31', time: '11:15–12:15', sortTime: '11:15', status: 'GRATIS',
+            title: 'Place du Trocadéro',
+            desc: 'Vista panoramica gratuita + eventuale Cité de l\'architecture (inclusa Pass+).',
+            cost: 'Gratis', address: 'Place du Trocadéro et du 11 Novembre, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-31-3', day: '2026-12-31', time: 'Entro 13:30', sortTime: '13:30', status: 'CHIUSURA ANT.',
+            title: 'Arco di Trionfo',
+            desc: 'Chiude 16:00 (ultimo ingresso 15:15). ~16 € Matteo / 0 € Anna (under 26 UE).',
+            cost: '~16 € M / 0 € A', address: 'Arc de Triomphe, Place Charles de Gaulle, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-31-4', day: '2026-12-31', time: '15:00–16:00', sortTime: '15:00', status: 'GRATIS',
+            title: 'Galeries Lafayette Haussmann',
+            desc: 'Cupola natalizia e terrazza panoramica gratuite.',
+            cost: 'Gratis', address: 'Galeries Lafayette Haussmann, 40 Boulevard Haussmann, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-31-5', day: '2026-12-31', time: '16:30–17:30', sortTime: '16:30', status: 'GRATIS',
+            title: 'Montmartre & Sacro Cuore',
+            desc: 'Gratis fino alle 22:30, tramonto spettacolare su Parigi.',
+            cost: 'Gratis', address: 'Basilique du Sacré-Cœur de Montmartre, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-31-6', day: '2026-12-31', time: 'Entro 20:00', sortTime: '20:00', status: 'DA PRENOTARE',
+            title: 'Cena di San Silvestro (Arco / Ternes)',
+            desc: 'Scegliete e segnate il ristorante nella tab Food & Drink per aggiungerlo qui e nel Portafoglio.',
+            cost: 'Da definire', address: 'Avenue des Ternes, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-31-7', day: '2026-12-31', time: '23:50–00:20', sortTime: '23:50', status: 'GRATIS',
+            title: 'Veglione Champs-Élysées',
+            desc: 'Mapping 23:50, fuochi a mezzanotte (~10 min). Vietati vetro, alcolici e oggetti appuntiti. RATP gratis 31 dic 17:00 – 1° gen 12:00. Attenzione chiusure metro Étoile e Champs.',
+            cost: 'Gratis', address: 'Avenue des Champs-Élysées, Paris', done: false, note: '', ticketId: null
+          },
+          // VEN 01
+          {
+            id: 'it-01-1', day: '2027-01-01', time: 'Mattina', sortTime: '09:30', status: 'GRATIS',
+            title: 'Mezzi RATP gratuiti verso Aérobus',
+            desc: 'Gratis fino alle 12:00 verso A01 Porte Maillot o A04 Parc de la Villette.',
+            cost: 'Gratis', address: 'Porte Maillot, Paris', done: false, note: '', ticketId: null
+          },
+          {
+            id: 'it-01-2', day: '2027-01-01', time: '1° Pomeriggio', sortTime: '12:00', status: 'DA PRENOTARE',
+            title: 'Navetta Aérobus → Beauvais (BVA)',
+            desc: 'Partenza almeno 3h30 prima del volo da Beauvais.',
+            cost: 'A/R Aérobus', address: 'Aéroport de Paris-Beauvais Tillé', done: false, note: '', ticketId: null
+          }
+        ],
+
+        restaurants: [
+          { id: 'r1', name: 'Brasserie Rosalie', type: 'Ristorante', cat: 'Disneyland (28 dic)', zone: 'Disney Village', address: 'Brasserie Rosalie, Disney Village, Chessy', style: 'Cucina francese classica, happy hour 17–19.', price: '~50 €', rule: 'Prenotare su Zenchef', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r2', name: 'Bistrot da Rémy', type: 'Ristorante', cat: 'Disneyland (28 dic)', zone: 'Worlds of Pixar', address: 'Bistrot Chez Rémy, Disneyland Paris', style: 'Scenografico a tema Ratatouille.', price: '~50 €', rule: 'Solo cancellazioni su app Disney', likes: { matteo: false, anna: false }, booked: null },
+
+          { id: 'r3', name: 'Brasserie des Prés', type: 'Ristorante', cat: 'St-Germain (29 dic)', zone: 'Saint-Germain', address: '6 Cour du Commerce Saint-André, Paris', style: 'Corte storica acciottolata, zuppa di cipolla e anatra.', price: '€€', rule: 'Online o tavoli Walk-in', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r4', name: 'Bistro des lettres', type: 'Ristorante', cat: 'St-Germain (29 dic)', zone: 'Saint-Germain', address: '52 Boulevard Saint-Germain, Paris', style: 'Romantico: scrivi una lettera spedita un anno dopo.', price: '€€', rule: 'Prenotazione consigliata', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r5', name: 'Grouvie', type: 'Cocktail Bar', cat: 'St-Germain (29 dic)', zone: 'Saint-Germain', address: '6 Cour du Commerce Saint-André, Paris', style: 'Cocktail bar sopra Brasserie des Prés, musica 2000.', price: '~14 €', rule: 'Prenotabile o Walk-in', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r6', name: 'Prescription Cocktail Club', type: 'Cocktail Bar', cat: 'St-Germain (29 dic)', zone: 'Saint-Germain', address: '23 Rue Mazarine, Paris', style: 'Elegante e soffuso su due piani (19:00–02:00).', price: '€€', rule: 'Prenotabile o Walk-in', likes: { matteo: false, anna: false }, booked: null },
+
+          { id: 'r7', name: 'Le Jéroboam', type: 'Ristorante', cat: 'Catacombe/GP (30 dic)', zone: '14° arr.', address: '72 Rue Didot, Paris', style: 'Francese creativo, ottimo pranzo 12:00–14:00 post-Catacombe.', price: '€€', rule: 'Prenotazione consigliata', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r8', name: 'Le Carré Élysée', type: 'Ristorante', cat: 'Catacombe/GP (30 dic)', zone: '8° arr. (Grand Palais)', address: '49 Avenue Franklin Delano Roosevelt, Paris', style: 'Vicinissimo al Grand Palais, aperto fino a 00:00.', price: '€€', rule: 'Prenotazione consigliata', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r9', name: 'Chez André', type: 'Ristorante', cat: 'Catacombe/GP (30 dic)', zone: '8° arr. (Champs)', address: '12 Rue Marbeuf, Paris', style: 'Brasserie classica vivace fino a 00:00.', price: '€€€', rule: 'Prenotazione raccomandata', likes: { matteo: false, anna: false }, booked: null },
+
+          { id: 'r10', name: 'Chez Gabrielle', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Via laterale Arco', address: '7 Rue de l\'Étoile, Paris', style: 'Bistrot francese intimo e romantico, ottimi vini.', price: '€€€', rule: 'Contattare subito', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r11', name: 'Mojo', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Verso Ternes', address: '9 Rue du Général Lanrezac, Paris', style: 'Bistronomico contemporaneo, Menu Nouvel An 2027.', price: 'Menu 31/12', rule: 'Prenotazione consigliata', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r12', name: 'Hestia Étoile', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Avenue dell\'Arco', address: '10 Avenue Mac-Mahon, Paris', style: 'Raffinato, menù degustazione.', price: '~130 €+', rule: 'Su TheFork', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r13', name: 'Le Café des Ternes', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Ternes', address: '64 Avenue des Ternes, Paris', style: 'Brasserie classica elegante vicino alla metro Ternes.', price: '€€€', rule: 'Verificare 31/12', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r14', name: 'Le Petit Champ', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Avenue dell\'Arco', address: '13 Avenue de la Grande Armée, Paris', style: 'Francese classico, buon rapporto qualità-prezzo.', price: '€€', rule: 'Verificare blocchi 31/12', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r15', name: 'Café l\'étoile 1903', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Piedi dell\'Arco', address: '4 Avenue de Wagram, Paris', style: 'Brasserie storica d\'epoca con scorcio sull\'Arco.', price: '250 €/p', rule: 'Confermato 31/12 online', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r16', name: 'Le Vin Coeur', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Di fronte all\'Arco', address: '4 Avenue Carnot, Paris', style: 'Brasserie/wine bar informale con vista diretta.', price: '€€', rule: 'Chiedere conferma scritta', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r17', name: 'Parigi restaurant italiens', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Ternes', address: '68 Avenue des Ternes, Paris', style: 'Cucina italiana con rooftop e bar interno.', price: '€€', rule: 'Verificare 31/12', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r18', name: 'Brasserie Naï', type: 'Ristorante', cat: 'Capodanno (31 dic)', zone: 'Avenue dell\'Arco', address: '8 Avenue de la Grande Armée, Paris', style: 'Fusion franco-libanese.', price: '€€', rule: 'COMPLETA 31/12, ok altri giorni', full31: true, likes: { matteo: false, anna: false }, booked: null },
+
+          { id: 'r19', name: 'Pink Mamma', type: 'Ristorante', cat: 'Classici', zone: 'Pigalle', address: '20bis Rue de Douai, Paris', style: 'Trattoria scenografica su 4 piani. Menu 31/12: 100–120 €.', price: '€€', rule: 'Prenotare 1 settimana prima', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r20', name: 'Bouillon Pigalle', type: 'Ristorante', cat: 'Classici', zone: 'Pigalle', address: '22 Boulevard de Clichy, Paris', style: 'Cucina francese tipica super economica.', price: '€', rule: 'Prenotare online', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r21', name: 'Bouillon République', type: 'Ristorante', cat: 'Classici', zone: 'République / Marais', address: '39 Boulevard du Temple, Paris', style: 'Sala storica economica vicino al Marais.', price: '€', rule: 'Prenotare online', likes: { matteo: false, anna: false }, booked: null },
+
+          { id: 'r22', name: 'De Vie', type: 'Cocktail Bar', cat: 'Cocktail Bar', zone: '2° arr.', address: '22-24 Rue Saint-Sauveur, Paris', style: 'Europe\'s 50 Best Bars (chiuso martedì).', price: '€€€', rule: 'Prenotazione obbl. per tasting', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r23', name: 'The Cambridge Public House', type: 'Cocktail Bar', cat: 'Cocktail Bar', zone: 'Marais', address: '8 Rue de Poitou, Paris', style: '13° World\'s 50 Best Bars, atmosfera pub inglese.', price: '~13 €', rule: 'Prenotabile 15–17:30 · sera Walk-in', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r24', name: 'Bar Nouveau', type: 'Cocktail Bar', cat: 'Cocktail Bar', zone: 'Marais', address: '5 Rue des Haudriettes, Paris', style: '15° World\'s 50 Best Bars, stile Art Nouveau.', price: '€€', rule: 'Piano terra solo Walk-in', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r25', name: 'Little Red Door', type: 'Cocktail Bar', cat: 'Cocktail Bar', zone: 'Marais', address: '60 Rue Charlot, Paris', style: 'Celebre speakeasy dietro la porticina rossa.', price: '~18 €', rule: 'Walk-in o tasting prenotato', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r26', name: 'Bisou.', type: 'Cocktail Bar', cat: 'Cocktail Bar', zone: 'République / Marais', address: '15 Boulevard du Temple, Paris', style: 'Cocktail su misura senza menù.', price: '~12–14 €', rule: 'Solo Walk-in', likes: { matteo: false, anna: false }, booked: null },
+          { id: 'r27', name: 'Le Très Particulier', type: 'Cocktail Bar', cat: 'Cocktail Bar', zone: 'Montmartre', address: '23 Avenue Junot Pavillon D, Paris', style: 'Romantico tra velluti e giardino. Dress code curato.', price: '€€€', rule: 'Prenotazione consigliata', likes: { matteo: false, anna: false }, booked: null }
+        ],
+
+        checklistBookings: [
+          { id: 'cb1', text: 'Hotel (Residhome Neuilly Bords de Marne)', sub: '26 dic – 1° gen', done: true },
+          { id: 'cb2', text: 'Reggia di Versailles', sub: 'Dom 27 dic', done: true },
+          { id: 'cb3', text: 'Disneyland Paris', sub: 'Lun 28 dic', done: true },
+          { id: 'cb4', text: 'Carte Blanche Duo Jeunes', sub: 'Da attivare all\'Orsay il 29 dic', done: true },
+          { id: 'cb5', text: 'Pass GrandPalais+ Jeune Duo', sub: 'Digitale, attivo senza slot', done: true },
+          { id: 'cb6', text: 'Vedettes du Pont Neuf', sub: 'Mar 29 dic, ore 16:30', done: true },
+          { id: 'cb7', text: 'Catacombe di Parigi', sub: 'Mer 30 dic, ore 10:30 (arrivo ~10:15)', done: true },
+          { id: 'cb8', text: 'Aérobus A/R (Beauvais)', sub: 'A01 Porte Maillot o A04 La Villette', done: false, urgent: true },
+          { id: 'cb9', text: 'Cena 31 dicembre (Arco / Ternes)', sub: 'Da bloccare subito', done: false, urgent: true },
+          { id: 'cb10', text: 'Slot gratuito Notre-Dame', sub: 'Il 27–28 dic su notredamedeparis.fr', done: false, urgent: true },
+          { id: 'cb11', text: 'Grand Palais des Glaces (opzionale)', sub: 'Solo online · 30 sera · 39 €', done: false }
+        ],
+
+        checklistPacking: [
+          { id: 'cp1', text: 'Documenti d\'identità originali di Matteo e Anna', sub: 'Obbligatori per under 26 UE, CB, Pass+ e Catacombe', done: false },
+          { id: 'cp2', text: 'Fototessera cartacea del titolare', sub: 'Precauzione per attivazione Carte Blanche in cassa', done: false },
+          { id: 'cp3', text: 'PDF/QR Pass+ e Catacombe offline', sub: 'Salvali nel Portafoglio dell\'app!', done: false },
+          { id: 'cp4', text: 'Voucher Carte Blanche Duo Jeunes', sub: 'Da presentare allo sportello Orsay', done: false },
+          { id: 'cp5', text: 'Conferma Vedettes + App scaricata', sub: 'Mar 29 dic ore 16:30', done: false },
+          { id: 'cp6', text: 'Auricolari + Powerbank', sub: 'App crociera (IT) e audioguida Grand Palais', done: false },
+          { id: 'cp7', text: 'Guanti, sciarpa e cappello', sub: 'Senna + obbligatori sul ghiaccio al Grand Palais', done: false },
+          { id: 'cp8', text: 'Scarpe comode + ombrello compatto', sub: 'Lunghe camminate tra musei e parchi', done: false },
+          { id: 'cp9', text: 'No vetro / alcolici / oggetti appuntiti il 31 sera', sub: 'Regola ferrea varchi Champs-Élysées', done: false }
+        ],
+
+        expenses: [
+          { id: 'e1', desc: 'Carte Blanche Duo Jeunes', amount: 40, payer: 'matteo', cat: 'Musei' },
+          { id: 'e2', desc: 'Pass GrandPalais+ Jeune Duo', amount: 49, payer: 'matteo', cat: 'Musei' },
+          { id: 'e3', desc: 'Vedettes du Pont Neuf (x2)', amount: 30, payer: 'anna', cat: 'Attività' }
+        ]
+      };
+    }
+
+    let tripData = getInitialTripData();
+
+    // -----------------------------------------------------------------------
+    // PERSISTENZA IBRIDA: LOCALSTORAGE + FIREBASE OPZIONALE
+    // -----------------------------------------------------------------------
+    function storageKey(code) { return `parigi_in_due_v3_${code}`; }
+
+    function loadLocalData(code) {
+      try {
+        const raw = localStorage.getItem(storageKey(code));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          tripData = { ...getInitialTripData(), ...parsed };
+          return true;
+        }
+      } catch (e) {}
+      tripData = getInitialTripData();
+      return false;
+    }
+
+    function saveLocalData() {
+      try {
+        localStorage.setItem(storageKey(uiState.roomCode), JSON.stringify(tripData));
+      } catch (e) {
+        console.warn('localStorage quota:', e);
+      }
+    }
+
+    function setSyncBadge(status, text) {
+      const el = document.getElementById('sync-status-indicator');
+      const txt = document.getElementById('sync-status-text');
+      if (!el || !txt) return;
+      txt.textContent = text;
+      const dot = el.querySelector('span:first-child');
+      if (status === 'live') {
+        el.className = 'inline-flex items-center gap-1 font-medium text-sage';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-sage';
+      } else if (status === 'saving') {
+        el.className = 'inline-flex items-center gap-1 font-medium text-champagne';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-champagne animate-ping';
+      } else {
+        el.className = 'inline-flex items-center gap-1 font-medium text-slateBlue';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-slateBlue';
+      }
+    }
+
+    async function initApp() {
+      const hashCode = window.location.hash.replace('#', '').trim().toUpperCase();
+      if (hashCode && /^[A-Z0-9-]{3,20}$/.test(hashCode)) uiState.roomCode = hashCode;
+      document.getElementById('room-code-badge').textContent = uiState.roomCode;
+
+      loadLocalData(uiState.roomCode);
+      renderApp();
+
+      if (!firebaseConfig) {
+        setSyncBadge('local', 'Locale (Offline OK)');
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        if (initialAuthToken) await signInWithCustomToken(auth, initialAuthToken);
+        else await signInAnonymously(auth);
+        currentUser = auth.currentUser;
+        connectToRoom(uiState.roomCode);
+      } catch (err) {
+        console.error('Firebase fallback locale:', err);
+        setSyncBadge('local', 'Locale (Offline OK)');
+      }
+    }
+
+    function connectToRoom(roomCode) {
+      uiState.roomCode = roomCode.toUpperCase();
+      document.getElementById('room-code-badge').textContent = uiState.roomCode;
+      loadLocalData(uiState.roomCode);
+      renderApp();
+
+      if (!db || !currentUser) {
+        setSyncBadge('local', 'Locale (Offline OK)');
+        return;
+      }
+
+      if (unsubscribeRoom) unsubscribeRoom();
+      setSyncBadge('saving', 'Sincronizzo...');
+
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'trips', uiState.roomCode);
+      unsubscribeRoom = onSnapshot(roomRef, async (snap) => {
+        if (snap.exists()) {
+          tripData = { ...getInitialTripData(), ...snap.data() };
+          saveLocalData();
+          setSyncBadge('live', 'Live Sync');
+          renderApp();
+        } else {
+          try {
+            await setDoc(roomRef, tripData);
+            setSyncBadge('live', 'Live Sync');
+          } catch (e) {
+            setSyncBadge('local', 'Locale');
+          }
+        }
+      }, () => {
+        setSyncBadge('local', 'Locale');
+      });
+    }
+
+    async function saveTripData(toastMsg = null) {
+      saveLocalData();
+      renderApp();
+      if (toastMsg) showToast(toastMsg);
+      if (!db || !currentUser) return;
+      setSyncBadge('saving', 'Salvo...');
+      try {
+        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'trips', uiState.roomCode);
+        await setDoc(roomRef, tripData);
+        setSyncBadge('live', 'Live Sync');
+      } catch (err) {
+        setSyncBadge('local', 'Salvato in locale');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // HELPER FUNZIONI
+    // -----------------------------------------------------------------------
+    function isTicketReady(t) {
+      return !!(t.hasAttachment || (t.code && t.code.trim()) || (t.link && t.link.trim()));
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'bg-navy text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg text-center animate-fade';
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.25s'; setTimeout(() => t.remove(), 260); }, 2500);
+    }
+
+    function copyText(text, msg = 'Copiato!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Copia manuale richiesta'); }
+      document.body.removeChild(ta);
+    }
+
+    const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    const esc = (s) => s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : '';
+
+    function formatDayShort(dayId) {
+      const found = DAYS_META.find(d => d.id === dayId);
+      return found ? found.short : (dayId || 'Data libera');
+    }
+
+    function badgeHtml(status) {
+      const m = {
+        'FISSATO': 'bg-sageTint text-sage border-sage/25',
+        'PRENOTATO': 'bg-sage text-white border-sage',
+        'PASS+': 'bg-champagneTint text-champagne border-champagne/30',
+        'CARTE BLANCHE': 'bg-navyLight text-navy border-navy/20',
+        'DA PRENOTARE': 'bg-terracottaTint text-terracotta border-terracotta/25',
+        'CHIUSURA ANT.': 'bg-terracottaTint text-terracotta border-terracotta/25',
+        'GRATIS': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'PROMEMORIA': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        'INFO': 'bg-stone-100 text-muted border-stone-200'
+      };
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${m[status] || m.INFO}">${esc(status)}</span>`;
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-box').innerHTML = html;
+      const b = document.getElementById('modal-backdrop');
+      b.classList.remove('hidden'); b.classList.add('flex');
+    }
+    function closeModal() {
+      const b = document.getElementById('modal-backdrop');
+      b.classList.add('hidden'); b.classList.remove('flex');
+    }
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    function closeQrViewer() {
+      const b = document.getElementById('qr-backdrop');
+      b.classList.add('hidden'); b.classList.remove('flex');
+    }
+
+    function getCombinedItinerary(dayId) {
+      const base = tripData.itinerary.filter(i => i.day === dayId);
+      const booked = tripData.restaurants.filter(r => r.booked && r.booked.day === dayId).map(r => ({
+        id: `booked-${r.id}`, isRest: true, restId: r.id, day: r.booked.day,
+        time: r.booked.time || '20:00', sortTime: r.booked.time || '20:00', status: 'PRENOTATO',
+        title: `🍽️ ${r.name}`, desc: `${r.zone} · ${r.style}${r.booked.notes ? ` — Note: ${r.booked.notes}` : ''}`,
+        cost: r.price, address: r.address, done: !!r.booked.done, note: '', ticketId: r.booked.ticketId || null
+      }));
+      return [...base, ...booked].sort((a, b) => (a.sortTime || '99:99').localeCompare(b.sortTime || '99:99'));
+    }
+
+    function getNextFixed() {
+      const now = new Date();
+      const fixed = tripData.itinerary.filter(i => ['FISSATO', 'CARTE BLANCHE', 'PASS+'].includes(i.status) && !i.done);
+      for (const item of fixed) {
+        if (new Date(`${item.day}T${item.sortTime || '09:00'}:00`) >= now) return item;
+      }
+      return fixed[0] || tripData.itinerary[0];
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER PRINCIPALE
+    // -----------------------------------------------------------------------
+    function renderApp() {
+      document.querySelectorAll('.btn-switch-user').forEach(btn => {
+        const active = btn.dataset.switchUser === uiState.activeUser;
+        btn.className = `btn-switch-user px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${active ? (uiState.activeUser === 'matteo' ? 'bg-navy text-white' : 'bg-champagne text-white') : 'text-muted'}`;
+      });
+
+      const main = document.getElementById('app-content');
+      if (uiState.activeTab === 'home') main.innerHTML = renderHome();
+      else if (uiState.activeTab === 'itinerary') main.innerHTML = renderItinerary();
+      else if (uiState.activeTab === 'wallet') main.innerHTML = renderWallet();
+      else if (uiState.activeTab === 'food') main.innerHTML = renderFood();
+      else if (uiState.activeTab === 'checklist') main.innerHTML = renderChecklist();
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === uiState.activeTab;
+        btn.classList.toggle('text-navy', active);
+        btn.classList.toggle('text-muted', !active);
+      });
+
+      attachListeners();
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. HOME
+    // -----------------------------------------------------------------------
+    function renderHome() {
+      const activeT = TRAVELERS[uiState.activeUser];
+      const next = getNextFixed();
+      const dMeta = DAYS_META.find(d => d.id === next.day) || DAYS_META[0];
+      const readyTickets = tripData.tickets.filter(isTicketReady).length;
+      const totalTickets = tripData.tickets.length;
+      const ticketPct = Math.round((readyTickets / Math.max(1, totalTickets)) * 100);
+      const pending = tripData.checklistBookings.filter(c => !c.done);
+      const gps = tripData.sharedGps;
+
+      return `
+        <div class="space-y-4 animate-fade">
+          <!-- Saluto -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-navy">Ciao ${activeT.name} 👋</h2>
+              <p class="text-xs text-muted">Parigi · 26 Dicembre 2026 – 1° Gennaio 2027</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-champagneTint text-champagne border border-champagne/30">
+              ${activeT.age} anni
+            </span>
+          </div>
+
+          <!-- GPS Condiviso -->
+          ${gps ? `
+            <div class="bg-sageTint border border-sage/30 rounded-2xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-sage">📍 Posizione di ${gps.user === 'matteo' ? 'Matteo' : 'Anna'}</div>
+                <div class="text-[11px] text-charcoal">Aggiornata alle ${esc(gps.time)}</div>
+              </div>
+              <a href="https://www.google.com/maps?q=${gps.lat},${gps.lng}" target="_blank" rel="noopener" class="shrink-0 px-3 py-1.5 rounded-full bg-sage text-white text-xs font-semibold">
+                Raggiungi ↗
+              </a>
+            </div>
+          ` : ''}
+
+          <!-- Card Prossima Tappa Fissata -->
+          <section class="relative overflow-hidden rounded-3xl bg-navy text-white p-5 shadow-md">
+            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-champagne/15 pointer-events-none"></div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-semibold text-champagneTint">
+                <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span> Prossima tappa fissata
+              </span>
+              <span class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full font-medium">${esc(dMeta.short)} · ${esc(next.time)}</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold leading-snug">${esc(next.title)}</h3>
+            <p class="text-xs text-white/80 mt-1.5 leading-relaxed">${esc(next.desc)}</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              ${next.ticketId ? `
+                <button data-open-qr="${next.ticketId}" class="btn-open-qr inline-flex items-center gap-1.5 bg-champagne text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-xs active:scale-95 transition">
+                  🎫 Apri nel Portafoglio
+                </button>
+              ` : ''}
+              <a href="${mapsUrl(next.address)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white/15 text-white text-xs font-medium px-3.5 py-2 rounded-full">
+                Maps ↗
+              </a>
+              <button data-jump-day="${next.day}" class="btn-jump-day bg-white/10 text-white text-xs font-medium px-3 py-2 rounded-full">
+                Giornata →
+              </button>
+            </div>
+          </section>
+
+          <!-- Card Rapida Portafoglio Biglietti -->
+          <section id="card-home-wallet" class="bg-white border border-cardBorder rounded-3xl p-4 shadow-2xs cursor-pointer active:scale-[0.99] transition">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-champagneTint text-champagne flex items-center justify-center text-lg">🎫</div>
+                <div>
+                  <h3 class="font-serif text-base font-bold text-navy">Portafoglio Biglietti</h3>
+                  <p class="text-[11px] text-muted">${readyTickets} di ${totalTickets} biglietti pronti con QR/PDF/codice</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-navy bg-navyLight px-2.5 py-1 rounded-full">Apri →</span>
+            </div>
+            <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
+              <div class="h-full bg-champagne rounded-full transition-all" style="width:${ticketPct}%"></div>
+            </div>
+          </section>
+
+          <!-- 3 Scorciatoie Rapide -->
+          <section class="grid grid-cols-3 gap-2.5">
+            <a href="${mapsUrl('Appart Hôtel - Residhome Neuilly Bords de Marne, Neuilly-Plaisance')}" target="_blank" rel="noopener" class="bg-white border border-cardBorder rounded-2xl p-3 flex flex-col items-center text-center gap-1 shadow-2xs active:scale-95 transition">
+              <div class="w-9 h-9 rounded-full bg-navyLight text-navy flex items-center justify-center text-base">🏨</div>
+              <span class="text-[11px] font-semibold text-charcoal leading-tight">Torna in Hotel</span>
+              <span class="text-[10px] text-muted">RER A</span>
+            </a>
+
+            <button id="btn-share-gps" class="bg-white border border-cardBorder rounded-2xl p-3 flex flex-col items-center text-center gap-1 shadow-2xs active:scale-95 transition">
+              <div class="w-9 h-9 rounded-full bg-sageTint text-sage flex items-center justify-center text-base">📍</div>
+              <span class="text-[11px] font-semibold text-charcoal leading-tight">Raggiungimi!</span>
+              <span class="text-[10px] text-muted">Invia GPS</span>
+            </button>
+
+            <button id="btn-under26-modal" class="bg-white border border-cardBorder rounded-2xl p-3 flex flex-col items-center text-center gap-1 shadow-2xs active:scale-95 transition">
+              <div class="w-9 h-9 rounded-full bg-champagneTint text-champagne flex items-center justify-center text-base">🪪</div>
+              <span class="text-[11px] font-semibold text-charcoal leading-tight">Under 26 UE</span>
+              <span class="text-[10px] text-muted">Anna 23 · Matteo 27</span>
+            </button>
+          </section>
+
+          <!-- Box Avvisi Critici -->
+          <section class="bg-terracottaTint/60 border border-terracotta/25 rounded-3xl p-4 space-y-1.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta">⚠️ Promemoria critici</h3>
+            <ul class="text-xs text-charcoal space-y-1 list-disc pl-4">
+              <li><strong>Aérobus A02 sospesa</strong>: usare A01 Porte Maillot o A04 La Villette.</li>
+              <li><strong>Esauriti / Chiusi</strong>: Louvre e Sainte-Chapelle esauriti; Pompidou e Tour Montparnasse chiusi.</li>
+              <li><strong>Capodanno</strong>: RATP gratis 31 dic 17:00 – 1° gen 12:00 (no aeroporti).</li>
+            </ul>
+          </section>
+
+          <!-- Ancora da bloccare -->
+          ${pending.length > 0 ? `
+            <section class="bg-white border border-cardBorder rounded-3xl p-4 shadow-2xs">
+              <h3 class="font-serif text-base font-bold text-navy mb-2">Ancora da bloccare</h3>
+              <div class="space-y-2">
+                ${pending.map(c => `
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-cream border border-cardBorder cursor-pointer">
+                    <input type="checkbox" data-toggle-booking="${c.id}" class="mt-0.5 w-4 h-4 accent-sage rounded cursor-pointer" />
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-charcoal">${esc(c.text)}</div>
+                      <div class="text-[11px] text-muted">${esc(c.sub)}</div>
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. ITINERARIO
+    // -----------------------------------------------------------------------
+    function renderItinerary() {
+      const dMeta = DAYS_META.find(d => d.id === uiState.selectedDay) || DAYS_META[0];
+      const items = getCombinedItinerary(uiState.selectedDay);
+
+      return `
+        <div class="space-y-4 animate-fade">
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+            ${DAYS_META.map(d => `
+              <button data-select-day="${d.id}" class="btn-select-day shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold border transition ${d.id === uiState.selectedDay ? 'bg-navy text-white border-navy shadow-xs' : 'bg-white text-charcoal border-cardBorder'}">
+                ${d.short}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-navy">${dMeta.label}</h2>
+              <p class="text-xs text-muted">${dMeta.subtitle}</p>
+            </div>
+            <button id="btn-add-stop" class="shrink-0 px-3 py-1.5 rounded-full bg-navyLight text-navy text-xs font-semibold">+ Tappa</button>
+          </div>
+
+          ${dMeta.closures ? `
+            <div class="bg-terracottaTint border border-terracotta/25 rounded-2xl p-3 text-xs text-terracotta font-medium">
+              ⚠️ ${esc(dMeta.closures)}
+            </div>
+          ` : ''}
+
+          <div class="space-y-3">
+            ${items.map(item => {
+              const linkedTicket = item.ticketId ? tripData.tickets.find(t => t.id === item.ticketId) : null;
+              return `
+                <article class="bg-white border ${item.done ? 'border-sage/40 bg-sageTint/25' : 'border-cardBorder'} rounded-3xl p-4 shadow-2xs">
+                  <div class="flex items-start justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs font-bold text-navy">${esc(item.time)}</span>
+                      ${badgeHtml(item.status)}
+                      ${item.cost ? `<span class="text-[11px] text-muted">· ${esc(item.cost)}</span>` : ''}
+                    </div>
+                    <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-sage cursor-pointer shrink-0">
+                      <input type="checkbox" data-toggle-stop="${item.id}" ${item.isRest ? `data-rest-id="${item.restId}"` : ''} ${item.done ? 'checked' : ''} class="w-4 h-4 accent-sage rounded cursor-pointer" />
+                      <span>Fatto</span>
+                    </label>
+                  </div>
+
+                  <h3 class="font-serif text-base font-bold ${item.done ? 'line-through text-muted' : 'text-charcoal'}">${esc(item.title)}</h3>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">${esc(item.desc)}</p>
+
+                  ${item.note ? `<div class="mt-2 bg-cream border border-cardBorder rounded-xl px-3 py-2 text-xs"><strong class="text-navy">Nota:</strong> ${esc(item.note)}</div>` : ''}
+
+                  <div class="mt-3 pt-2.5 border-t border-cardBorder/60 flex items-center justify-between gap-2 flex-wrap text-xs">
+                    <div class="flex items-center gap-3">
+                      <a href="${mapsUrl(item.address)}" target="_blank" rel="noopener" class="font-semibold text-navy hover:underline">Maps ↗</a>
+                      ${linkedTicket ? `
+                        <button data-open-qr="${linkedTicket.id}" class="btn-open-qr inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${isTicketReady(linkedTicket) ? 'bg-sageTint text-sage' : 'bg-champagneTint text-champagne'} font-semibold text-[11px]">
+                          🎫 ${isTicketReady(linkedTicket) ? 'Mostra Biglietto' : 'Allega Biglietto'}
+                        </button>
+                      ` : ''}
+                    </div>
+                    ${!item.isRest ? `<button data-edit-note="${item.id}" class="btn-edit-note text-muted hover:text-navy font-medium">${item.note ? 'Modifica nota' : '+ Nota'}</button>` : `<span class="text-[10px] font-semibold text-sage">Food & Drink</span>`}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. PORTAFOGLIO (BIGLIETTI + PASS & INGRESSI)
+    // -----------------------------------------------------------------------
+    function renderWallet() {
+      const catList = ['Tutti', 'Voli & Trasporti', 'Musei & Attrazioni', 'Pass & Abbonamenti', 'Ristoranti', 'Hotel', 'Altro'];
+      const ownerList = ['Tutti', 'Entrambi', 'Matteo', 'Anna'];
+
+      const filteredTickets = [...tripData.tickets]
+        .filter(t => {
+          if (uiState.walletCatFilter !== 'Tutti' && t.category !== uiState.walletCatFilter) return false;
+          if (uiState.walletOwnerFilter !== 'Tutti' && t.owner !== uiState.walletOwnerFilter) return false;
+          if (uiState.walletSearch.trim()) {
+            const q = uiState.walletSearch.toLowerCase();
+            const hay = `${t.title} ${t.place} ${t.code} ${t.notes}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => `${a.day || '9999'} ${a.time || '99:99'}`.localeCompare(`${b.day || '9999'} ${b.time || '99:99'}`));
+
+      return `
+        <div class="space-y-4 animate-fade">
+          <!-- Header Portafoglio -->
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-navy">Portafoglio</h2>
+              <p class="text-xs text-muted">Biglietti, QR, PDF offline e pass sempre pronti al tornello</p>
+            </div>
+            <button id="btn-backup-wallet" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-cardBorder text-navy text-[11px] font-semibold shadow-2xs active:scale-95 transition">
+              ⇄ Condividi / Backup
+            </button>
+          </div>
+
+          <!-- Sotto-tab: I Miei Biglietti | Pass & Ingressi -->
+          <div class="grid grid-cols-2 bg-white border border-cardBorder p-1 rounded-2xl">
+            <button data-w-sub="tickets" class="btn-w-sub py-2 rounded-xl text-xs font-semibold transition ${uiState.walletSubTab === 'tickets' ? 'bg-navy text-white shadow-2xs' : 'text-muted'}">
+              🎫 I Miei Biglietti (${tripData.tickets.length})
+            </button>
+            <button data-w-sub="passes" class="btn-w-sub py-2 rounded-xl text-xs font-semibold transition ${uiState.walletSubTab === 'passes' ? 'bg-navy text-white shadow-2xs' : 'text-muted'}">
+              🪪 Pass & Ingressi
+            </button>
+          </div>
+
+          ${uiState.walletSubTab === 'tickets' ? `
+            <!-- Pulsante principale + Aggiungi Biglietto -->
+            <button id="btn-add-ticket" class="w-full py-3 rounded-2xl bg-navy text-white text-xs font-semibold shadow-sm flex items-center justify-center gap-2 active:scale-[0.99] transition">
+              <span class="text-base leading-none">+</span> Aggiungi Biglietto / PDF / QR Code
+            </button>
+
+            <!-- Barra di ricerca -->
+            <div class="relative">
+              <input id="inp-wallet-search" type="search" value="${esc(uiState.walletSearch)}" placeholder="Cerca biglietto, codice PNR o luogo..." class="w-full rounded-2xl bg-white border border-cardBorder pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-navy" />
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted text-xs">🔍</span>
+            </div>
+
+            <!-- Filtri Categoria -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-4 px-4">
+              ${catList.map(c => {
+                const label = c === 'Tutti' ? 'Tutti' : `${TICKET_CATEGORIES[c].icon} ${TICKET_CATEGORIES[c].short}`;
+                return `<button data-w-cat="${c}" class="btn-w-cat shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border ${uiState.walletCatFilter === c ? 'bg-navy text-white border-navy' : 'bg-white text-charcoal border-cardBorder'}">${label}</button>`;
+              }).join('')}
+            </div>
+
+            <!-- Filtri Intestatario -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <span class="text-[11px] text-muted mr-1">Per:</span>
+              ${ownerList.map(o => `
+                <button data-w-owner="${o}" class="btn-w-owner px-2.5 py-1 rounded-full text-[11px] font-medium border ${uiState.walletOwnerFilter === o ? 'bg-champagne text-white border-champagne' : 'bg-white text-muted border-cardBorder'}">${o}</button>
+              `).join('')}
+            </div>
+
+            <!-- Lista Card Biglietti stile Apple Wallet -->
+            <div class="space-y-3">
+              ${filteredTickets.length === 0 ? `
+                <div class="bg-white border border-cardBorder rounded-3xl p-6 text-center text-xs text-muted">
+                  Nessun biglietto trovato con questi filtri.
+                </div>
+              ` : filteredTickets.map(t => {
+                const cat = TICKET_CATEGORIES[t.category] || TICKET_CATEGORIES['Altro'];
+                const ready = isTicketReady(t);
+                return `
+                  <article data-open-qr="${t.id}" class="btn-open-qr bg-white border border-cardBorder rounded-3xl overflow-hidden shadow-2xs cursor-pointer active:scale-[0.99] transition">
+                    <!-- Banda superiore colorata -->
+                    <div class="px-4 py-2.5 flex items-center justify-between gap-2 border-b border-dashed border-cardBorder ${cat.bg}">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-sm">${cat.icon}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider ${cat.text} truncate">${esc(t.category)}</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-charcoal">${esc(t.owner)}</span>
+                        ${ready
+                          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage text-white">Pronto ✓</span>`
+                          : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-champagneTint text-champagne border border-champagne/40">Da allegare</span>`
+                        }
+                      </div>
+                    </div>
+
+                    <!-- Corpo biglietto -->
+                    <div class="p-4 ticket-notch">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <h3 class="font-serif text-base font-bold text-navy leading-snug">${esc(t.title)}</h3>
+                          <p class="text-xs text-muted mt-0.5 truncate">📍 ${esc(t.place || 'Parigi')}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <div class="text-xs font-bold text-charcoal">${esc(formatDayShort(t.day))}</div>
+                          ${t.time ? `<div class="text-[11px] font-semibold text-champagne">${esc(t.time)}</div>` : ''}
+                        </div>
+                      </div>
+
+                      <!-- Indicatori allegato / codice / link -->
+                      <div class="mt-3 pt-2.5 border-t border-cardBorder/60 flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          ${t.hasAttachment ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sageTint text-sage">${t.attachmentType === 'pdf' ? '📄 PDF Offline' : '🖼️ Foto/QR Offline'}</span>` : ''}
+                          ${t.code ? `<span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-navyLight text-navy">PNR: ${esc(t.code)}</span>` : ''}
+                          ${t.link ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-stone-100 text-slateBlue">🔗 Link</span>` : ''}
+                          ${!ready ? `<span class="text-[11px] text-muted italic">Tocca per allegare foto QR, PDF o codice</span>` : ''}
+                        </div>
+                        <span class="text-[11px] font-semibold text-navy">Apri →</span>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <!-- SOTTO-TAB: PASS & INGRESSI -->
+            <div class="space-y-4">
+              <!-- Carte Blanche Duo Jeunes -->
+              <section class="bg-white border border-cardBorder rounded-3xl p-4 shadow-2xs space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-navyLight text-navy">40 € · Da attivare</span>
+                  <button data-open-qr="tk-cb" class="btn-open-qr text-xs font-semibold text-champagne">Apri nel Portafoglio →</button>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-navy">Carte Blanche Duo Jeunes</h3>
+                <p class="text-xs text-muted">Copre <strong>Musée d'Orsay</strong> e <strong>Musée de l'Orangerie</strong> (permanenti e temporanee).</p>
+                <div class="bg-cream border border-cardBorder rounded-2xl p-3 text-xs space-y-1.5">
+                  <p><strong>Attivazione (Mar 29 ore 08:45):</strong> sportello <strong>Entrée Parvis</strong> del Musée d'Orsay (lavori fino estate 2028).</p>
+                  <p><strong>Cosa portare:</strong> documenti d'identità originali di Matteo e Anna + <strong>fototessera cartacea del titolare</strong> (precauzione per emissione in cassa).</p>
+                  <p><strong>Vantaggi:</strong> dal 2° ingresso fila prioritaria (Orangerie mer 30) + ingresso anticipato Orsay alle 9:00; audioguida Orsay 4 € anziché 6 €.</p>
+                  <p><strong>Chiusure:</strong> Orsay chiuso lunedì · Orangerie chiuso martedì.</p>
+                </div>
+              </section>
+
+              <!-- Pass GrandPalais+ Jeune Duo -->
+              <section class="bg-white border border-cardBorder rounded-3xl p-4 shadow-2xs space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-champagneTint text-champagne">49 € · Digitale PDF/QR</span>
+                  <button data-open-qr="tk-gp" class="btn-open-qr text-xs font-semibold text-champagne">Apri nel Portafoglio →</button>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-navy">Pass GrandPalais+ Jeune Duo</h3>
+                <p class="text-xs text-muted">Accesso diretto senza prenotazione (fascia 18–30 anni: documenti originali per Matteo e Anna).</p>
+
+                <!-- Tabella Ingressi Esatti -->
+                <div class="overflow-x-auto -mx-1 px-1">
+                  <table class="w-full text-[11px] border-collapse">
+                    <thead>
+                      <tr class="bg-navy text-white text-left">
+                        <th class="p-2 rounded-tl-xl">Mostra / Museo</th>
+                        <th class="p-2">Ingresso esatto</th>
+                        <th class="p-2 rounded-tr-xl">Orari 29–30 / 31 dic</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-cardBorder">
+                      <tr class="bg-cream/60">
+                        <td class="p-2 font-semibold text-navy">Mika Ninagawa</td>
+                        <td class="p-2">Rotonde Clarence Dillon<br><span class="text-muted">1 Av. Winston Churchill</span></td>
+                        <td class="p-2">10–20<br><span class="text-terracotta font-semibold">31: 10–16:30</span></td>
+                      </tr>
+                      <tr>
+                        <td class="p-2 font-semibold text-navy">Cezanne et nous</td>
+                        <td class="p-2">Square Jean Perrin<br><span class="text-muted">17 Av. du Gén. Eisenhower</span></td>
+                        <td class="p-2">Mer 30: <strong>fino 22:00</strong><br><span class="text-terracotta font-semibold">31: 10–18</span></td>
+                      </tr>
+                      <tr class="bg-cream/60">
+                        <td class="p-2 font-semibold text-navy">Girls.</td>
+                        <td class="p-2">3 Av. du Gén. Eisenhower<br><span class="text-muted">Gal. 8</span></td>
+                        <td class="p-2">10–19:30<br><span class="text-terracotta font-semibold">31: 10–16:30</span></td>
+                      </tr>
+                      <tr>
+                        <td class="p-2 font-semibold text-navy">Warhol (Luxembourg)</td>
+                        <td class="p-2">Musée du Luxembourg<br><span class="text-muted">Salto cassa diretto sale</span></td>
+                        <td class="p-2">10:30–19<br><span class="text-terracotta font-semibold">31: 10:30–18</span></td>
+                      </tr>
+                      <tr class="bg-cream/60">
+                        <td class="p-2 font-semibold text-navy">Musée de Cluny</td>
+                        <td class="p-2">28 rue du Sommerard<br><span class="text-muted">Nicolas Flamel</span></td>
+                        <td class="p-2">9:30–18:15<br><span class="text-terracotta font-semibold">31: 9:30–17</span></td>
+                      </tr>
+                      <tr>
+                        <td class="p-2 font-semibold text-navy">Cité de l'architecture</td>
+                        <td class="p-2">1 place du Trocadéro<br><span class="text-muted">Patrimoines en résistance</span></td>
+                        <td class="p-2">11–19<br><span class="text-muted">Verif. 31 dic</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="bg-champagneTint/70 border border-champagne/30 rounded-2xl p-3 text-xs space-y-1">
+                  <p><strong>Sconti inclusi:</strong> <strong>-5%</strong> al Réséda Café (Grand Palais), <strong>-10%</strong> a Mademoiselle Angelina (Luxembourg, no formule), -5% libri, -10% boutique.</p>
+                  <p><strong>Escluso:</strong> Grand Palais des Glaces (pattinaggio nella Navata, 39 € solo online, guanti obbligatori).</p>
+                </div>
+              </section>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. FOOD & DRINK
+    // -----------------------------------------------------------------------
+    function renderFood() {
+      const cats = ['Tutti', 'Capodanno (31 dic)', 'Disneyland (28 dic)', 'St-Germain (29 dic)', 'Catacombe/GP (30 dic)', 'Classici', 'Cocktail Bar'];
+      const filtered = tripData.restaurants.filter(r => {
+        const lk = r.likes || { matteo: false, anna: false };
+        if (uiState.foodFilter !== 'Tutti' && r.cat !== uiState.foodFilter) return false;
+        if (uiState.foodTypeFilter !== 'Tutti' && (r.type || 'Ristorante') !== uiState.foodTypeFilter) return false;
+        if (uiState.foodSubFilter === 'match' && !(lk.matteo && lk.anna)) return false;
+        if (uiState.foodSubFilter === 'myfav' && !lk[uiState.activeUser]) return false;
+        if (uiState.foodSubFilter === 'booked' && !r.booked) return false;
+        return true;
+      });
+
+      const myName = TRAVELERS[uiState.activeUser].name;
+
+      return `
+        <div class="space-y-4 animate-fade">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-navy">Food & Drink</h2>
+              <p class="text-xs text-muted">Votate separatamente: se piace a entrambi è Match ✨</p>
+            </div>
+            <button id="btn-add-rest" class="px-3 py-1.5 rounded-full bg-navy text-white text-xs font-semibold">+ Locale</button>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+            ${cats.map(c => `<button data-food-cat="${c}" class="btn-food-cat shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border ${uiState.foodFilter === c ? 'bg-navy text-white border-navy' : 'bg-white text-charcoal border-cardBorder'}">${c}</button>`).join('')}
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button data-food-type="Tutti" class="btn-food-type px-2.5 py-1 rounded-full text-[11px] font-medium border ${uiState.foodTypeFilter === 'Tutti' ? 'bg-slateBlue text-white border-slateBlue' : 'bg-white text-muted border-cardBorder'}">Tutti</button>
+            <button data-food-type="Ristorante" class="btn-food-type px-2.5 py-1 rounded-full text-[11px] font-medium border ${uiState.foodTypeFilter === 'Ristorante' ? 'bg-slateBlue text-white border-slateBlue' : 'bg-white text-muted border-cardBorder'}">🍽️ Ristoranti</button>
+            <button data-food-type="Cocktail Bar" class="btn-food-type px-2.5 py-1 rounded-full text-[11px] font-medium border ${uiState.foodTypeFilter === 'Cocktail Bar' ? 'bg-slateBlue text-white border-slateBlue' : 'bg-white text-muted border-cardBorder'}">🍸 Cocktail Bar</button>
+            <span class="text-cardBorder">|</span>
+            <button data-food-sub="all" class="btn-food-sub px-2.5 py-1 rounded-full text-[11px] font-medium border ${uiState.foodSubFilter === 'all' ? 'bg-charcoal text-white border-charcoal' : 'bg-white text-muted border-cardBorder'}">Tutti (${filtered.length})</button>
+            <button data-food-sub="match" class="btn-food-sub px-2.5 py-1 rounded-full text-[11px] font-medium border ${uiState.foodSubFilter === 'match' ? 'bg-champagne text-white border-champagne' : 'bg-white text-muted border-cardBorder'}">Match ✨</button>
+            <button data-food-sub="myfav" class="btn-food-sub px-2.5 py-1 rounded-full text-[11px] font-medium border ${uiState.foodSubFilter === 'myfav' ? 'bg-navy text-white border-navy' : 'bg-white text-muted border-cardBorder'}">${myName} ❤️</button>
+            <button data-food-sub="booked" class="btn-food-sub px-2.5 py-1 rounded-full text-[11px] font-medium border ${uiState.foodSubFilter === 'booked' ? 'bg-sage text-white border-sage' : 'bg-white text-muted border-cardBorder'}">Prenotati ✓</button>
+          </div>
+
+          <div class="space-y-3">
+            ${filtered.map(r => {
+              const lk = r.likes || { matteo: false, anna: false };
+              const isMatch = lk.matteo && lk.anna;
+              return `
+                <article class="bg-white border ${r.booked ? 'border-sage/50' : isMatch ? 'border-champagne/60' : 'border-cardBorder'} rounded-3xl p-4 shadow-2xs">
+                  <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                    <span class="text-[10px] font-semibold text-navy bg-navyLight px-2 py-0.5 rounded-full">${esc(r.cat)}</span>
+                    ${isMatch ? `<span class="text-[10px] font-bold text-white bg-champagne px-2 py-0.5 rounded-full">✨ MATCH</span>` : ''}
+                    ${r.full31 ? `<span class="text-[10px] font-bold text-terracotta bg-terracottaTint px-2 py-0.5 rounded-full">COMPLETA 31/12</span>` : ''}
+                    <span class="text-[11px] text-muted">${esc(r.zone)} · ${esc(r.price)}</span>
+                  </div>
+                  <h3 class="font-serif text-base font-bold text-charcoal">${esc(r.name)}</h3>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">${esc(r.style)}</p>
+                  <div class="mt-2 inline-block text-[11px] font-medium text-champagne bg-champagneTint px-2.5 py-0.5 rounded-lg">${esc(r.rule)}</div>
+
+                  <div class="mt-3 flex items-center gap-2">
+                    <button data-like-rest="${r.id}" data-like-who="matteo" class="btn-like-rest flex-1 py-1.5 rounded-xl text-[11px] font-semibold border transition ${lk.matteo ? 'bg-navy text-white border-navy' : 'bg-cream text-muted border-cardBorder'}">
+                      ${lk.matteo ? '❤️' : '🤍'} Matteo
+                    </button>
+                    <button data-like-rest="${r.id}" data-like-who="anna" class="btn-like-rest flex-1 py-1.5 rounded-xl text-[11px] font-semibold border transition ${lk.anna ? 'bg-champagne text-white border-champagne' : 'bg-cream text-muted border-cardBorder'}">
+                      ${lk.anna ? '❤️' : '🤍'} Anna
+                    </button>
+                  </div>
+
+                  ${r.booked ? `
+                    <div class="mt-2.5 bg-sageTint border border-sage/30 rounded-xl px-3 py-2 text-xs text-sage font-medium">
+                      ✓ Prenotato: ${esc(formatDayShort(r.booked.day))} ore ${esc(r.booked.time)} ${r.booked.notes ? `· ${esc(r.booked.notes)}` : ''}
+                    </div>
+                  ` : ''}
+
+                  <div class="mt-3 pt-2.5 border-t border-cardBorder/60 flex items-center justify-between">
+                    <a href="${mapsUrl(r.address)}" target="_blank" rel="noopener" class="text-xs font-semibold text-navy hover:underline">Maps ↗</a>
+                    <button data-book-rest="${r.id}" class="btn-book-rest px-3 py-1.5 rounded-full text-xs font-semibold ${r.booked ? 'bg-sageTint text-sage' : 'bg-navy text-white'}">
+                      ${r.booked ? 'Modifica prenotazione' : 'Segna Prenotato'}
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. CHECKLIST & SPESE
+    // -----------------------------------------------------------------------
+    function renderChecklist() {
+      const total = tripData.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const mSum = tripData.expenses.filter(e => e.payer === 'matteo').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const aSum = tripData.expenses.filter(e => e.payer === 'anna').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const diff = (mSum - aSum) / 2;
+      let balanceText = 'Siete perfettamente in pari! ✨';
+      if (diff > 0.01) balanceText = `Anna deve ${diff.toFixed(2)} € a Matteo`;
+      else if (diff < -0.01) balanceText = `Matteo deve ${Math.abs(diff).toFixed(2)} € ad Anna`;
+
+      return `
+        <div class="space-y-4 animate-fade">
+          <div class="grid grid-cols-2 bg-white border border-cardBorder p-1 rounded-2xl">
+            <button data-cl-mode="checklist" class="btn-cl-mode py-2 rounded-xl text-xs font-semibold ${uiState.checklistMode === 'checklist' ? 'bg-navy text-white' : 'text-muted'}">Checklist</button>
+            <button data-cl-mode="expenses" class="btn-cl-mode py-2 rounded-xl text-xs font-semibold ${uiState.checklistMode === 'expenses' ? 'bg-navy text-white' : 'text-muted'}">Spese (${total.toFixed(0)} €)</button>
+          </div>
+
+          ${uiState.checklistMode === 'checklist' ? `
+            <section class="bg-white border border-cardBorder rounded-3xl p-4 shadow-2xs">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-base font-bold text-navy">Prenotazioni</h3>
+                <button data-add-cl="bookings" class="btn-add-cl px-2.5 py-1 rounded-full bg-navyLight text-navy text-xs font-semibold">+ Voce</button>
+              </div>
+              <div class="space-y-2">
+                ${tripData.checklistBookings.map(c => `
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-2xl border ${c.done ? 'bg-sageTint/40 border-sage/25' : 'bg-cream border-cardBorder'} cursor-pointer">
+                    <input type="checkbox" data-toggle-booking="${c.id}" ${c.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-sage rounded cursor-pointer" />
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold ${c.done ? 'line-through text-muted' : 'text-charcoal'}">${esc(c.text)}</div>
+                      ${c.sub ? `<div class="text-[11px] text-muted">${esc(c.sub)}</div>` : ''}
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </section>
+
+            <section class="bg-white border border-cardBorder rounded-3xl p-4 shadow-2xs">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-base font-bold text-navy">Documenti & Valigia</h3>
+                <button data-add-cl="packing" class="btn-add-cl px-2.5 py-1 rounded-full bg-navyLight text-navy text-xs font-semibold">+ Voce</button>
+              </div>
+              <div class="space-y-2">
+                ${tripData.checklistPacking.map(c => `
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-2xl border ${c.done ? 'bg-sageTint/40 border-sage/25' : 'bg-cream border-cardBorder'} cursor-pointer">
+                    <input type="checkbox" data-toggle-packing="${c.id}" ${c.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-navy rounded cursor-pointer" />
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold ${c.done ? 'line-through text-muted' : 'text-charcoal'}">${esc(c.text)}</div>
+                      ${c.sub ? `<div class="text-[11px] text-muted">${esc(c.sub)}</div>` : ''}
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </section>
+          ` : `
+            <section class="bg-navy text-white rounded-3xl p-5 shadow-sm">
+              <div class="text-xs text-white/75">Totale viaggio condiviso</div>
+              <div class="font-serif text-3xl font-bold mt-0.5">${total.toFixed(2)} €</div>
+              <div class="mt-3 bg-white/10 rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-champagneTint">
+                ⚖️ ${balanceText}
+              </div>
+              <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/15 text-xs">
+                <div>Matteo: <strong>${mSum.toFixed(2)} €</strong></div>
+                <div>Anna: <strong>${aSum.toFixed(2)} €</strong></div>
+              </div>
+            </section>
+
+            <section class="bg-white border border-cardBorder rounded-3xl p-4 shadow-2xs">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-base font-bold text-navy">Spese registrate</h3>
+                <button id="btn-add-expense" class="px-3 py-1.5 rounded-full bg-navy text-white text-xs font-semibold">+ Spesa</button>
+              </div>
+              <div class="space-y-2">
+                ${tripData.expenses.map(e => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-cream border border-cardBorder">
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-charcoal truncate">${esc(e.desc)}</div>
+                      <div class="text-[11px] text-muted">${esc(e.cat)} · Pagato da <strong>${e.payer === 'matteo' ? 'Matteo' : 'Anna'}</strong></div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-xs font-bold text-navy">${Number(e.amount).toFixed(2)} €</span>
+                      <button data-del-exp="${e.id}" class="btn-del-exp text-muted hover:text-terracotta text-xs p-1">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          `}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // VISUALIZZATORE FULL-SCREEN QR / TORNELLO
+    // -----------------------------------------------------------------------
+    async function openQrViewer(ticketId) {
+      const t = tripData.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      const cat = TICKET_CATEGORIES[t.category] || TICKET_CATEGORIES['Altro'];
+      const att = t.hasAttachment ? await getAttachment(t.id) : null;
+
+      const box = document.getElementById('qr-content');
+      box.innerHTML = `
+        <div class="flex items-center justify-between pb-3 border-b border-cardBorder">
+          <span class="text-xs font-bold uppercase tracking-wider ${cat.text}">${cat.icon} ${esc(t.category)} · ${esc(t.owner)}</span>
+          <button id="qr-close-btn" class="px-3 py-1.5 rounded-full bg-stone-100 text-charcoal text-xs font-semibold">Chiudi ✕</button>
+        </div>
+
+        <div class="py-4 space-y-4">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-navy leading-tight">${esc(t.title)}</h2>
+            <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-muted">
+              <span class="font-semibold text-charcoal">📅 ${esc(formatDayShort(t.day))}${t.time ? ` · ore ${esc(t.time)}` : ''}</span>
+              ${t.place ? `<span>📍 ${esc(t.place)}</span>` : ''}
+            </div>
+          </div>
+
+          ${t.code ? `
+            <div class="bg-cream border border-cardBorder rounded-2xl p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-muted font-semibold">Codice prenotazione / PNR</div>
+                <div class="font-mono text-lg font-bold text-navy tracking-wider truncate">${esc(t.code)}</div>
+              </div>
+              <button id="qr-copy-code" class="shrink-0 px-3.5 py-2 rounded-xl bg-navy text-white text-xs font-semibold">Copia</button>
+            </div>
+          ` : ''}
+
+          <!-- Area Allegato (Immagine QR o PDF) ad alto contrasto su sfondo bianco -->
+          ${att && att.type === 'image' ? `
+            <div class="bg-white border-2 border-navy/15 rounded-3xl p-3 text-center">
+              <img id="qr-img-zoom" src="${att.dataUrl}" alt="Biglietto QR" class="w-full max-h-[52vh] object-contain mx-auto rounded-xl cursor-zoom-in" />
+              <p class="text-[11px] text-muted mt-2">Alza la luminosità dello schermo per lo scanner del tornello</p>
+            </div>
+          ` : att && att.type === 'pdf' ? `
+            <div class="bg-cream border border-cardBorder rounded-3xl p-5 text-center space-y-3">
+              <div class="text-4xl">📄</div>
+              <div class="text-xs font-semibold text-navy truncate">${esc(att.name || 'Biglietto.pdf')}</div>
+              <div class="flex justify-center gap-2 flex-wrap">
+                <button id="qr-open-pdf" class="px-4 py-2.5 rounded-full bg-navy text-white text-xs font-semibold">Apri PDF</button>
+                <a href="${att.dataUrl}" download="${esc(att.name || 'biglietto.pdf')}" class="px-4 py-2.5 rounded-full bg-white border border-cardBorder text-navy text-xs font-semibold">Scarica PDF</a>
+              </div>
+            </div>
+          ` : `
+            <div class="bg-champagneTint/60 border border-dashed border-champagne rounded-3xl p-5 text-center space-y-2.5">
+              <div class="text-2xl">📎</div>
+              <p class="text-xs text-charcoal font-medium">Nessuna foto QR o PDF ancora allegato.</p>
+              <button id="qr-quick-edit" class="px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold">Allega Foto QR / PDF ora</button>
+            </div>
+          `}
+
+          ${t.link ? `
+            <a href="${esc(t.link)}" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-2xl bg-navyLight text-navy text-xs font-semibold">
+              🔗 Apri link esterno / Wallet ↗
+            </a>
+          ` : ''}
+
+          ${t.notes ? `
+            <div class="bg-cream border border-cardBorder rounded-2xl p-3 text-xs text-charcoal leading-relaxed">
+              <strong class="text-navy">Note:</strong> ${esc(t.notes)}
+            </div>
+          ` : ''}
+
+          <div class="pt-3 border-t border-cardBorder flex items-center justify-between gap-2">
+            <button id="qr-delete-btn" class="text-xs font-semibold text-terracotta px-2 py-1.5">Elimina</button>
+            <div class="flex gap-2">
+              ${t.place ? `<a href="${mapsUrl(t.place)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full bg-stone-100 text-charcoal text-xs font-semibold">Maps ↗</a>` : ''}
+              <button id="qr-edit-btn" class="px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold">Modifica / Allega</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const bg = document.getElementById('qr-backdrop');
+      bg.classList.remove('hidden'); bg.classList.add('flex');
+
+      document.getElementById('qr-close-btn').onclick = closeQrViewer;
+      if (document.getElementById('qr-copy-code')) {
+        document.getElementById('qr-copy-code').onclick = () => copyText(t.code, 'Codice PNR copiato!');
+      }
+      if (document.getElementById('qr-open-pdf') && att) {
+        document.getElementById('qr-open-pdf').onclick = () => {
+          try {
+            const byteStr = atob(att.dataUrl.split(',')[1]);
+            const ab = new ArrayBuffer(byteStr.length);
+            const ia = new Uint8Array(ab);
+            for (let i = 0; i < byteStr.length; i++) ia[i] = byteStr.charCodeAt(i);
+            const blob = new Blob([ab], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+          } catch (e) {
+            showToast('Usa il pulsante Scarica PDF');
+          }
+        };
+      }
+      if (document.getElementById('qr-quick-edit')) {
+        document.getElementById('qr-quick-edit').onclick = () => { closeQrViewer(); openTicketFormModal(t); };
+      }
+      document.getElementById('qr-edit-btn').onclick = () => { closeQrViewer(); openTicketFormModal(t); };
+      document.getElementById('qr-delete-btn').onclick = () => {
+        openModal(`
+          <h3 class="font-serif text-base font-bold text-navy mb-2">Eliminare questo biglietto?</h3>
+          <p class="text-xs text-muted mb-4">Verrà rimosso "${esc(t.title)}" e il suo allegato locale.</p>
+          <div class="flex justify-end gap-2">
+            <button id="del-no" class="px-4 py-2 text-xs text-muted">Annulla</button>
+            <button id="del-yes" class="px-4 py-2 rounded-full bg-terracotta text-white text-xs font-semibold">Elimina</button>
+          </div>
+        `);
+        document.getElementById('del-no').onclick = closeModal;
+        document.getElementById('del-yes').onclick = async () => {
+          await deleteAttachment(t.id);
+          tripData.tickets = tripData.tickets.filter(x => x.id !== t.id);
+          closeModal(); closeQrViewer();
+          saveTripData('Biglietto eliminato');
+        };
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // MODALE AGGIUNGI / MODIFICA BIGLIETTO
+    // -----------------------------------------------------------------------
+    function openTicketFormModal(existing = null) {
+      const t = existing || {
+        id: 'tk-' + Date.now(), title: '', category: 'Musei & Attrazioni', owner: 'Entrambi',
+        day: '2026-12-26', time: '', place: '', code: '', link: '',
+        hasAttachment: false, attachmentType: null, attachmentName: '', notes: ''
+      };
+
+      let pendingAttachment = null;
+      let removeExistingAttachment = false;
+
+      openModal(`
+        <h3 class="font-serif text-lg font-bold text-navy mb-3">${existing ? 'Modifica Biglietto' : 'Nuovo Biglietto'}</h3>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Titolo *</label>
+            <input id="tf-title" value="${esc(t.title)}" placeholder="Es. Aérobus A01, Volo Beauvais, Cena 31 dic..." class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Categoria</label>
+              <select id="tf-cat" class="w-full rounded-xl border border-cardBorder px-2.5 py-2 bg-white">
+                ${Object.keys(TICKET_CATEGORIES).map(c => `<option value="${c}" ${t.category === c ? 'selected' : ''}>${TICKET_CATEGORIES[c].icon} ${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Intestatario</label>
+              <select id="tf-owner" class="w-full rounded-xl border border-cardBorder px-2.5 py-2 bg-white">
+                <option value="Entrambi" ${t.owner === 'Entrambi' ? 'selected' : ''}>Entrambi</option>
+                <option value="Matteo" ${t.owner === 'Matteo' ? 'selected' : ''}>Matteo</option>
+                <option value="Anna" ${t.owner === 'Anna' ? 'selected' : ''}>Anna</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Giorno</label>
+              <select id="tf-day" class="w-full rounded-xl border border-cardBorder px-2.5 py-2 bg-white">
+                ${DAYS_META.map(d => `<option value="${d.id}" ${t.day === d.id ? 'selected' : ''}>${d.short}</option>`).join('')}
+                <option value="" ${!t.day ? 'selected' : ''}>Altra data</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Orario</label>
+              <input id="tf-time" type="time" value="${esc(t.time)}" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Luogo / Ingresso specifico</label>
+            <input id="tf-place" value="${esc(t.place)}" placeholder="Es. Entrée Parvis, Porte Maillot..." class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Codice Prenotazione / PNR</label>
+            <input id="tf-code" value="${esc(t.code)}" placeholder="Es. AB12CD" class="w-full rounded-xl border border-cardBorder px-3 py-2 font-mono" />
+          </div>
+
+          <!-- Allegato Foto QR o PDF -->
+          <div class="bg-cream border border-cardBorder rounded-2xl p-3 space-y-2">
+            <label class="block text-[11px] font-bold text-navy">📎 Allega Screenshot QR (JPG/PNG) o PDF</label>
+            <input id="tf-file" type="file" accept="image/*,application/pdf" class="w-full text-[11px] text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:font-semibold file:bg-navy file:text-white" />
+            <div id="tf-file-status" class="text-[11px] text-sage font-medium">
+              ${t.hasAttachment ? `✓ Allegato attuale: ${esc(t.attachmentName || (t.attachmentType === 'pdf' ? 'Documento PDF' : 'Immagine QR'))}` : 'Salvato offline nel dispositivo (IndexedDB).'}
+            </div>
+            ${t.hasAttachment ? `<button id="tf-rem-file" type="button" class="text-[11px] text-terracotta font-semibold">Rimuovi allegato attuale</button>` : ''}
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Link esterno (opzionale)</label>
+            <input id="tf-link" type="url" value="${esc(t.link)}" placeholder="https://..." class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-muted mb-1">Note rapide</label>
+            <textarea id="tf-notes" rows="2" placeholder="Es. Arrivare 15 min prima, portare ID..." class="w-full rounded-xl border border-cardBorder px-3 py-2">${esc(t.notes)}</textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 mt-4">
+          <button id="m-c" class="px-4 py-2 text-xs text-muted">Annulla</button>
+          <button id="m-s" class="px-5 py-2 rounded-full bg-navy text-white text-xs font-semibold">Salva Biglietto</button>
+        </div>
+      `);
+
+      document.getElementById('m-c').onclick = closeModal;
+
+      if (document.getElementById('tf-rem-file')) {
+        document.getElementById('tf-rem-file').onclick = () => {
+          removeExistingAttachment = true;
+          pendingAttachment = null;
+          document.getElementById('tf-file-status').textContent = 'Allegato rimosso al salvataggio.';
+        };
+      }
+
+      document.getElementById('tf-file').onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const st = document.getElementById('tf-file-status');
+        st.textContent = 'Elaborazione file...';
+        try {
+          if (file.type === 'application/pdf') {
+            if (file.size > 12 * 1024 * 1024) {
+              st.textContent = 'File troppo grande (max 12 MB).';
+              return;
+            }
+            pendingAttachment = await readPdfFile(file);
+            st.textContent = `✓ PDF pronto: ${file.name}`;
+          } else if (file.type.startsWith('image/')) {
+            pendingAttachment = await compressImageFile(file);
+            st.textContent = `✓ Immagine QR ottimizzata: ${file.name}`;
+          } else {
+            st.textContent = 'Formato non supportato (usa JPG, PNG o PDF).';
+          }
+          removeExistingAttachment = false;
+        } catch (err) {
+          st.textContent = 'Errore lettura file.';
+        }
+      };
+
+      document.getElementById('m-s').onclick = async () => {
+        const title = document.getElementById('tf-title').value.trim();
+        if (!title) return showToast('Inserisci un titolo');
+
+        const updated = {
+          ...t,
+          title,
+          category: document.getElementById('tf-cat').value,
+          owner: document.getElementById('tf-owner').value,
+          day: document.getElementById('tf-day').value,
+          time: document.getElementById('tf-time').value,
+          place: document.getElementById('tf-place').value.trim(),
+          code: document.getElementById('tf-code').value.trim(),
+          link: document.getElementById('tf-link').value.trim(),
+          notes: document.getElementById('tf-notes').value.trim()
+        };
+
+        if (pendingAttachment) {
+          const ok = await saveAttachment(updated.id, pendingAttachment);
+          if (ok) {
+            updated.hasAttachment = true;
+            updated.attachmentType = pendingAttachment.type;
+            updated.attachmentName = pendingAttachment.name;
+          }
+        } else if (removeExistingAttachment) {
+          await deleteAttachment(updated.id);
+          updated.hasAttachment = false;
+          updated.attachmentType = null;
+          updated.attachmentName = '';
+        }
+
+        if (existing) {
+          const idx = tripData.tickets.findIndex(x => x.id === existing.id);
+          if (idx >= 0) tripData.tickets[idx] = updated;
+        } else {
+          tripData.tickets.push(updated);
+        }
+
+        closeModal();
+        saveTripData('Biglietto salvato nel Portafoglio ✓');
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // ESPORTA / IMPORTA PORTAFOGLIO (JSON COMPLETO DI ALLEGATI PER WHATSAPP)
+    // -----------------------------------------------------------------------
+    function openBackupModal() {
+      openModal(`
+        <h3 class="font-serif text-lg font-bold text-navy mb-1">Condividi / Backup Portafoglio</h3>
+        <p class="text-xs text-muted mb-4">Esporta tutti i biglietti (inclusi QR e PDF) in un file <code>.json</code> da mandare su WhatsApp a Matteo o Anna, oppure importa un file ricevuto.</p>
+        <div class="space-y-2.5">
+          <button id="btn-do-export" class="w-full py-3 rounded-2xl bg-navy text-white text-xs font-semibold">
+            ⬇️ Esporta Portafoglio Completo (.json)
+          </button>
+          <button id="btn-do-import" class="w-full py-3 rounded-2xl bg-champagneTint border border-champagne/40 text-navy text-xs font-semibold">
+            ⬆️ Importa Portafoglio da File (.json)
+          </button>
+        </div>
+        <div class="flex justify-end mt-4">
+          <button id="m-c" class="px-4 py-2 text-xs text-muted">Chiudi</button>
+        </div>
+      `);
+      document.getElementById('m-c').onclick = closeModal;
+
+      document.getElementById('btn-do-export').onclick = async () => {
+        showToast('Preparazione file...');
+        const attachments = await getAllAttachments();
+        const payload = { version: 3, exportedAt: new Date().toISOString(), tickets: tripData.tickets, attachments };
+        const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Portafoglio_Parigi_Matteo_Anna.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        closeModal();
+        showToast('Portafoglio esportato! Invialo su WhatsApp ✓');
+      };
+
+      document.getElementById('btn-do-import').onclick = () => {
+        closeModal();
+        document.getElementById('import-wallet-input').click();
+      };
+    }
+
+    document.getElementById('import-wallet-input').onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed.tickets)) throw new Error('Formato non valido');
+        if (Array.isArray(parsed.attachments)) {
+          for (const att of parsed.attachments) {
+            if (att.id) await saveAttachment(att.id, att);
+          }
+        }
+        tripData.tickets = parsed.tickets;
+        saveTripData(`Importati ${parsed.tickets.length} biglietti nel Portafoglio ✓`);
+      } catch (err) {
+        showToast('Errore: file JSON non valido');
+      } finally {
+        e.target.value = '';
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // LISTENERS DINAMICI
+    // -----------------------------------------------------------------------
+    function attachListeners() {
+      // Home
+      const homeWallet = document.getElementById('card-home-wallet');
+      if (homeWallet) homeWallet.onclick = () => { uiState.activeTab = 'wallet'; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+      document.querySelectorAll('.btn-jump-day').forEach(b => b.onclick = () => {
+        uiState.selectedDay = b.dataset.jumpDay; uiState.activeTab = 'itinerary'; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.btn-open-qr').forEach(b => b.onclick = () => openQrViewer(b.dataset.openQr));
+
+      const gpsBtn = document.getElementById('btn-share-gps');
+      if (gpsBtn) gpsBtn.onclick = () => {
+        if (!navigator.geolocation) return showToast('GPS non supportato su questo browser');
+        showToast('Rilevamento posizione GPS...');
+        navigator.geolocation.getCurrentPosition((pos) => {
+          const timeStr = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+          tripData.sharedGps = { user: uiState.activeUser, lat: pos.coords.latitude, lng: pos.coords.longitude, time: timeStr };
+          saveTripData(`Posizione di ${TRAVELERS[uiState.activeUser].name} salvata! 📍`);
+        }, () => showToast('Consenti il GPS (richiede HTTPS) per condividere la posizione'));
+      };
+
+      const u26 = document.getElementById('btn-under26-modal');
+      if (u26) u26.onclick = () => {
+        openModal(`
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-serif text-lg font-bold text-navy">Regola Under 26 UE</h3>
+            <button id="m-close" class="text-muted">✕</button>
+          </div>
+          <div class="text-xs space-y-2.5 leading-relaxed text-charcoal">
+            <p><strong>Anna (23 anni):</strong> entra <strong>gratis</strong> nei musei e monumenti statali francesi (Conciergerie, Arco di Trionfo, Invalides, Panthéon), tariffa <strong>ridotta</strong> 5–26 anni alle Catacombe e 12–24 alla Torre Eiffel.</p>
+            <p><strong>Matteo (27 anni):</strong> tariffa intera.</p>
+            <div class="p-3 rounded-2xl bg-champagneTint border border-champagne/30 font-semibold">
+              Documenti d'identità originali sempre obbligatori per entrambi!
+            </div>
+          </div>
+        `);
+        document.getElementById('m-close').onclick = closeModal;
+      };
+
+      // Wallet
+      document.querySelectorAll('.btn-w-sub').forEach(b => b.onclick = () => { uiState.walletSubTab = b.dataset.wSub; renderApp(); });
+      document.querySelectorAll('.btn-w-cat').forEach(b => b.onclick = () => { uiState.walletCatFilter = b.dataset.wCat; renderApp(); });
+      document.querySelectorAll('.btn-w-owner').forEach(b => b.onclick = () => { uiState.walletOwnerFilter = b.dataset.wOwner; renderApp(); });
+
+      const wSearch = document.getElementById('inp-wallet-search');
+      if (wSearch) {
+        wSearch.oninput = (e) => {
+          uiState.walletSearch = e.target.value;
+          const pos = e.target.selectionStart;
+          renderApp();
+          const newInp = document.getElementById('inp-wallet-search');
+          if (newInp) { newInp.focus(); newInp.setSelectionRange(pos, pos); }
+        };
+      }
+
+      const addTicketBtn = document.getElementById('btn-add-ticket');
+      if (addTicketBtn) addTicketBtn.onclick = () => openTicketFormModal(null);
+
+      const backupBtn = document.getElementById('btn-backup-wallet');
+      if (backupBtn) backupBtn.onclick = openBackupModal;
+
+      // Itinerary
+      document.querySelectorAll('.btn-select-day').forEach(b => b.onclick = () => { uiState.selectedDay = b.dataset.selectDay; renderApp(); });
+
+      document.querySelectorAll('[data-toggle-stop]').forEach(cb => cb.onchange = () => {
+        if (cb.dataset.restId) {
+          const r = tripData.restaurants.find(x => x.id === cb.dataset.restId);
+          if (r && r.booked) { r.booked.done = cb.checked; saveTripData(); }
+        } else {
+          const it = tripData.itinerary.find(i => i.id === cb.dataset.toggleStop);
+          if (it) { it.done = cb.checked; saveTripData(it.done ? 'Fatto ✓' : null); }
+        }
+      });
+
+      document.querySelectorAll('.btn-edit-note').forEach(b => b.onclick = () => {
+        const it = tripData.itinerary.find(i => i.id === b.dataset.editNote);
+        if (!it) return;
+        openModal(`
+          <h3 class="font-serif text-base font-bold text-navy mb-2">Nota · ${esc(it.title)}</h3>
+          <textarea id="inp-n" rows="3" class="w-full rounded-2xl border border-cardBorder p-3 text-xs">${esc(it.note)}</textarea>
+          <div class="flex justify-end gap-2 mt-3">
+            <button id="m-c" class="px-4 py-2 text-xs text-muted">Annulla</button>
+            <button id="m-s" class="px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold">Salva</button>
+          </div>
+        `);
+        document.getElementById('m-c').onclick = closeModal;
+        document.getElementById('m-s').onclick = () => { it.note = document.getElementById('inp-n').value.trim(); closeModal(); saveTripData('Nota salvata'); };
+      });
+
+      const addStop = document.getElementById('btn-add-stop');
+      if (addStop) addStop.onclick = () => {
+        openModal(`
+          <h3 class="font-serif text-base font-bold text-navy mb-3">Nuova tappa</h3>
+          <div class="space-y-2 text-xs">
+            <input id="ns-t" placeholder="Titolo" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="ns-tm" type="time" value="15:00" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+              <select id="ns-st" class="w-full rounded-xl border border-cardBorder px-3 py-2 bg-white">
+                <option value="INFO">INFO</option><option value="FISSATO">FISSATO</option><option value="DA PRENOTARE">DA PRENOTARE</option><option value="GRATIS">GRATIS</option>
+              </select>
+            </div>
+            <input id="ns-a" placeholder="Indirizzo Maps" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            <textarea id="ns-d" rows="2" placeholder="Dettagli..." class="w-full rounded-xl border border-cardBorder px-3 py-2"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 mt-4">
+            <button id="m-c" class="px-4 py-2 text-xs text-muted">Annulla</button>
+            <button id="m-s" class="px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold">Aggiungi</button>
+          </div>
+        `);
+        document.getElementById('m-c').onclick = closeModal;
+        document.getElementById('m-s').onclick = () => {
+          const title = document.getElementById('ns-t').value.trim();
+          if (!title) return showToast('Inserisci un titolo');
+          const tm = document.getElementById('ns-tm').value || '15:00';
+          tripData.itinerary.push({
+            id: 'it-' + Date.now(), day: uiState.selectedDay, time: tm, sortTime: tm,
+            status: document.getElementById('ns-st').value, title,
+            desc: document.getElementById('ns-d').value.trim() || `Aggiunta da ${TRAVELERS[uiState.activeUser].name}`,
+            cost: '', address: document.getElementById('ns-a').value.trim() || title + ', Paris', done: false, note: '', ticketId: null
+          });
+          closeModal(); saveTripData('Tappa aggiunta ✓');
+        };
+      };
+
+      // Food
+      document.querySelectorAll('.btn-food-cat').forEach(b => b.onclick = () => { uiState.foodFilter = b.dataset.foodCat; renderApp(); });
+      document.querySelectorAll('.btn-food-type').forEach(b => b.onclick = () => { uiState.foodTypeFilter = b.dataset.foodType; renderApp(); });
+      document.querySelectorAll('.btn-food-sub').forEach(b => b.onclick = () => { uiState.foodSubFilter = b.dataset.foodSub; renderApp(); });
+
+      document.querySelectorAll('.btn-like-rest').forEach(b => b.onclick = () => {
+        const r = tripData.restaurants.find(x => x.id === b.dataset.likeRest);
+        if (!r) return;
+        if (!r.likes) r.likes = { matteo: false, anna: false };
+        const who = b.dataset.likeWho;
+        r.likes[who] = !r.likes[who];
+        saveTripData((r.likes.matteo && r.likes.anna) ? `✨ Match su ${r.name}!` : null);
+      });
+
+      document.querySelectorAll('.btn-book-rest').forEach(b => b.onclick = () => {
+        const r = tripData.restaurants.find(x => x.id === b.dataset.bookRest);
+        if (!r) return;
+        const bk = r.booked || { day: '2026-12-31', time: '20:00', notes: '' };
+        openModal(`
+          <h3 class="font-serif text-base font-bold text-navy mb-1">${esc(r.name)}</h3>
+          <p class="text-xs text-muted mb-3">Verrà aggiunto automaticamente all'Itinerario.</p>
+          <div class="space-y-2 text-xs">
+            <select id="br-d" class="w-full rounded-xl border border-cardBorder px-3 py-2 bg-white">
+              ${DAYS_META.map(d => `<option value="${d.id}" ${bk.day === d.id ? 'selected' : ''}>${d.label}</option>`).join('')}
+            </select>
+            <input id="br-t" type="time" value="${esc(bk.time)}" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            <input id="br-n" value="${esc(bk.notes)}" placeholder="Note (es. Tavolo a nome Matteo)" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            <label class="flex items-center gap-2 pt-1 cursor-pointer">
+              <input id="br-add-tk" type="checkbox" checked class="w-4 h-4 accent-navy rounded" />
+              <span>Aggiungi anche come biglietto nel Portafoglio</span>
+            </label>
+          </div>
+          <div class="flex justify-between items-center mt-4">
+            ${r.booked ? `<button id="br-del" class="text-xs font-semibold text-terracotta">Rimuovi</button>` : `<span></span>`}
+            <div class="flex gap-2">
+              <button id="m-c" class="px-4 py-2 text-xs text-muted">Annulla</button>
+              <button id="m-s" class="px-4 py-2 rounded-full bg-sage text-white text-xs font-semibold">Salva</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('m-c').onclick = closeModal;
+        if (document.getElementById('br-del')) document.getElementById('br-del').onclick = () => { r.booked = null; closeModal(); saveTripData('Prenotazione rimossa'); };
+        document.getElementById('m-s').onclick = () => {
+          const day = document.getElementById('br-d').value;
+          const time = document.getElementById('br-t').value || '20:00';
+          const notes = document.getElementById('br-n').value.trim();
+          let ticketId = bk.ticketId || null;
+
+          if (document.getElementById('br-add-tk').checked && !ticketId) {
+            ticketId = 'tk-rest-' + Date.now();
+            tripData.tickets.push({
+              id: ticketId, title: `Cena: ${r.name}`, category: 'Ristoranti',
+              owner: 'Entrambi', day, time, place: r.address, code: '', link: '',
+              hasAttachment: false, attachmentType: null, attachmentName: '', notes
+            });
+          }
+
+          r.booked = { day, time, notes, done: false, ticketId };
+          closeModal(); saveTripData('Prenotato e aggiunto in Itinerario ✓');
+        };
+      });
+
+      const addRest = document.getElementById('btn-add-rest');
+      if (addRest) addRest.onclick = () => {
+        openModal(`
+          <h3 class="font-serif text-base font-bold text-navy mb-3">Aggiungi locale</h3>
+          <div class="space-y-2 text-xs">
+            <input id="nr-n" placeholder="Nome locale" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="nr-t" class="w-full rounded-xl border border-cardBorder px-3 py-2 bg-white">
+                <option value="Ristorante">Ristorante</option><option value="Cocktail Bar">Cocktail Bar</option>
+              </select>
+              <select id="nr-c" class="w-full rounded-xl border border-cardBorder px-3 py-2 bg-white">
+                <option value="Capodanno (31 dic)">Capodanno (31 dic)</option>
+                <option value="St-Germain (29 dic)">St-Germain (29 dic)</option>
+                <option value="Catacombe/GP (30 dic)">Catacombe/GP (30 dic)</option>
+                <option value="Classici">Classici</option>
+                <option value="Cocktail Bar">Cocktail Bar</option>
+              </select>
+            </div>
+            <input id="nr-z" placeholder="Zona" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            <input id="nr-s" placeholder="Note / piatti forti" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+          </div>
+          <div class="flex justify-end gap-2 mt-4">
+            <button id="m-c" class="px-4 py-2 text-xs text-muted">Annulla</button>
+            <button id="m-s" class="px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold">Salva</button>
+          </div>
+        `);
+        document.getElementById('m-c').onclick = closeModal;
+        document.getElementById('m-s').onclick = () => {
+          const name = document.getElementById('nr-n').value.trim();
+          if (!name) return showToast('Inserisci il nome');
+          tripData.restaurants.unshift({
+            id: 'r-' + Date.now(), name, type: document.getElementById('nr-t').value, cat: document.getElementById('nr-c').value,
+            zone: document.getElementById('nr-z').value.trim() || 'Parigi', address: name + ', Paris',
+            style: document.getElementById('nr-s').value.trim() || `Aggiunto da ${TRAVELERS[uiState.activeUser].name}`,
+            price: '€€', rule: 'Verificare prenotazione',
+            likes: { matteo: uiState.activeUser === 'matteo', anna: uiState.activeUser === 'anna' }, booked: null
+          });
+          closeModal(); saveTripData('Locale aggiunto ✓');
+        };
+      };
+
+      // Checklist & Expenses
+      document.querySelectorAll('[data-toggle-booking]').forEach(cb => cb.onchange = () => {
+        const it = tripData.checklistBookings.find(i => i.id === cb.dataset.toggleBooking);
+        if (it) { it.done = cb.checked; saveTripData(it.done ? 'Completato ✓' : 'Riaperto'); }
+      });
+      document.querySelectorAll('[data-toggle-packing]').forEach(cb => cb.onchange = () => {
+        const it = tripData.checklistPacking.find(i => i.id === cb.dataset.togglePacking);
+        if (it) { it.done = cb.checked; saveTripData(it.done ? 'In valigia ✓' : 'Tolto'); }
+      });
+
+      document.querySelectorAll('.btn-cl-mode').forEach(b => b.onclick = () => { uiState.checklistMode = b.dataset.clMode; renderApp(); });
+      document.querySelectorAll('.btn-add-cl').forEach(b => b.onclick = () => {
+        const target = b.dataset.addCl;
+        openModal(`
+          <h3 class="font-serif text-base font-bold text-navy mb-3">Nuova voce</h3>
+          <div class="space-y-2 text-xs">
+            <input id="nc-t" placeholder="Testo" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            <input id="nc-s" placeholder="Dettaglio opzionale" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+          </div>
+          <div class="flex justify-end gap-2 mt-4">
+            <button id="m-c" class="px-4 py-2 text-xs text-muted">Annulla</button>
+            <button id="m-s" class="px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold">Aggiungi</button>
+          </div>
+        `);
+        document.getElementById('m-c').onclick = closeModal;
+        document.getElementById('m-s').onclick = () => {
+          const text = document.getElementById('nc-t').value.trim();
+          if (!text) return showToast('Inserisci un testo');
+          const obj = { id: 'c-' + Date.now(), text, sub: document.getElementById('nc-s').value.trim(), done: false };
+          if (target === 'bookings') tripData.checklistBookings.push(obj); else tripData.checklistPacking.push(obj);
+          closeModal(); saveTripData('Voce aggiunta ✓');
+        };
+      });
+
+      const addExp = document.getElementById('btn-add-expense');
+      if (addExp) addExp.onclick = () => {
+        openModal(`
+          <h3 class="font-serif text-base font-bold text-navy mb-3">Nuova spesa condivisa</h3>
+          <div class="space-y-2 text-xs">
+            <input id="ne-d" placeholder="Descrizione (es. Cena bistrot)" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="ne-a" type="number" step="0.01" placeholder="Importo €" class="w-full rounded-xl border border-cardBorder px-3 py-2" />
+              <select id="ne-c" class="w-full rounded-xl border border-cardBorder px-3 py-2 bg-white">
+                <option value="Food & Drink">Food & Drink</option><option value="Trasporti">Trasporti</option><option value="Musei">Musei</option><option value="Shopping">Shopping</option><option value="Altro">Altro</option>
+              </select>
+            </div>
+            <select id="ne-p" class="w-full rounded-xl border border-cardBorder px-3 py-2 bg-white">
+              <option value="matteo" ${uiState.activeUser === 'matteo' ? 'selected' : ''}>Pagato da: Matteo</option>
+              <option value="anna" ${uiState.activeUser === 'anna' ? 'selected' : ''}>Pagato da: Anna</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 mt-4">
+            <button id="m-c" class="px-4 py-2 text-xs text-muted">Annulla</button>
+            <button id="m-s" class="px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold">Salva</button>
+          </div>
+        `);
+        document.getElementById('m-c').onclick = closeModal;
+        document.getElementById('m-s').onclick = () => {
+          const desc = document.getElementById('ne-d').value.trim(), amount = parseFloat(document.getElementById('ne-a').value);
+          if (!desc || isNaN(amount)) return showToast('Inserisci descrizione e importo');
+          tripData.expenses.unshift({ id: 'e-' + Date.now(), desc, amount, cat: document.getElementById('ne-c').value, payer: document.getElementById('ne-p').value });
+          closeModal(); saveTripData('Spesa salvata ✓');
+        };
+      };
+
+      document.querySelectorAll('.btn-del-exp').forEach(b => b.onclick = () => {
+        tripData.expenses = tripData.expenses.filter(e => e.id !== b.dataset.delExp);
+        saveTripData('Spesa rimossa');
+      });
+    }
+
+    // Listeners fissi (navigazione + profilo + codice viaggio)
+    document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => { uiState.activeTab = b.dataset.tab; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.querySelectorAll('.btn-switch-user').forEach(b => b.onclick = () => { uiState.activeUser = b.dataset.switchUser; renderApp(); showToast(`Profilo attivo: ${TRAVELERS[uiState.activeUser].name}`); });
+
+    document.getElementById('btn-room-modal').onclick = () => {
+      openModal(`
+        <h3 class="font-serif text-base font-bold text-navy mb-1">Codice Viaggio</h3>
+        <p class="text-xs text-muted mb-3">Usa lo stesso codice su entrambi i telefoni (es. <code>PARIGI-2026</code>). Su GitHub Pages i dati restano salvati offline sul telefono e puoi condividere i biglietti dal tasto <strong>Condividi / Backup</strong> nel Portafoglio.</p>
+        <div class="flex gap-2 mb-3">
+          <input id="inp-rc" value="${esc(uiState.roomCode)}" class="flex-1 rounded-xl border border-cardBorder px-3 py-2 text-xs font-bold uppercase" />
+          <button id="btn-cp-rc" class="px-3 py-2 rounded-xl bg-navyLight text-navy text-xs font-semibold">Copia</button>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button id="m-c" class="px-4 py-2 text-xs text-muted">Chiudi</button>
+          <button id="m-j" class="px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold">Applica</button>
+        </div>
+      `);
+      document.getElementById('m-c').onclick = closeModal;
+      document.getElementById('btn-cp-rc').onclick = () => copyText(document.getElementById('inp-rc').value.trim().toUpperCase(), 'Codice copiato!');
+      document.getElementById('m-j').onclick = () => {
+        const c = document.getElementById('inp-rc').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+        if (c.length < 3) return showToast('Codice troppo corto');
+        window.location.hash = c; closeModal(); connectToRoom(c); showToast(`Codice ${c} attivo`);
+      };
+    };
+
+    initApp();
+  </script>
+</body>
+</html>
