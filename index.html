@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Parigi in Due — Matteo &amp; Anna</title>
-  <meta name="theme-color" content="#1B2A4A" />
+  <meta name="theme-color" content="#0F172A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
@@ -15,24 +15,30 @@
 
   <style>
     :root {
+      --navy-deep: #0F172A;
       --navy: #1B2A4A;
       --navy-light: #273D68;
-      --navy-soft: #EEF1F7;
-      --gold: #B89352;
-      --gold-dark: #977539;
-      --gold-soft: #F9F2E5;
-      --sage: #2E6F40;
-      --sage-soft: #EAF4ED;
+      --navy-soft: #EEF2F9;
+      --gold: #D4AF6A;
+      --gold-dark: #A6823E;
+      --gold-soft: #F8F2E4;
+      --sage: #1E6B45;
+      --sage-soft: #E8F5EE;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
       --terra: #B84A39;
       --terra-soft: #FCEEEB;
-      --bg: #FAF8F5;
+      --blue: #2563EB;
+      --emerald: #059669;
+      --burgundy: #9F1239;
+      --bg: #F8F6F2;
       --card: #FFFFFF;
-      --cream: #F6F1E7;
-      --border: #E8E2D8;
-      --text: #1B2230;
+      --cream: #F8F2E4;
+      --border: #E6DFD3;
+      --text: #0F172A;
       --muted: #64748B;
-      --shadow-sm: 0 2px 10px rgba(27, 42, 74, 0.05);
-      --shadow-md: 0 10px 28px rgba(27, 42, 74, 0.14);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.14);
       --font-serif: "Playfair Display", Georgia, serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -42,7 +48,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: #E9E5DD;
+      background: #E7E3DB;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -59,7 +65,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 40px rgba(27, 42, 74, 0.12);
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
     }
 
     /* HEADER STICKY MIDNIGHT NAVY */
@@ -67,20 +73,15 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
       color: #fff;
-      padding: 10px 12px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 4px 16px rgba(27, 42, 74, 0.22);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.25);
     }
-    .hdr-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-title {
       font-family: var(--font-serif);
       font-size: 19px;
@@ -90,7 +91,7 @@
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
     .fb-badge {
       font-family: var(--font-sans);
@@ -98,22 +99,19 @@
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       white-space: nowrap;
     }
-    .hdr-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .fb-badge.live { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.45); color: #D1FAE5; }
+    .fb-badge.offline { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.45); color: #FEF3C7; }
 
-    /* Switch profilo Matteo | Anna */
+    .hdr-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
     .user-switch {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
       padding: 2px;
@@ -131,14 +129,13 @@
       min-height: 28px;
       transition: all 0.18s ease;
     }
-    .user-btn.active-matteo { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
-    .user-btn.active-anna { background: var(--gold); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+    .user-btn.active-matteo { background: #fff; color: var(--navy-deep); box-shadow: 0 2px 6px rgba(0,0,0,.22); }
+    .user-btn.active-anna { background: var(--gold); color: var(--navy-deep); font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.22); }
 
-    /* Pillola Codice Viaggio */
     .room-pill {
-      border: 1px solid rgba(184, 147, 82, 0.55);
-      background: rgba(184, 147, 82, 0.2);
-      color: #FDF6E7;
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      background: rgba(212, 175, 106, 0.18);
+      color: #F8F2E4;
       border-radius: 999px;
       padding: 5px 10px;
       min-height: 30px;
@@ -156,7 +153,7 @@
     /* MAIN */
     .app-main {
       flex: 1;
-      padding: 14px 14px calc(90px + var(--safe-bottom));
+      padding: 14px 14px calc(92px + var(--safe-bottom));
       animation: fadeTab 0.18s ease-out;
     }
     @keyframes fadeTab { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -178,7 +175,7 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       align-items: end;
-      box-shadow: 0 -6px 24px rgba(27, 42, 74, 0.08);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
     }
     .nav-btn {
       border: none;
@@ -198,34 +195,34 @@
       transition: color 0.15s ease;
     }
     .nav-btn .nav-ico { font-size: 19px; line-height: 1; }
-    .nav-btn.active { color: var(--navy); font-weight: 700; }
+    .nav-btn.active { color: var(--navy-deep); font-weight: 700; }
 
-    /* Tab centrale Portafoglio evidenziata */
     .nav-wallet-wrap { margin-top: -18px; }
     .nav-wallet-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, var(--navy), var(--navy-light));
+      width: 50px;
+      height: 50px;
+      border-radius: 17px;
+      background: linear-gradient(145deg, var(--navy-deep), var(--navy-light));
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
-      box-shadow: 0 8px 18px rgba(27, 42, 74, 0.28);
+      font-size: 22px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.3);
       border: 3px solid #fff;
       transition: transform 0.14s ease, background 0.2s ease;
     }
     .nav-btn.active .nav-wallet-circle {
       background: linear-gradient(145deg, var(--gold), var(--gold-dark));
-      box-shadow: 0 8px 20px rgba(184, 147, 82, 0.42);
+      color: var(--navy-deep);
+      box-shadow: 0 8px 20px rgba(212, 175, 106, 0.45);
     }
     .nav-btn:active .nav-wallet-circle { transform: scale(0.92); }
 
-    /* TIPOGRAFIA & LAYOUT */
+    /* UTILITIES */
     .serif { font-family: var(--font-serif); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .section-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--navy); margin: 0; }
+    .section-title { font-family: var(--font-serif); font-size: 21px; font-weight: 700; color: var(--navy-deep); margin: 0; }
     .section-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
     .stack { display: flex; flex-direction: column; gap: 12px; }
     .row { display: flex; align-items: center; gap: 8px; }
@@ -245,11 +242,10 @@
       border-radius: 20px;
       padding: 14px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease;
     }
-    .card-cream { background: var(--cream); border-color: #E3D9C6; }
+    .card-cream { background: var(--cream); border-color: #E5D9C3; }
     .card-hero {
-      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-light) 100%);
+      background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 100%);
       color: #fff;
       border-radius: 22px;
       padding: 16px;
@@ -262,10 +258,10 @@
       position: absolute;
       right: -28px;
       top: -28px;
-      width: 130px;
-      height: 130px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(184,147,82,0.32) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(212,175,106,0.34) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -282,11 +278,12 @@
       border: 1px solid transparent;
       white-space: nowrap;
     }
-    .b-sage { background: var(--sage-soft); color: var(--sage); border-color: rgba(46,111,64,.25); }
-    .b-gold { background: var(--gold-soft); color: #8A6A31; border-color: rgba(184,147,82,.35); }
+    .b-sage { background: var(--sage-soft); color: var(--sage); border-color: rgba(30,107,69,.22); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(180,83,9,.22); }
+    .b-gold { background: var(--gold-soft); color: #8A6A28; border-color: rgba(212,175,106,.45); }
     .b-navy { background: var(--navy-soft); color: var(--navy); border-color: rgba(27,42,74,.18); }
     .b-terra { background: var(--terra-soft); color: var(--terra); border-color: rgba(184,74,57,.25); }
-    .b-match { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; }
+    .b-match { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--navy-deep); }
     .b-muted { background: #F1F5F9; color: var(--muted); border-color: #E2E8F0; }
 
     /* BUTTONS */
@@ -307,24 +304,25 @@
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.96); }
-    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 12px; border-radius: 10px; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12px; border-radius: 11px; }
+    .btn-navy { background: var(--navy-deep); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #C49B4E); color: var(--navy-deep); font-weight: 700; }
     .btn-sage { background: var(--sage); color: #fff; }
+    .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180,83,9,.25); }
     .btn-terra { background: var(--terra-soft); color: var(--terra); border: 1px solid rgba(184,74,57,.25); }
     .btn-soft { background: var(--navy-soft); color: var(--navy); }
-    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-outline { background: #fff; color: var(--navy-deep); border: 1px solid var(--border); }
     .btn-ghost { background: transparent; color: var(--muted); }
     .btn-full { width: 100%; }
 
-    /* INPUTS (>=16px per evitare auto-zoom iOS) */
+    /* INPUTS */
     .input, .select, .textarea {
       width: 100%;
       font-family: var(--font-sans);
       font-size: 16px;
       color: var(--text);
       background: #fff;
-      border: 1px solid #D8D2C5;
+      border: 1px solid #D8D1C4;
       border-radius: 12px;
       padding: 10px 12px;
       outline: none;
@@ -351,21 +349,21 @@
       color: var(--text);
       border-radius: 999px;
       padding: 7px 13px;
-      min-height: 36px;
+      min-height: 34px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .chip.active-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .chip.active { background: var(--navy-deep); color: #fff; border-color: var(--navy-deep); }
+    .chip.active-gold { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); font-weight: 700; }
 
     /* SEGMENTED CONTROL */
     .segmented {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: #EBE6DC;
+      background: #EBE5DA;
       padding: 3px;
       border-radius: 14px;
       gap: 3px;
@@ -381,7 +379,7 @@
       border-radius: 11px;
       cursor: pointer;
     }
-    .seg-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(27,42,74,.1); }
+    .seg-btn.active { background: #fff; color: var(--navy-deep); box-shadow: 0 2px 6px rgba(15,23,42,.1); }
 
     /* SHORTCUT TILES */
     .tile {
@@ -400,36 +398,103 @@
       min-height: 88px;
     }
     .tile:active { transform: scale(0.97); }
-    .tile-icon {
-      width: 34px;
-      height: 34px;
+    .tile-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+
+    /* =========================================================================
+       PORTAFOGLIO EVOLUTO (STILE APPLE WALLET / BOARDING PASS)
+    ========================================================================= */
+    .wallet-progress-track {
+      height: 7px;
+      background: #E8E2D6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .wallet-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bp-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .bp-stripe {
+      width: 7px;
+      flex-shrink: 0;
+    }
+    .stripe-musei { background: linear-gradient(180deg, var(--gold), var(--gold-dark)); }
+    .stripe-trasporti { background: linear-gradient(180deg, #3B82F6, #1D4ED8); }
+    .stripe-hotel { background: linear-gradient(180deg, #10B981, #047857); }
+    .stripe-ristoranti { background: linear-gradient(180deg, #BE123C, #881337); }
+
+    .bp-content {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bp-thumb {
+      width: 46px;
+      height: 46px;
       border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      object-fit: cover;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
+      font-size: 20px;
     }
-
-    /* WALLET TICKET CARD */
-    .ticket-card {
-      background: #fff;
-      border: 1px solid #E3D9C6;
-      border-radius: 18px;
-      overflow: hidden;
+    .pnr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--cream);
+      border: 1px dashed #D4C5A9;
+      color: var(--navy-deep);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
     }
-    .ticket-head {
-      padding: 8px 13px;
+    .pnr-pill:active { transform: scale(0.96); }
+
+    .dropzone {
+      border: 2px dashed #CBB994;
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .dropzone:active { background: #F1E8D4; border-color: var(--gold-dark); }
+
+    .att-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px dashed #DFD4BE;
-      background: var(--cream);
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
     }
-    .ticket-body { padding: 12px 13px; }
 
-    /* CHECKLIST */
+    /* CHECKLIST & TABLE */
     .check-row {
       display: flex;
       align-items: flex-start;
@@ -441,29 +506,22 @@
       cursor: pointer;
       min-height: 44px;
     }
-    .check-row.done { background: var(--sage-soft); border-color: rgba(46,111,64,.25); }
-    .check-row input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      margin: 1px 0 0;
-      accent-color: var(--sage);
-      flex-shrink: 0;
-    }
+    .check-row.done { background: var(--sage-soft); border-color: rgba(30,107,69,.25); }
+    .check-row input[type="checkbox"] { width: 19px; height: 19px; margin: 1px 0 0; accent-color: var(--sage); flex-shrink: 0; }
     .check-row.done .check-text { text-decoration: line-through; color: var(--muted); }
 
-    /* TABLE */
     .pass-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    .pass-table th { background: var(--navy); color: #fff; text-align: left; padding: 7px 6px; font-weight: 600; }
+    .pass-table th { background: var(--navy-deep); color: #fff; text-align: left; padding: 7px 6px; font-weight: 600; }
     .pass-table th:first-child { border-radius: 8px 0 0 0; }
     .pass-table th:last-child { border-radius: 0 8px 0 0; }
     .pass-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
 
-    /* MODALS & FULL-SCREEN TORNELLO */
+    /* MODALS & FULL-SCREEN TORNELLO VIEWER */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(27, 42, 74, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
@@ -474,11 +532,11 @@
       background: #fff;
       width: 100%;
       max-width: 480px;
-      max-height: 90dvh;
+      max-height: 92dvh;
       overflow-y: auto;
       border-radius: 24px 24px 0 0;
-      padding: 18px 16px calc(22px + var(--safe-bottom));
-      box-shadow: 0 -10px 40px rgba(0,0,0,.22);
+      padding: 18px 16px calc(24px + var(--safe-bottom));
+      box-shadow: 0 -10px 40px rgba(0,0,0,.24);
       animation: slideUp 0.2s ease-out;
     }
     @media (min-width: 520px) {
@@ -490,14 +548,41 @@
     .qr-overlay {
       position: fixed;
       inset: 0;
-      z-index: 70;
+      z-index: 75;
       background: #FFFFFF;
+      color: #0F172A;
       display: none;
       flex-direction: column;
       overflow-y: auto;
     }
     .qr-overlay.open { display: flex; }
-    .qr-inner { width: 100%; max-width: 480px; margin: 0 auto; padding: 16px 16px calc(30px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 14px; }
+    .qr-inner {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 16px calc(32px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .qr-stage {
+      background: #FFFFFF;
+      border: 2px solid #0F172A;
+      border-radius: 18px;
+      padding: 12px;
+      overflow: auto;
+      max-height: 58vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-overflow-scrolling: touch;
+    }
+    .qr-stage img {
+      display: block;
+      max-width: none;
+      transition: width 0.16s ease;
+      transform-origin: center top;
+    }
 
     /* TOAST */
     .toast-wrap {
@@ -505,7 +590,7 @@
       top: 78px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 90;
+      z-index: 95;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -514,7 +599,7 @@
       pointer-events: none;
     }
     .toast {
-      background: var(--navy);
+      background: var(--navy-deep);
       color: #fff;
       font-size: 12px;
       font-weight: 600;
@@ -525,7 +610,8 @@
       animation: fadeIn 0.18s ease-out;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-    .divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .divider { height: 1px; background: var(--border); margin: 6px 0; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 12px; color: var(--navy); padding: 6px 0; }
   </style>
 </head>
 <body>
@@ -535,7 +621,7 @@
       <div class="hdr-top">
         <h1 class="brand-title">
           Parigi in Due
-          <span id="fb-status" class="fb-badge">🟡 Sync...</span>
+          <span id="fb-status" class="fb-badge offline">🟠 Offline (locale)</span>
         </h1>
         <button type="button" id="room-pill" class="room-pill" onclick="openRoomModal()" title="Copia o cambia Codice Viaggio">
           🔑 <span id="room-code-lbl">PARIGI-2026</span>
@@ -553,7 +639,7 @@
     <!-- CONTENUTO -->
     <main id="app-main" class="app-main"></main>
 
-    <!-- BOTTOM NAVIGATION BAR -->
+    <!-- BOTTOM NAVIGATION BAR (5 TAB) -->
     <nav class="bottom-nav" aria-label="Navigazione principale">
       <button type="button" class="nav-btn active" data-tab="home" onclick="setTab('home')">
         <span class="nav-ico">🏠</span><span>Home</span>
@@ -568,17 +654,17 @@
         <span class="nav-ico">🍷</span><span>Food &amp; Drink</span>
       </button>
       <button type="button" class="nav-btn" data-tab="extra" onclick="setTab('extra')">
-        <span class="nav-ico">✨</span><span>Pass &amp; Extra</span>
+        <span class="nav-ico">✨</span><span>Altro</span>
       </button>
     </nav>
   </div>
 
-  <!-- MODAL GENERICO -->
+  <!-- MODAL GENERICO (BOTTOM SHEET) -->
   <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div id="modal-sheet" class="modal-sheet"></div>
   </div>
 
-  <!-- MODAL FULL-SCREEN TORNELLO QR -->
+  <!-- MODAL FULL-SCREEN TORNELLO QR / PDF -->
   <div id="qr-overlay" class="qr-overlay">
     <div id="qr-inner" class="qr-inner"></div>
   </div>
@@ -586,7 +672,8 @@
   <!-- TOAST -->
   <div id="toast-wrap" class="toast-wrap"></div>
 
-  <!-- INPUT IMPORT JSON PORTAFOGLIO -->
+  <!-- INPUT NASCOSTI PER CARICAMENTO RAPIDO FILE E IMPORT JSON -->
+  <input type="file" id="quick-upload-input" accept="image/*,application/pdf" multiple style="display:none" />
   <input type="file" id="import-json-input" accept="application/json" style="display:none" />
 
   <script type="module">
@@ -616,7 +703,7 @@
       room: 'pid_fb_room_v1',
       user: 'pid_fb_user_v1',
       cache: 'pid_fb_cache_v1',
-      tickets: 'pid_wallet_tickets_v1'
+      tickets: 'pid_wallet_v2_tickets'
     };
 
     const HOTEL_ADDR = 'Appart Hôtel - Residhome Neuilly Bords de Marne, Neuilly-Plaisance';
@@ -632,10 +719,10 @@
     ];
 
     const BASE_ITINERARY = [
-      { id: 's26-1', day: '2026-12-26', time: 'Sera', sort: '19:00', status: 'DA PRENOTARE', title: 'Arrivo Beauvais (BVA) → Navetta Aérobus', desc: 'A01 Porte Maillot (consigliata per RER A) o A04 La Villette; A02 sospesa. Poi RER A fino a Neuilly-Plaisance.', addr: 'Aéroport de Paris-Beauvais Tillé', ticketId: null },
+      { id: 's26-1', day: '2026-12-26', time: 'Sera', sort: '19:00', status: 'DA PRENOTARE', title: 'Arrivo Beauvais (BVA) → Navetta Aérobus', desc: 'A01 Porte Maillot (consigliata per RER A) o A04 La Villette; A02 sospesa. Poi RER A fino a Neuilly-Plaisance.', addr: 'Aéroport de Paris-Beauvais Tillé', ticketId: 'tk-aerobus' },
       { id: 's26-2', day: '2026-12-26', time: 'Tarda sera', sort: '22:00', status: 'FISSATA', title: 'Check-in Residhome Neuilly Bords de Marne', desc: 'Check-in e cena leggera vicino hotel.', addr: HOTEL_ADDR, ticketId: 'tk-hotel' },
 
-      { id: 's27-1', day: '2026-12-27', time: '09:00–17:30', sort: '09:00', status: 'FISSATA', title: 'Reggia di Versailles', desc: 'Giornata intera già fissata. Portare documenti originali di entrambi.', addr: 'Château de Versailles, Versailles', ticketId: 'tk-versailles' },
+      { id: 's27-1', day: '2026-12-27', time: '09:00–17:30', sort: '09:00', status: 'FISSATA', title: 'Reggia di Versailles', desc: 'Giornata intera confermata. Portare documenti originali di entrambi.', addr: 'Château de Versailles, Versailles', ticketId: 'tk-versailles' },
       { id: 's27-2', day: '2026-12-27', time: 'Sera', sort: '20:30', status: 'PROMEMORIA', title: 'Prenotazione slot gratuito Notre-Dame', desc: 'Collegarsi su notredamedeparis.fr per bloccare lo slot gratuito di mar 29.', addr: 'Cathédrale Notre-Dame de Paris', ticketId: null },
 
       { id: 's28-1', day: '2026-12-28', time: '09:00–22:00', sort: '09:00', status: 'FISSATO', title: 'Disneyland Paris', desc: 'Diretto con RER A da Neuilly-Plaisance. Lunedì chiusi Orsay/Cluny.', addr: 'Disneyland Paris, Chessy', ticketId: 'tk-disney' },
@@ -652,47 +739,41 @@
       { id: 's30-3', day: '2026-12-30', time: '13:30–15:00', sort: '13:30', status: 'CARTE BLANCHE', title: "Musée de l'Orangerie", desc: 'Fila prioritaria Carte Blanche, Ninfee di Monet (spostata dopo pranzo per le Catacombe).', addr: "Musée de l'Orangerie, Paris", ticketId: 'tk-cb' },
       { id: 's30-4', day: '2026-12-30', time: '15:00–16:00', sort: '15:00', status: 'GRATIS', title: 'Tuileries (Mercatino Natale) & Piramide Louvre', desc: 'Mercatino gratuito + Cour Napoléon esterno.', addr: 'Jardin des Tuileries, Paris', ticketId: null },
       { id: 's30-5', day: '2026-12-30', time: '16:15–17:15', sort: '16:15', status: 'GRATIS', title: 'Petit Palais', desc: 'Gratuito fino alle 18:00. Alternative: Cluny (Pass+) o Invalides.', addr: 'Petit Palais, Paris', ticketId: null },
-      { id: 's30-6', day: '2026-12-30', time: '17:30–21:30', sort: '17:30', status: 'PASS+', title: 'Grand Palais serale con Pass+', desc: 'Mika Ninagawa (Rotonde Clarence Dillon fino 20:00), Girls. (Gal. 8 fino 19:30), Cezanne et nous (Square Jean Perrin fino 22:00). Opz. extra des Glaces 20:00–02:00 (39 €, guanti obbligatori).', addr: 'Grand Palais, Paris', ticketId: 'tk-gp' },
+      { id: 's30-6', day: '2026-12-30', time: '17:30–21:30', sort: '17:30', status: 'PASS+', title: 'Grand Palais serale con Pass+', desc: 'Mika Ninagawa (Rotonde Clarence Dillon fino 20:00), Girls. (3 Av. Eisenhower fino 19:30), Cezanne et nous (Square Jean Perrin fino 22:00). Opz. extra des Glaces 20:00–02:00 (39 €, guanti obblig.).', addr: 'Grand Palais, Paris', ticketId: 'tk-gp' },
 
       { id: 's31-1', day: '2026-12-31', time: '09:00–11:00', sort: '09:00', status: 'CHIUSURA ANT.', title: 'Torre Eiffel (scale)', desc: 'Chiude alle 19:00, biglietti scale alle casse sul posto.', addr: 'Tour Eiffel, Paris', ticketId: null },
       { id: 's31-2', day: '2026-12-31', time: '11:15–12:15', sort: '11:15', status: 'GRATIS', title: 'Trocadéro', desc: "Vista gratuita + opz. Cité de l'architecture (Pass+).", addr: 'Place du Trocadéro, Paris', ticketId: null },
       { id: 's31-3', day: '2026-12-31', time: 'Entro 13:30–14:00', sort: '13:30', status: 'CHIUSURA ANT.', title: 'Arco di Trionfo', desc: 'Chiude alle 16:00 (ultimo ingresso 15:15). ~16 € Matteo / 0 € Anna.', addr: 'Arc de Triomphe, Paris', ticketId: null },
       { id: 's31-4', day: '2026-12-31', time: '15:00–16:00', sort: '15:00', status: 'GRATIS', title: 'Galeries Lafayette Haussmann', desc: 'Cupola natalizia e terrazza panoramica gratis.', addr: 'Galeries Lafayette Haussmann, Paris', ticketId: null },
       { id: 's31-5', day: '2026-12-31', time: '16:30–17:30', sort: '16:30', status: 'GRATIS', title: 'Montmartre & Sacro Cuore', desc: 'Gratis fino alle 22:30.', addr: 'Sacré-Cœur, Montmartre, Paris', ticketId: null },
-      { id: 's31-6', day: '2026-12-31', time: 'Entro 20:00–20:30', sort: '20:00', status: 'DA PRENOTARE', title: 'Cena Arco di Trionfo / Ternes', desc: 'Via laterale o Ternes prima dei blocchi. Segna il ristorante in Food & Drink.', addr: 'Avenue des Ternes, Paris', ticketId: null },
-      { id: 's31-7', day: '2026-12-31', time: '23:50–00:20', sort: '23:50', status: 'GRATIS', title: 'Champs-Élysées Capodanno', desc: 'Video-mapping 23:50, fuochi mezzanotte. No vetro/alcolici. RATP gratis 17:00–12:00 del 1° gen (attenzione chiusure metro Étoile/Champs).', addr: 'Avenue des Champs-Élysées, Paris', ticketId: null },
+      { id: 's31-6', day: '2026-12-31', time: 'Entro 20:00–20:30', sort: '20:00', status: 'DA PRENOTARE', title: 'Cena Capodanno Arco / Ternes', desc: 'Via laterale o Ternes prima dei blocchi. Segna il ristorante in Food & Drink.', addr: 'Avenue des Ternes, Paris', ticketId: null },
+      { id: 's31-7', day: '2026-12-31', time: '23:50–00:20', sort: '23:50', status: 'GRATIS', title: 'Veglione Champs-Élysées', desc: 'Video-mapping 23:50, fuochi mezzanotte. No vetro/alcolici. RATP gratis 17:00–12:00 del 1° gen.', addr: 'Avenue des Champs-Élysées, Paris', ticketId: null },
 
-      { id: 's01-1', day: '2027-01-01', time: 'Mattina', sort: '09:30', status: 'GRATIS', title: 'Mezzi RATP gratuiti → Aérobus BVA', desc: 'Gratis fino alle 12:00 verso A01 Porte Maillot o A04 Villette. Partire almeno 3h30 prima del volo per Beauvais Tillé (BVA).', addr: 'Porte Maillot, Paris', ticketId: null }
+      { id: 's01-1', day: '2027-01-01', time: 'Mattina', sort: '09:30', status: 'GRATIS', title: 'Mezzi RATP gratuiti → Aérobus BVA', desc: 'Gratis fino alle 12:00 verso A01 Porte Maillot o A04 Villette. Partire almeno 3h30 prima del volo per Beauvais Tillé (BVA).', addr: 'Porte Maillot, Paris', ticketId: 'tk-aerobus' }
     ];
 
     const BASE_RESTAURANTS = [
-      // Disneyland
       { id: 'brasserie-rosalie', name: 'Brasserie Rosalie', cat: 'Disneyland', addr: 'Disney Village, Chessy', price: '~50 €', rule: 'Prenotazione consigliata' },
       { id: 'bistrot-remy', name: 'Bistrot da Rémy', cat: 'Disneyland', addr: 'Worlds of Pixar, Disneyland Paris', price: '~50 €', rule: 'Solo cancellazioni su app Disney' },
-      // 29 Dic (St-Germain)
-      { id: 'brasserie-des-pres', name: 'Brasserie des Prés', cat: '29 Dic (St-Germain)', addr: '6 Cour du Commerce Saint-André, Paris', price: '€€', rule: 'Corte storica · anche quota walk-in' },
-      { id: 'bistro-des-lettres', name: 'Bistro des lettres', cat: '29 Dic (St-Germain)', addr: '52 Bd Saint-Germain, Paris', price: '€€', rule: 'Prenotare · lettera spedita dopo 1 anno' },
-      { id: 'grouvie', name: 'Grouvie', cat: '29 Dic (St-Germain)', addr: '6 Cour du Commerce Saint-André, Paris', price: '~14 €', rule: 'Cocktail sopra Brasserie des Prés' },
-      { id: 'prescription', name: 'Prescription Cocktail Club', cat: '29 Dic (St-Germain)', addr: '23 Rue Mazarine, Paris', price: '€€', rule: '19:00–02:00 · prenotazione o walk-in' },
-      // 30 Dic
-      { id: 'le-jeroboam', name: 'Le Jéroboam', cat: '30 Dic', addr: '72 Rue Didot, Paris', price: '€€', rule: 'Pranzo dopo Catacombe (12–14)' },
-      { id: 'le-carre-elysee', name: 'Le Carré Élysée', cat: '30 Dic', addr: '49 Av. Franklin D. Roosevelt, Paris', price: '€€', rule: 'Cena dopo Grand Palais (fino 00:00)' },
-      { id: 'chez-andre', name: 'Chez André', cat: '30 Dic', addr: '12 Rue Marbeuf, Paris', price: '€€€', rule: 'Brasserie classica fino 00:00 · prenotare' },
-      // 31 Dic (Arco)
-      { id: 'chez-gabrielle', name: 'Chez Gabrielle', cat: '31 Dic (Arco)', addr: "7 Rue de l'Étoile, Paris", price: '€€€', rule: 'Chiamare subito · bistrot intimo' },
-      { id: 'mojo', name: 'Mojo', cat: '31 Dic (Arco)', addr: '9 Rue du Général Lanrezac, Paris', price: 'Menu 31/12', rule: 'Menu Nouvel An · verso Ternes' },
-      { id: 'hestia-etoile', name: 'Hestia Étoile', cat: '31 Dic (Arco)', addr: '10 Av. Mac-Mahon, Paris', price: 'Fascia alta', rule: 'Degustazione su TheFork' },
-      { id: 'cafe-des-ternes', name: 'Le Café des Ternes', cat: '31 Dic (Arco)', addr: '64 Av. des Ternes, Paris', price: '€€€', rule: 'Brasserie classica elegante · verificare' },
-      { id: 'le-petit-champ', name: 'Le Petit Champ', cat: '31 Dic (Arco)', addr: '13 Av. de la Grande Armée, Paris', price: '€€', rule: 'Verificare blocchi stradali 31/12' },
-      { id: 'cafe-etoile-1903', name: "Café l'étoile 1903", cat: '31 Dic (Arco)', addr: '4 Av. de Wagram, Paris', price: '250 €', rule: 'Réveillon confermato online 250 €' },
-      { id: 'le-vin-coeur', name: 'Le Vin Coeur', cat: '31 Dic (Arco)', addr: '4 Av. Carnot, Paris', price: '€€', rule: 'Chiedere conferma scritta' },
-      { id: 'parigi-italiens', name: 'Parigi restaurant italiens', cat: '31 Dic (Arco)', addr: '68 Av. des Ternes, Paris', price: '€€', rule: 'Italiano con rooftop · da confermare' },
-      { id: 'brasserie-nai', name: 'Brasserie Naï', cat: '31 Dic (Arco)', addr: '8 Av. de la Grande Armée, Paris', price: '€€', rule: 'COMPLETA 31/12 · ok altri giorni', full31: true },
-      // Classici
+      { id: 'brasserie-des-pres', name: 'Brasserie des Prés', cat: 'Saint-Germain / 29 dic', addr: '6 Cour du Commerce Saint-André, Paris', price: '€€', rule: 'Corte storica · anche quota walk-in' },
+      { id: 'bistro-des-lettres', name: 'Bistro des lettres', cat: 'Saint-Germain / 29 dic', addr: '52 Bd Saint-Germain, Paris', price: '€€', rule: 'Prenotare · lettera spedita dopo 1 anno' },
+      { id: 'grouvie', name: 'Grouvie', cat: 'Saint-Germain / 29 dic', addr: '6 Cour du Commerce Saint-André, Paris', price: '~14 €', rule: 'Cocktail sopra Brasserie des Prés' },
+      { id: 'prescription', name: 'Prescription Cocktail Club', cat: 'Saint-Germain / 29 dic', addr: '23 Rue Mazarine, Paris', price: '€€', rule: '19:00–02:00 · prenotazione o walk-in' },
+      { id: 'le-jeroboam', name: 'Le Jéroboam', cat: 'Catacombe / Grand Palais', addr: '72 Rue Didot, Paris', price: '€€', rule: 'Pranzo dopo Catacombe (12–14)' },
+      { id: 'le-carre-elysee', name: 'Le Carré Élysée', cat: 'Catacombe / Grand Palais', addr: '49 Av. Franklin D. Roosevelt, Paris', price: '€€', rule: 'Cena dopo Grand Palais (fino 00:00)' },
+      { id: 'chez-andre', name: 'Chez André', cat: 'Catacombe / Grand Palais', addr: '12 Rue Marbeuf, Paris', price: '€€€', rule: 'Brasserie classica fino 00:00 · prenotare' },
+      { id: 'chez-gabrielle', name: 'Chez Gabrielle', cat: 'Capodanno 31 dic', addr: "7 Rue de l'Étoile, Paris", price: '€€€', rule: 'Chiamare subito · bistrot intimo' },
+      { id: 'mojo', name: 'Mojo', cat: 'Capodanno 31 dic', addr: '9 Rue du Général Lanrezac, Paris', price: 'Menu 31/12', rule: 'Menu Nouvel An · verso Ternes' },
+      { id: 'hestia-etoile', name: 'Hestia Étoile', cat: 'Capodanno 31 dic', addr: '10 Av. Mac-Mahon, Paris', price: 'Fascia alta', rule: 'Degustazione su TheFork' },
+      { id: 'cafe-des-ternes', name: 'Le Café des Ternes', cat: 'Capodanno 31 dic', addr: '64 Av. des Ternes, Paris', price: '€€€', rule: 'Brasserie classica elegante · verificare' },
+      { id: 'le-petit-champ', name: 'Le Petit Champ', cat: 'Capodanno 31 dic', addr: '13 Av. de la Grande Armée, Paris', price: '€€', rule: 'Verificare blocchi stradali 31/12' },
+      { id: 'cafe-etoile-1903', name: "Café l'étoile 1903", cat: 'Capodanno 31 dic', addr: '4 Av. de Wagram, Paris', price: '250 €', rule: 'Réveillon confermato online 250 €' },
+      { id: 'le-vin-coeur', name: 'Le Vin Coeur', cat: 'Capodanno 31 dic', addr: '4 Av. Carnot, Paris', price: '€€', rule: 'Chiedere conferma scritta' },
+      { id: 'parigi-italiens', name: 'Parigi restaurant italiens', cat: 'Capodanno 31 dic', addr: '68 Av. des Ternes, Paris', price: '€€', rule: 'Italiano con rooftop · da confermare' },
+      { id: 'brasserie-nai', name: 'Brasserie Naï', cat: 'Capodanno 31 dic', addr: '8 Av. de la Grande Armée, Paris', price: '€€', rule: 'COMPLETA 31/12 · ok altri giorni', full31: true },
       { id: 'pink-mamma', name: 'Pink Mamma', cat: 'Classici', addr: '20bis Rue de Douai, Pigalle, Paris', price: '€€', rule: 'Prenotare · 31/12 100–120 €' },
       { id: 'bouillon-pigalle', name: 'Bouillon Pigalle', cat: 'Classici', addr: '22 Bd de Clichy, Paris', price: '€', rule: 'Prenotare online per saltare fila' },
       { id: 'bouillon-republique', name: 'Bouillon République', cat: 'Classici', addr: '39 Bd du Temple, Paris', price: '€', rule: 'Prenotazione consigliata nei picchi' },
-      // Cocktail Bar
       { id: 'de-vie', name: 'De Vie', cat: 'Cocktail Bar', addr: '22-24 Rue Saint-Sauveur, 2° arr., Paris', price: '€€€', rule: 'Chiuso mar · degustazione su prenotazione' },
       { id: 'cambridge-pub', name: 'The Cambridge Public House', cat: 'Cocktail Bar', addr: '8 Rue de Poitou, Marais, Paris', price: '~13 €', rule: 'Prenotazioni solo 15–17:30, sera walk-in' },
       { id: 'bar-nouveau', name: 'Bar Nouveau', cat: 'Cocktail Bar', addr: '5 Rue des Haudriettes, Marais, Paris', price: '€€', rule: 'Banco walk-in (degustazione su prenot.)' },
@@ -725,15 +806,17 @@
       { id: 'pk-novetro', text: 'No vetro/alcolici il 31 dic', sub: 'Varchi sicurezza Champs-Élysées', def: false }
     ];
 
+    // 8 SLOT PRE-CARICATI PORTAFOGLIO
     function defaultTickets() {
       return [
-        { id: 'tk-hotel', title: 'Hotel Residhome Neuilly', day: '2026-12-26', time: '26 dic – 1° gen', cat: 'Hotel', code: '', link: '', notes: 'Neuilly-Plaisance · RER A', hasAtt: false, attType: '', attName: '' },
-        { id: 'tk-versailles', title: 'Reggia di Versailles', day: '2026-12-27', time: 'Dom 27 dic · 09:00', cat: 'Musei', code: '', link: '', notes: 'ID originale Anna (under 26 UE)', hasAtt: false, attType: '', attName: '' },
-        { id: 'tk-disney', title: 'Disneyland Paris', day: '2026-12-28', time: 'Lun 28 dic · 09:00', cat: 'Parchi', code: '', link: '', notes: 'RER A diretto', hasAtt: false, attType: '', attName: '' },
-        { id: 'tk-cb', title: 'Carte Blanche Duo Jeunes', day: '2026-12-29', time: 'Orsay + Orangerie', cat: 'Pass', code: '', link: '', notes: 'Attivazione Entrée Parvis + fototessera', hasAtt: false, attType: '', attName: '' },
-        { id: 'tk-vedettes', title: 'Vedettes du Pont Neuf', day: '2026-12-29', time: 'Mar 29 dic · 16:30', cat: 'Attività', code: '', link: '', notes: 'Imbarco 16:00–16:10 Square du Vert-Galant', hasAtt: false, attType: '', attName: '' },
-        { id: 'tk-catacombe', title: 'Catacombe di Parigi', day: '2026-12-30', time: 'Mer 30 dic · 10:30', cat: 'Musei', code: '', link: '', notes: 'Arrivo ~10:15 · strato caldo', hasAtt: false, attType: '', attName: '' },
-        { id: 'tk-gp', title: 'Pass GrandPalais+ Jeune Duo', day: '2026-12-30', time: 'Mostre 29–31 dic', cat: 'Pass', code: '', link: '', notes: 'PDF/QR digitale + ID originali entrambi', hasAtt: false, attType: '', attName: '' }
+        { id: 'tk-hotel', title: 'Residhome Neuilly Bords de Marne', cat: 'Hotel', owner: 'Entrambi', day: '2026-12-26', time: '26 dic – 1 gen', sortTime: '22:00', addr: HOTEL_ADDR, code: '', link: '', notes: 'Neuilly-Plaisance · RER A', attachments: [] },
+        { id: 'tk-aerobus', title: 'Navetta Aérobus Beauvais A/R', cat: 'Trasporti', owner: 'Entrambi', day: '2026-12-26', time: '26 dic & 1 gen', sortTime: '19:00', addr: 'Porte Maillot, Paris', code: '', link: 'https://www.aerobus.fr', notes: 'A01 Porte Maillot / A04 La Villette (A02 sospesa)', attachments: [] },
+        { id: 'tk-versailles', title: 'Reggia di Versailles', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-27', time: 'Dom 27 dic · 09:00', sortTime: '09:00', addr: 'Château de Versailles, Versailles', code: '', link: '', notes: 'Portare documenti originali (Anna under 26 UE)', attachments: [] },
+        { id: 'tk-disney', title: 'Disneyland Paris', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-28', time: 'Lun 28 dic · 09:00', sortTime: '09:00', addr: 'Disneyland Paris, Chessy', code: '', link: '', notes: 'RER A diretta da Neuilly-Plaisance', attachments: [] },
+        { id: 'tk-cb', title: 'Carte Blanche Duo Jeunes', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-29', time: 'Mar 29 dic · 08:45', sortTime: '08:45', addr: "Musée d'Orsay, Entrée Parvis, Paris", code: '', link: '', notes: 'Entrée Parvis Orsay · portare ID + fototessera titolare', attachments: [] },
+        { id: 'tk-vedettes', title: 'Vedettes du Pont Neuf', cat: 'Ristoranti', owner: 'Entrambi', day: '2026-12-29', time: 'Mar 29 dic · 16:30', sortTime: '16:30', addr: 'Square du Vert-Galant, Paris', code: '', link: '', notes: 'Square du Vert-Galant · imbarco 16:00, app audio IT + auricolari', attachments: [] },
+        { id: 'tk-catacombe', title: 'Catacombe di Parigi', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-30', time: 'Mer 30 dic · 10:30', sortTime: '10:30', addr: '1 Avenue du Colonel Henri Rol-Tanguy, Paris', code: '', link: '', notes: 'Arriva alle 10:15 · Documenti originali + capo caldo', attachments: [] },
+        { id: 'tk-gp', title: 'Pass GrandPalais+ Jeune Duo', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-30', time: 'Mer 30 dic · 17:30', sortTime: '17:30', addr: 'Grand Palais, Paris', code: '', link: '', notes: 'PDF/QR + ID originali entrambi (18–30 anni)', attachments: [] }
       ];
     }
 
@@ -757,7 +840,7 @@
     }
 
     // =========================================================================
-    // 3. STATO LOCALE + HELPER
+    // 3. STATO LOCALE & HELPER
     // =========================================================================
     function sanitizeRoom(r) {
       const clean = String(r || '').trim().toUpperCase().replace(/[.#$\[\]\/\s]/g, '');
@@ -785,7 +868,7 @@
       d.className = 'toast';
       d.textContent = msg;
       w.appendChild(d);
-      setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity .25s'; setTimeout(() => d.remove(), 250); }, 2500);
+      setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity .25s'; setTimeout(() => d.remove(), 250); }, 2600);
     }
     function copyText(txt, msg = 'Copiato!') {
       const ta = document.createElement('textarea');
@@ -798,8 +881,10 @@
     const state = {
       tab: 'home',
       day: '2026-12-26',
-      extraSub: 'pass', // 'pass' | 'checklist' | 'expenses'
+      extraSub: 'pass',
       foodFilter: 'Tutti',
+      walletCat: 'Tutti',
+      walletOwner: 'Tutti',
       user: lsGet(LS.user, 'matteo') === 'anna' ? 'anna' : 'matteo',
       roomId: sanitizeRoom(lsGet(LS.room, 'PARIGI-2026')),
       connected: false,
@@ -841,7 +926,10 @@
     onValue(ref(db, '.info/connected'), (snap) => {
       state.connected = !!snap.val();
       const el = document.getElementById('fb-status');
-      if (el) el.textContent = state.connected ? '🟢 Live' : '🔴 Offline';
+      if (el) {
+        el.textContent = state.connected ? '🟢 Live' : '🟠 Offline (locale)';
+        el.className = 'fb-badge ' + (state.connected ? 'live' : 'offline');
+      }
     });
 
     function subscribeRoom(roomId) {
@@ -851,14 +939,11 @@
       lsSet(LS.room, state.roomId);
       const lbl = document.getElementById('room-code-lbl');
       if (lbl) lbl.textContent = state.roomId;
-      const el = document.getElementById('fb-status');
-      if (el && !state.connected) el.textContent = '🟡 Sync...';
 
       const roomRef = ref(db, 'rooms/' + state.roomId);
       unsubRoom = onValue(roomRef, (snapshot) => {
         const val = snapshot.val();
         if (!val) {
-          // Stanza nuova: inizializza con i dati di default senza loop
           state.lastLocalWrite = Date.now();
           set(roomRef, state.data).catch(() => {});
         } else {
@@ -872,7 +957,7 @@
         render();
       }, () => {
         const st = document.getElementById('fb-status');
-        if (st) st.textContent = '🔴 Offline';
+        if (st) { st.textContent = '🟠 Offline (locale)'; st.className = 'fb-badge offline'; }
       });
     }
 
@@ -893,7 +978,7 @@
     }
 
     // =========================================================================
-    // 5. INDEXEDDB PER PORTAFOGLIO (SOLO LOCALE)
+    // 5. INDEXEDDB MULTI-ALLEGATO (PRIVACY-FIRST, SOLO LOCALE)
     // =========================================================================
     let idbRef = null;
     function openIDB() {
@@ -901,52 +986,54 @@
         if (idbRef) return resolve(idbRef);
         if (!window.indexedDB) return resolve(null);
         try {
-          const req = indexedDB.open('ParigiInDueWalletDB', 1);
+          const req = indexedDB.open('ParigiInDueWalletDB_v2', 1);
           req.onupgradeneeded = e => {
             const d = e.target.result;
-            if (!d.objectStoreNames.contains('files')) d.createObjectStore('files', { keyPath: 'id' });
+            if (!d.objectStoreNames.contains('attachments')) d.createObjectStore('attachments', { keyPath: 'id' });
           };
           req.onsuccess = e => { idbRef = e.target.result; resolve(idbRef); };
           req.onerror = () => resolve(null);
         } catch { resolve(null); }
       });
     }
-    async function idbPut(id, obj) {
+    async function idbPut(obj) {
       const d = await openIDB(); if (!d) return false;
       return new Promise(res => {
-        const tx = d.transaction('files', 'readwrite');
-        tx.objectStore('files').put({ id, ...obj });
+        const tx = d.transaction('attachments', 'readwrite');
+        tx.objectStore('attachments').put(obj);
         tx.oncomplete = () => res(true); tx.onerror = () => res(false);
       });
     }
     async function idbGet(id) {
       const d = await openIDB(); if (!d) return null;
       return new Promise(res => {
-        const tx = d.transaction('files', 'readonly');
-        const req = tx.objectStore('files').get(id);
+        const tx = d.transaction('attachments', 'readonly');
+        const req = tx.objectStore('attachments').get(id);
         req.onsuccess = () => res(req.result || null); req.onerror = () => res(null);
       });
     }
     async function idbDel(id) {
       const d = await openIDB(); if (!d) return;
-      const tx = d.transaction('files', 'readwrite');
-      tx.objectStore('files').delete(id);
+      const tx = d.transaction('attachments', 'readwrite');
+      tx.objectStore('attachments').delete(id);
     }
     async function idbAll() {
       const d = await openIDB(); if (!d) return [];
       return new Promise(res => {
-        const tx = d.transaction('files', 'readonly');
-        const req = tx.objectStore('files').getAll();
+        const tx = d.transaction('attachments', 'readonly');
+        const req = tx.objectStore('attachments').getAll();
         req.onsuccess = () => res(req.result || []); req.onerror = () => res([]);
       });
     }
-    function compressImage(file) {
+
+    function processImageFile(file) {
       return new Promise((resolve, reject) => {
         const fr = new FileReader();
         fr.onload = ev => {
           const img = new Image();
           img.onload = () => {
-            const max = 1200; let w = img.width, h = img.height;
+            // High-res per QR nitidi (max 1400px)
+            const max = 1400; let w = img.width, h = img.height;
             if (w > max || h > max) {
               if (w > h) { h = Math.round(h * max / w); w = max; }
               else { w = Math.round(w * max / h); h = max; }
@@ -954,23 +1041,46 @@
             const c = document.createElement('canvas'); c.width = w; c.height = h;
             const ctx = c.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
-            resolve({ type: 'image', name: file.name, dataUrl: c.toDataURL('image/jpeg', 0.85) });
+            const dataUrl = c.toDataURL('image/jpeg', 0.88);
+
+            // Mini-thumbnail per la card (max 120px)
+            const tw = 120, th = Math.max(60, Math.round(h * 120 / w));
+            const tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
+            const tctx = tc.getContext('2d'); tctx.fillStyle = '#FFFFFF'; tctx.fillRect(0, 0, tw, th);
+            tctx.drawImage(img, 0, 0, tw, th);
+            const thumb = tc.toDataURL('image/jpeg', 0.7);
+
+            resolve({ type: 'image', name: file.name, dataUrl, thumb });
           };
           img.onerror = reject; img.src = ev.target.result;
         };
         fr.onerror = reject; fr.readAsDataURL(file);
       });
     }
-    function readPdf(file) {
+
+    function processPdfFile(file) {
       return new Promise((resolve, reject) => {
         const fr = new FileReader();
-        fr.onload = ev => resolve({ type: 'pdf', name: file.name, dataUrl: ev.target.result });
+        fr.onload = ev => resolve({ type: 'pdf', name: file.name, dataUrl: ev.target.result, thumb: '' });
         fr.onerror = reject; fr.readAsDataURL(file);
       });
     }
 
+    function dataUrlToBlobUrl(dataUrl) {
+      try {
+        const parts = dataUrl.split(',');
+        const mime = parts[0].match(/:(.*?);/)[1];
+        const bin = atob(parts[1]);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([arr], { type: mime }));
+      } catch {
+        return dataUrl;
+      }
+    }
+
     // =========================================================================
-    // 6. CALCOLI CONDIVISI (BILANCIO, PROSSIMA TAPPA, STATISTICHE)
+    // 6. CALCOLI CONDIVISI
     // =========================================================================
     function computeBalance() {
       const entries = Object.entries(state.data.expenses || {}).filter(([, e]) => e && typeof e.amount === 'number');
@@ -993,8 +1103,33 @@
       return fixed[0] || BASE_ITINERARY[0];
     }
 
+    function isTicketReady(t) {
+      return (t.attachments && t.attachments.length > 0) || !!(t.code && t.code.trim());
+    }
+
+    function getNextTicket() {
+      const sorted = [...state.tickets].sort((a, b) => `${a.day}T${a.sortTime || '09:00'}`.localeCompare(`${b.day}T${b.sortTime || '09:00'}`));
+      const now = new Date();
+      for (const t of sorted) {
+        if (new Date(`${t.day}T${t.sortTime || '09:00'}:00`) >= now) return t;
+      }
+      return sorted[0] || null;
+    }
+
+    function catMeta(cat) {
+      if (cat === 'Trasporti') return { ico: '🚌', stripe: 'stripe-trasporti' };
+      if (cat === 'Hotel') return { ico: '🏨', stripe: 'stripe-hotel' };
+      if (cat === 'Ristoranti') return { ico: '🥂', stripe: 'stripe-ristoranti' };
+      return { ico: '🏛️', stripe: 'stripe-musei' };
+    }
+    function ownerBadge(o) {
+      if (o === 'Matteo') return '👨 Matteo';
+      if (o === 'Anna') return '👩 Anna';
+      return '👫 Entrambi';
+    }
+
     // =========================================================================
-    // 7. RENDERING SEZIONI
+    // 7. RENDERING PRINCIPALE
     // =========================================================================
     function render() {
       document.getElementById('sw-matteo').className = 'user-btn' + (state.user === 'matteo' ? ' active-matteo' : '');
@@ -1014,19 +1149,22 @@
       const bal = computeBalance();
       const bkDone = BASE_CHECK_BOOKINGS.filter(c => state.data.checklist?.[c.id]).length;
       const matches = BASE_RESTAURANTS.filter(r => state.data.restaurants?.[r.id]?.matteo && state.data.restaurants?.[r.id]?.anna).length;
-      const tkReady = state.tickets.filter(t => t.hasAtt || (t.code && t.code.trim())).length;
+      const tkReady = state.tickets.filter(isTicketReady).length;
+      const otherKey = state.user === 'matteo' ? 'anna' : 'matteo';
+      const otherName = otherKey === 'anna' ? 'Anna' : 'Matteo';
+      const otherLoc = state.data.gps?.[otherKey];
 
       return `
         <div class="stack">
           <section class="card-hero">
             <div class="row-between" style="margin-bottom:8px;">
-              <span class="badge" style="background:rgba(184,147,82,.28);color:#FDF6E7;border-color:rgba(184,147,82,.4);">PROSSIMA TAPPA FISSATA</span>
+              <span class="badge" style="background:rgba(212,175,106,.26);color:#F8F2E4;border-color:rgba(212,175,106,.45);">PROSSIMA TAPPA FISSATA</span>
               <span class="text-xs bold" style="color:rgba(255,255,255,.85);">${esc(nextDay.short)} · ${esc(next.time)}</span>
             </div>
             <div class="serif" style="font-size:21px;font-weight:700;line-height:1.2;">${esc(next.title)}</div>
             <p class="text-sm" style="color:rgba(255,255,255,.8);margin:6px 0 12px;">${esc(next.desc)}</p>
             <div class="row wrap">
-              ${next.ticketId ? `<button type="button" class="btn btn-gold btn-sm" onclick="openQr('${next.ticketId}')">🎫 Apri Biglietto</button>` : ''}
+              ${next.ticketId ? `<button type="button" class="btn btn-gold btn-sm" onclick="openQr('${next.ticketId}')">🎫 Apri al Tornello</button>` : ''}
               <a class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;" href="${mapsUrl(next.addr)}" target="_blank" rel="noopener">Maps ↗</a>
               <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.1);color:#fff;" onclick="goToDay('${next.day}')">Giorno →</button>
             </div>
@@ -1035,31 +1173,31 @@
           <section class="grid-2">
             <a class="tile" href="${mapsUrl(HOTEL_ADDR)}" target="_blank" rel="noopener">
               <div class="tile-icon" style="background:var(--navy-soft);">🏨</div>
-              <div class="bold text-sm" style="color:var(--navy);">Torna in Hotel</div>
+              <div class="bold text-sm" style="color:var(--navy-deep);">Torna in Hotel</div>
               <div class="text-xs muted">Residhome · RER A</div>
             </a>
             <button type="button" class="tile" onclick="openGpsModal()">
               <div class="tile-icon" style="background:var(--sage-soft);">📍</div>
-              <div class="bold text-sm" style="color:var(--navy);">Raggiungimi! (GPS)</div>
-              <div class="text-xs muted">Posizione live</div>
+              <div class="bold text-sm" style="color:var(--navy-deep);">Raggiungimi! (GPS)</div>
+              <div class="text-xs muted">${otherLoc ? `${otherName}: ${relTime(otherLoc.timestamp)}` : 'Posizione live'}</div>
             </button>
             <button type="button" class="tile" onclick="openUnder26Modal()">
               <div class="tile-icon" style="background:var(--gold-soft);">🪪</div>
-              <div class="bold text-sm" style="color:var(--navy);">Regola Under 26 UE</div>
+              <div class="bold text-sm" style="color:var(--navy-deep);">Regola Under 26 UE</div>
               <div class="text-xs muted">Anna 23 · Matteo 27</div>
             </button>
             <button type="button" class="tile" onclick="goToExpenses()">
               <div class="tile-icon" style="background:var(--navy-soft);">💶</div>
-              <div class="bold text-sm" style="color:var(--navy);">Bilancio Spese</div>
+              <div class="bold text-sm" style="color:var(--navy-deep);">Bilancio Spese</div>
               <div class="text-xs muted">${esc(bal.text)}</div>
             </button>
           </section>
 
           <section class="card">
-            <div class="bold text-sm" style="color:var(--navy);margin-bottom:10px;">Riepilogo rapido viaggio</div>
+            <div class="bold text-sm" style="color:var(--navy-deep);margin-bottom:10px;">Riepilogo rapido viaggio</div>
             <div class="grid-3">
               <div class="card-cream" style="border-radius:14px;padding:10px;text-align:center;cursor:pointer;" onclick="state.extraSub='checklist';setTab('extra')">
-                <div class="serif bold" style="font-size:20px;color:var(--navy);">${bkDone}/${BASE_CHECK_BOOKINGS.length}</div>
+                <div class="serif bold" style="font-size:20px;color:var(--navy-deep);">${bkDone}/${BASE_CHECK_BOOKINGS.length}</div>
                 <div class="text-xs muted">Prenotazioni</div>
               </div>
               <div class="card-cream" style="border-radius:14px;padding:10px;text-align:center;cursor:pointer;" onclick="state.foodFilter='✨ Match';setTab('food')">
@@ -1068,7 +1206,7 @@
               </div>
               <div class="card-cream" style="border-radius:14px;padding:10px;text-align:center;cursor:pointer;" onclick="setTab('wallet')">
                 <div class="serif bold" style="font-size:20px;color:var(--sage);">${tkReady}/${state.tickets.length}</div>
-                <div class="text-xs muted">Biglietti</div>
+                <div class="text-xs muted">Portafoglio</div>
               </div>
             </div>
           </section>
@@ -1076,7 +1214,142 @@
       `;
     }
 
-    // --- B) ITINERARIO ---
+    // --- B) PORTAFOGLIO EVOLUTO (REDESIGN COMPLETO) ---
+    function renderWallet() {
+      const total = state.tickets.length;
+      const readyCount = state.tickets.filter(isTicketReady).length;
+      const pct = total ? Math.round((readyCount / total) * 100) : 0;
+      const nextTk = getNextTicket();
+      const nextReady = nextTk ? isTicketReady(nextTk) : false;
+
+      const catFilters = ['Tutti', 'Pronti ✓', 'Da caricare', 'Musei & Pass', 'Trasporti', 'Hotel', 'Ristoranti'];
+      const ownerFilters = ['Tutti', 'Entrambi', 'Matteo', 'Anna'];
+
+      const filtered = state.tickets.filter(t => {
+        const rdy = isTicketReady(t);
+        if (state.walletCat === 'Pronti ✓' && !rdy) return false;
+        if (state.walletCat === 'Da caricare' && rdy) return false;
+        if (!['Tutti', 'Pronti ✓', 'Da caricare'].includes(state.walletCat) && t.cat !== state.walletCat) return false;
+        if (state.walletOwner !== 'Tutti' && t.owner !== state.walletOwner) return false;
+        return true;
+      });
+
+      return `
+        <div class="stack">
+          <!-- 1. BARRA DI STATO COMPATTA + PROGRESS BAR DORATA -->
+          <section class="card" style="padding:12px 14px;">
+            <div class="row-between">
+              <div>
+                <div class="serif bold" style="font-size:19px;color:var(--navy-deep);">Portafoglio Biglietti</div>
+                <div class="text-xs muted"><strong>${readyCount} / ${total}</strong> pronti offline · Privacy-first</div>
+              </div>
+              <button type="button" class="btn btn-navy btn-sm" onclick="openTicketModal()">+ Nuovo</button>
+            </div>
+            <div class="wallet-progress-track">
+              <div class="wallet-progress-bar" style="width:${pct}%;"></div>
+            </div>
+          </section>
+
+          <!-- 2. HERO CARD "PROSSIMO INGRESSO" -->
+          ${nextTk ? `
+            <section class="card-hero">
+              <div class="row-between" style="margin-bottom:6px;">
+                <span class="badge" style="background:rgba(212,175,106,.28);color:#F8F2E4;border-color:rgba(212,175,106,.45);">PROSSIMO INGRESSO</span>
+                <span class="text-xs bold" style="color:#F8F2E4;">${esc(nextTk.time)}</span>
+              </div>
+              <div class="serif" style="font-size:20px;font-weight:700;line-height:1.2;">${catMeta(nextTk.cat).ico} ${esc(nextTk.title)}</div>
+              ${nextTk.addr ? `<div class="text-xs" style="color:rgba(255,255,255,.78);margin-top:4px;">📍 ${esc(nextTk.addr)}</div>` : ''}
+              <div style="margin-top:12px;">
+                ${nextReady
+                  ? `<button type="button" class="btn btn-gold btn-full" onclick="openQr('${nextTk.id}')">🎫 Apri al Tornello</button>`
+                  : `<button type="button" class="btn btn-gold btn-full" onclick="triggerQuickUpload('${nextTk.id}')">📷 Carica QR / PDF ora</button>`
+                }
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- 3. FILTRI RAPIDI (2 RIGHE) -->
+          <div class="stack" style="gap:6px;">
+            <div class="chips-row">
+              ${catFilters.map(f => `<button type="button" class="chip ${state.walletCat===f ? 'active' : ''}" onclick="setWalletCat('${f}')">${f}</button>`).join('')}
+            </div>
+            <div class="chips-row">
+              ${ownerFilters.map(o => `<button type="button" class="chip ${state.walletOwner===o ? 'active-gold' : ''}" onclick="setWalletOwner('${o}')">${o === 'Tutti' ? 'Tutti' : ownerBadge(o)}</button>`).join('')}
+            </div>
+          </div>
+
+          <!-- 4. LISTA CARD STILE BOARDING PASS -->
+          <div class="stack">
+            ${filtered.length ? filtered.map(t => {
+              const meta = catMeta(t.cat);
+              const atts = t.attachments || [];
+              const ready = isTicketReady(t);
+              const firstImg = atts.find(a => a.type === 'image' && a.thumb);
+              return `
+                <article class="bp-card">
+                  <div class="bp-stripe ${meta.stripe}"></div>
+                  <div class="bp-content">
+                    <div class="row-between" style="align-items:flex-start;">
+                      <div style="min-width:0;">
+                        <div class="row wrap" style="gap:5px;margin-bottom:4px;">
+                          <span class="badge b-navy">${meta.ico} ${esc(t.cat)}</span>
+                          <span class="badge b-muted">${ownerBadge(t.owner)}</span>
+                          ${ready ? '<span class="badge b-sage">✓ Pronto offline</span>' : '<span class="badge b-amber">Da caricare</span>'}
+                        </div>
+                        <div class="serif bold" style="font-size:16px;color:var(--navy-deep);line-height:1.2;">${esc(t.title)}</div>
+                        <div class="text-xs bold" style="color:var(--gold-dark);margin-top:2px;">🗓️ ${esc(t.time || t.day)}</div>
+                      </div>
+                      <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;min-height:32px;" onclick="openTicketModal('${t.id}')" title="Modifica">✏️</button>
+                    </div>
+
+                    ${t.notes ? `<div class="text-xs muted">${esc(t.notes)}</div>` : ''}
+
+                    ${ready ? `
+                      <div class="row" style="gap:10px;margin-top:2px;">
+                        ${firstImg
+                          ? `<img src="${firstImg.thumb}" alt="QR" class="bp-thumb" onclick="openQr('${t.id}')" />`
+                          : atts.length
+                            ? `<div class="bp-thumb" onclick="openQr('${t.id}')">📄</div>`
+                            : ''
+                        }
+                        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;">
+                          <button type="button" class="btn btn-navy btn-sm btn-full" onclick="openQr('${t.id}')">
+                            🎫 Mostra QR / Apri ${atts.length > 1 ? `(${atts.length} file)` : ''}
+                          </button>
+                          ${t.code ? `
+                            <button type="button" class="pnr-pill" onclick="copyText('${esc(t.code)}','PNR copiato!')">
+                              PNR: ${esc(t.code)} 📋
+                            </button>
+                          ` : ''}
+                        </div>
+                      </div>
+                    ` : `
+                      <div class="row" style="margin-top:2px;">
+                        <button type="button" class="btn btn-amber btn-sm btn-full" onclick="triggerQuickUpload('${t.id}')">
+                          📷 Carica QR o PDF ora
+                        </button>
+                      </div>
+                    `}
+                  </div>
+                </article>
+              `;
+            }).join('') : '<div class="card muted" style="text-align:center;">Nessun biglietto in questo filtro.</div>'}
+          </div>
+
+          <!-- 5. CONDIVISIONE CON ANNA (OFFLINE & PRIVATO) -->
+          <section class="card card-cream">
+            <div class="bold text-sm" style="color:var(--navy-deep);">Condividi biglietti con Anna (Offline &amp; Privato)</div>
+            <p class="text-xs muted" style="margin:3px 0 10px;">I file restano solo sui vostri telefoni (IndexedDB). Esporta e invia su WhatsApp, oppure importa con merge intelligente.</p>
+            <div class="grid-2">
+              <button type="button" class="btn btn-navy btn-sm" onclick="shareWalletWithAnna()">📤 Invia ad Anna</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="triggerImportWallet()">📥 Importa file</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- C) ITINERARIO ---
     function statusBadge(s) {
       if (s === 'FISSATA' || s === 'FISSATO' || s === 'PRENOTATO') return `<span class="badge b-sage">${esc(s)}</span>`;
       if (s === 'PASS+') return `<span class="badge b-gold">${esc(s)}</span>`;
@@ -1097,11 +1370,7 @@
         return st && st.booked && st.day === state.day;
       }).map(r => {
         const st = state.data.restaurants[r.id];
-        return {
-          id: 'rest-' + r.id, time: st.time || '20:00', sort: st.time || '20:00',
-          status: 'PRENOTATO', title: `🍽️ ${r.name}`,
-          desc: `${r.addr}${st.note ? ' · ' + st.note : ''}`, addr: r.addr
-        };
+        return { id: 'rest-' + r.id, time: st.time || '20:00', sort: st.time || '20:00', status: 'PRENOTATO', title: `🍽️ ${r.name}`, desc: `${r.addr}${st.note ? ' · ' + st.note : ''}`, addr: r.addr };
       });
 
       const items = [...base, ...custom, ...bookedRests].sort((a, b) => (a.sort || '99').localeCompare(b.sort || '99'));
@@ -1126,10 +1395,10 @@
             ${items.map(it => {
               const done = !!state.data.itineraryDone?.[it.id];
               return `
-                <article class="card" style="${done ? 'background:var(--sage-soft);border-color:rgba(46,111,64,.3);' : ''}">
+                <article class="card" style="${done ? 'background:var(--sage-soft);border-color:rgba(30,107,69,.3);' : ''}">
                   <div class="row-between" style="margin-bottom:5px;">
                     <div class="row wrap" style="gap:5px;">
-                      <strong style="color:var(--navy);font-size:12px;">${esc(it.time)}</strong>
+                      <strong style="color:var(--navy-deep);font-size:12px;">${esc(it.time)}</strong>
                       ${statusBadge(it.status || 'INFO')}
                     </div>
                     <label class="row" style="gap:4px;font-size:11px;font-weight:600;color:var(--sage);cursor:pointer;">
@@ -1154,55 +1423,9 @@
       `;
     }
 
-    // --- C) PORTAFOGLIO (SOLO LOCALE INDEXEDDB) ---
-    function renderWallet() {
-      return `
-        <div class="stack">
-          <div class="row-between">
-            <div>
-              <h2 class="section-title">Portafoglio</h2>
-              <p class="section-sub">Biglietti, QR e PDF offline</p>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openWalletBackupModal()">⇄ Backup</button>
-          </div>
-
-          <div class="card card-cream" style="font-size:12px;color:var(--navy);font-weight:600;">
-            🔒 Salvati solo sul tuo telefono (IndexedDB) — mai sul cloud
-          </div>
-
-          <button type="button" class="btn btn-navy btn-full" onclick="openTicketModal()">+ Aggiungi Biglietto</button>
-
-          <div class="stack">
-            ${state.tickets.map(t => {
-              const ready = t.hasAtt || (t.code && t.code.trim());
-              return `
-                <article class="ticket-card" onclick="openQr('${t.id}')">
-                  <div class="ticket-head">
-                    <span class="text-xs bold" style="color:var(--navy);">${esc(t.cat)} · ${esc(t.time || t.day)}</span>
-                    ${ready ? '<span class="badge b-sage">Pronto ✓</span>' : '<span class="badge b-gold">Da allegare</span>'}
-                  </div>
-                  <div class="ticket-body">
-                    <div class="row-between">
-                      <div class="serif" style="font-size:16px;font-weight:700;color:var(--navy);">${esc(t.title)}</div>
-                      <button type="button" class="btn btn-soft btn-sm" onclick="event.stopPropagation();openTicketModal('${t.id}')">Carica</button>
-                    </div>
-                    ${t.notes ? `<div class="text-xs muted" style="margin-top:3px;">${esc(t.notes)}</div>` : ''}
-                    <div class="row wrap" style="margin-top:8px;">
-                      ${t.hasAtt ? `<span class="badge b-navy">${t.attType==='pdf'?'📄 PDF':'🖼️ QR/Foto'}</span>` : ''}
-                      ${t.code ? `<span class="badge b-muted mono">PNR: ${esc(t.code)}</span>` : ''}
-                    </div>
-                  </div>
-                </article>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
     // --- D) FOOD & DRINK ---
     function renderFood() {
-      const filters = ['Tutti', '✨ Match', 'Prenotati', '31 Dic (Arco)', '29 Dic (St-Germain)', '30 Dic', 'Disneyland', 'Classici', 'Cocktail Bar'];
+      const filters = ['Tutti', '✨ Match', 'Prenotati', 'Disneyland', 'Saint-Germain / 29 dic', 'Catacombe / Grand Palais', 'Capodanno 31 dic', 'Cocktail Bar', 'Classici'];
       const list = BASE_RESTAURANTS.filter(r => {
         const st = state.data.restaurants?.[r.id] || {};
         if (state.foodFilter === '✨ Match') return !!(st.matteo && st.anna);
@@ -1227,27 +1450,27 @@
               const st = state.data.restaurants?.[r.id] || {};
               const vM = !!st.matteo, vA = !!st.anna, match = vM && vA;
               return `
-                <article class="card" style="${st.booked ? 'border-color:rgba(46,111,64,.45);' : match ? 'border-color:var(--gold);' : ''}">
+                <article class="card" style="${st.booked ? 'border-color:rgba(30,107,69,.45);' : match ? 'border-color:var(--gold);' : ''}">
                   <div class="row wrap" style="gap:5px;margin-bottom:4px;">
                     <span class="badge b-navy">${esc(r.cat)}</span>
                     ${match ? '<span class="badge b-match">✨ MATCH!</span>' : ''}
                     ${r.full31 ? '<span class="badge b-terra">COMPLETA 31/12</span>' : ''}
                     <span class="text-xs muted">${esc(r.price)}</span>
                   </div>
-                  <div class="serif" style="font-size:16px;font-weight:700;color:var(--navy);">${esc(r.name)}</div>
+                  <div class="serif" style="font-size:16px;font-weight:700;color:var(--navy-deep);">${esc(r.name)}</div>
                   <div class="text-xs muted">${esc(r.addr)}</div>
                   <div class="text-sm" style="margin-top:4px;">${esc(r.rule)}</div>
 
                   <div class="grid-2" style="margin-top:10px;">
-                    <button type="button" class="btn btn-sm ${vM ? 'btn-navy' : 'btn-outline'}" onclick="toggleVote('${r.id}','matteo')">M ${vM ? '❤️' : '🤍'}</button>
-                    <button type="button" class="btn btn-sm ${vA ? 'btn-gold' : 'btn-outline'}" onclick="toggleVote('${r.id}','anna')">A ${vA ? '❤️' : '🤍'}</button>
+                    <button type="button" class="btn btn-sm ${vM ? 'btn-navy' : 'btn-outline'}" onclick="toggleVote('${r.id}','matteo')">Matteo ${vM ? '❤️' : '🤍'}</button>
+                    <button type="button" class="btn btn-sm ${vA ? 'btn-gold' : 'btn-outline'}" onclick="toggleVote('${r.id}','anna')">Anna ${vA ? '❤️' : '🤍'}</button>
                   </div>
 
                   ${st.booked ? `<div class="badge b-sage" style="margin-top:8px;">✓ Prenotato: ${esc((DAYS.find(d=>d.id===st.day)||{}).short || st.day)} ${esc(st.time||'')}</div>` : ''}
 
                   <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
                     <a class="btn btn-outline btn-sm" href="${mapsUrl(r.addr)}" target="_blank" rel="noopener">Maps ↗</a>
-                    <button type="button" class="btn btn-sm ${st.booked ? 'btn-soft' : 'btn-sage'}" onclick="openBookModal('${r.id}')">${st.booked ? 'Modifica' : 'Prenota / Segna'}</button>
+                    <button type="button" class="btn btn-sm ${st.booked ? 'btn-soft' : 'btn-sage'}" onclick="openBookModal('${r.id}')">${st.booked ? 'Modifica' : 'Segna come Prenotato'}</button>
                   </div>
                 </article>
               `;
@@ -1257,14 +1480,14 @@
       `;
     }
 
-    // --- E) PASS & EXTRA ---
+    // --- E) ALTRO (PASS & INFO, CHECKLIST, SPESE) ---
     function renderExtra() {
       return `
         <div class="stack">
           <div class="segmented">
             <button type="button" class="seg-btn ${state.extraSub==='pass'?'active':''}" onclick="setExtraSub('pass')">Pass &amp; Info</button>
-            <button type="button" class="seg-btn ${state.extraSub==='checklist'?'active':''}" onclick="setExtraSub('checklist')">Checklist Live</button>
-            <button type="button" class="seg-btn ${state.extraSub==='expenses'?'active':''}" onclick="setExtraSub('expenses')">Spese Live</button>
+            <button type="button" class="seg-btn ${state.extraSub==='checklist'?'active':''}" onclick="setExtraSub('checklist')">Checklist</button>
+            <button type="button" class="seg-btn ${state.extraSub==='expenses'?'active':''}" onclick="setExtraSub('expenses')">Spese</button>
           </div>
           ${state.extraSub === 'pass' ? renderExtraPass() : state.extraSub === 'checklist' ? renderExtraChecklist() : renderExtraExpenses()}
         </div>
@@ -1276,15 +1499,15 @@
         <div class="stack">
           <section class="card">
             <span class="badge b-navy">40 € · Da attivare</span>
-            <h3 class="serif" style="margin:6px 0;color:var(--navy);">Carte Blanche Duo Jeunes</h3>
+            <h3 class="serif" style="margin:6px 0;color:var(--navy-deep);">Carte Blanche Duo Jeunes</h3>
             <p class="text-sm muted" style="margin:0;">Musée d'Orsay + Musée de l'Orangerie. Attivazione mar 29 ore 08:45 allo sportello <strong>Entrée Parvis</strong> (documento + fototessera titolare). Fila prioritaria all'Orangerie mer 30.</p>
           </section>
 
           <section class="card">
             <span class="badge b-gold">49 € · Digitale PDF/QR</span>
-            <h3 class="serif" style="margin:6px 0 8px;color:var(--navy);">Pass GrandPalais+ Jeune Duo</h3>
+            <h3 class="serif" style="margin:6px 0 8px;color:var(--navy-deep);">Pass GrandPalais+ Jeune Duo</h3>
             <table class="pass-table">
-              <thead><tr><th>Mostra</th><th>Ingresso esatto</th><th>Orari 30 / 31 dic</th></tr></thead>
+              <thead><tr><th>Mostra</th><th>Ingresso esatto</th><th>Orari 29–31 dic</th></tr></thead>
               <tbody>
                 <tr><td><strong>Mika Ninagawa</strong></td><td>Rotonde Clarence Dillon</td><td>10–20<br><span style="color:var(--terra);">31: 10–16:30</span></td></tr>
                 <tr><td><strong>Cezanne et nous</strong></td><td>Square Jean Perrin</td><td>Mer 30: <strong>22:00</strong><br><span style="color:var(--terra);">31: 10–18</span></td></tr>
@@ -1307,7 +1530,7 @@
       const custom = Object.entries(state.data.customChecklist || {}).map(([id, v]) => ({ id, custom: true, ...v }));
       const group = (title, items) => `
         <section class="card">
-          <div class="bold text-sm" style="color:var(--navy);margin-bottom:8px;">${title}</div>
+          <div class="bold text-sm" style="color:var(--navy-deep);margin-bottom:8px;">${title}</div>
           <div class="stack" style="gap:7px;">
             ${items.map(c => {
               const done = !!state.data.checklist?.[c.id];
@@ -1342,7 +1565,7 @@
           <section class="card-hero">
             <div class="text-xs" style="color:rgba(255,255,255,.78);">Totale viaggio condiviso</div>
             <div class="serif" style="font-size:30px;font-weight:700;">€${bal.total.toFixed(2)}</div>
-            <div style="margin-top:8px;background:rgba(184,147,82,.28);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;">⚖️ ${esc(bal.text)}</div>
+            <div style="margin-top:8px;background:rgba(212,175,106,.28);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:#F8F2E4;">⚖️ ${esc(bal.text)}</div>
             <div class="grid-2" style="margin-top:8px;font-size:12px;color:rgba(255,255,255,.88);">
               <div>Matteo: <strong>€${bal.mSum.toFixed(2)}</strong></div>
               <div>Anna: <strong>€${bal.aSum.toFixed(2)}</strong></div>
@@ -1350,7 +1573,7 @@
           </section>
 
           <section class="card">
-            <div class="bold text-sm" style="color:var(--navy);margin-bottom:8px;">Aggiungi spesa</div>
+            <div class="bold text-sm" style="color:var(--navy-deep);margin-bottom:8px;">Aggiungi spesa</div>
             <div class="stack" style="gap:8px;">
               <input id="ex-desc" class="input" placeholder="Descrizione (es. Cena bistrot)" />
               <div class="grid-2">
@@ -1365,7 +1588,7 @@
           </section>
 
           <section class="card stack" style="gap:8px;">
-            <div class="bold text-sm" style="color:var(--navy);">Lista spese</div>
+            <div class="bold text-sm" style="color:var(--navy-deep);">Lista spese</div>
             ${sorted.length ? sorted.map(([id, e]) => `
               <div class="row-between" style="padding:8px 10px;border-radius:12px;background:var(--cream);border:1px solid #E3D9C6;">
                 <div>
@@ -1373,7 +1596,7 @@
                   <div class="text-xs muted">${esc(e.category)} · ${esc(e.pagatoDa)}</div>
                 </div>
                 <div class="row">
-                  <strong style="color:var(--navy);">€${Number(e.amount).toFixed(2)}</strong>
+                  <strong style="color:var(--navy-deep);">€${Number(e.amount).toFixed(2)}</strong>
                   <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);min-height:28px;padding:2px 6px;" onclick="deleteExpense('${id}')">✕</button>
                 </div>
               </div>
@@ -1384,7 +1607,396 @@
     }
 
     // =========================================================================
-    // 8. AZIONI & MODAL (ESPOSTE SU window PER I HANDLER HTML)
+    // 8. MODALITÀ TORNELLO (FULL-SCREEN PASS VIEWER CON ZOOM & MULTI-ALLEGATO)
+    // =========================================================================
+    let viewerState = { ticketId: null, attIndex: 0, zoom: 100, blobUrl: null };
+
+    async function openQr(ticketId, attIndex = 0) {
+      const t = state.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      if (viewerState.blobUrl) { URL.revokeObjectURL(viewerState.blobUrl); viewerState.blobUrl = null; }
+      const atts = t.attachments || [];
+      const safeIdx = Math.min(Math.max(0, attIndex), Math.max(0, atts.length - 1));
+      viewerState = { ticketId, attIndex: safeIdx, zoom: 100, blobUrl: null };
+
+      const activeMeta = atts[safeIdx] || null;
+      const activeData = activeMeta ? await idbGet(activeMeta.id) : null;
+      if (activeData && activeData.type === 'pdf') {
+        viewerState.blobUrl = dataUrlToBlobUrl(activeData.dataUrl);
+      }
+
+      document.getElementById('qr-inner').innerHTML = `
+        <div class="row-between" style="border-bottom:1px solid #E2E8F0;padding-bottom:10px;">
+          <div class="row" style="gap:6px;">
+            <span class="badge b-navy">${catMeta(t.cat).ico} ${esc(t.cat)}</span>
+            <span class="badge b-muted">${ownerBadge(t.owner)}</span>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="closeQr()">Chiudi ✕</button>
+        </div>
+
+        <div>
+          <h2 class="serif" style="margin:0;font-size:22px;color:#0F172A;line-height:1.2;">${esc(t.title)}</h2>
+          <div class="text-xs bold" style="color:var(--gold-dark);margin-top:4px;">🗓️ ${esc(t.time || t.day)}</div>
+          ${t.addr ? `
+            <div class="row-between" style="margin-top:6px;">
+              <span class="text-xs muted">📍 ${esc(t.addr)}</span>
+              <a class="btn btn-outline btn-sm" style="min-height:30px;padding:4px 9px;" href="${mapsUrl(t.addr)}" target="_blank" rel="noopener">Maps ↗</a>
+            </div>
+          ` : ''}
+        </div>
+
+        ${t.code ? `
+          <div class="card card-cream row-between" style="padding:10px 12px;">
+            <div>
+              <div class="label" style="margin:0;">Codice / PNR</div>
+              <div class="mono bold" style="font-size:20px;color:#0F172A;">${esc(t.code)}</div>
+            </div>
+            <button type="button" class="btn btn-navy btn-sm" onclick="copyText('${esc(t.code)}','PNR copiato!')">Copia 📋</button>
+          </div>
+        ` : ''}
+
+        ${atts.length > 1 ? `
+          <div class="chips-row" style="margin:0;padding:0;">
+            ${atts.map((a, idx) => `
+              <button type="button" class="chip ${idx === safeIdx ? 'active' : ''}" onclick="openQr('${t.id}', ${idx})">
+                ${a.type === 'pdf' ? '📄' : '🖼️'} ${esc(a.label || 'Allegato ' + (idx + 1))}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${activeData && activeData.type === 'image' ? `
+          <div class="row-between">
+            <span class="text-xs bold muted">Modalità Tornello · Alza luminosità</span>
+            <div class="row" style="gap:4px;">
+              <button type="button" class="btn btn-outline btn-sm" style="min-height:30px;padding:2px 10px;" onclick="setQrZoom(-25)">−</button>
+              <button type="button" class="btn btn-soft btn-sm" id="qr-zoom-lbl" style="min-height:30px;padding:2px 8px;" onclick="setQrZoom(0)">100%</button>
+              <button type="button" class="btn btn-outline btn-sm" style="min-height:30px;padding:2px 10px;" onclick="setQrZoom(25)">+</button>
+            </div>
+          </div>
+          <div class="qr-stage">
+            <img id="qr-img" src="${activeData.dataUrl}" alt="Biglietto QR" style="width:100%;" />
+          </div>
+        ` : activeData && activeData.type === 'pdf' ? `
+          <div class="card card-cream" style="text-align:center;padding:18px;">
+            <div style="font-size:38px;">📄</div>
+            <div class="bold text-sm" style="margin:4px 0 12px;">${esc(activeMeta.label || activeMeta.name)}</div>
+            <a class="btn btn-navy btn-full" href="${viewerState.blobUrl}" target="_blank" rel="noopener">📄 Apri PDF a schermo intero / Nuova scheda</a>
+            <div style="margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--border);height:320px;background:#fff;">
+              <iframe src="${viewerState.blobUrl}" style="width:100%;height:100%;border:none;" title="Anteprima PDF"></iframe>
+            </div>
+          </div>
+        ` : `
+          <div class="card" style="text-align:center;border-style:dashed;padding:22px;">
+            <p class="text-sm muted" style="margin:0 0 10px;">Nessun file QR o PDF ancora allegato.</p>
+            <button type="button" class="btn btn-gold btn-sm" onclick="triggerQuickUpload('${t.id}', true)">📷 Carica QR / PDF ora</button>
+          </div>
+        `}
+
+        ${t.notes ? `
+          <div class="card" style="background:#FFFBEB;border-color:#FDE68A;color:#92400E;font-size:12px;font-weight:600;">
+            💡 ${esc(t.notes)}
+          </div>
+        ` : ''}
+
+        ${t.link ? `<a class="btn btn-soft btn-full" href="${esc(t.link)}" target="_blank" rel="noopener">Apri link prenotazione ↗</a>` : ''}
+
+        <div class="row-between" style="padding-top:10px;border-top:1px solid #E2E8F0;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="triggerQuickUpload('${t.id}', true)">+ Aggiungi altro file</button>
+          <button type="button" class="btn btn-navy btn-sm" onclick="closeQr();openTicketModal('${t.id}')">✏️ Modifica</button>
+        </div>
+      `;
+      document.getElementById('qr-overlay').classList.add('open');
+    }
+
+    function setQrZoom(delta) {
+      viewerState.zoom = delta === 0 ? 100 : Math.min(250, Math.max(75, viewerState.zoom + delta));
+      const img = document.getElementById('qr-img');
+      const lbl = document.getElementById('qr-zoom-lbl');
+      if (img) img.style.width = viewerState.zoom + '%';
+      if (lbl) lbl.textContent = viewerState.zoom + '%';
+    }
+
+    function closeQr() {
+      if (viewerState.blobUrl) { URL.revokeObjectURL(viewerState.blobUrl); viewerState.blobUrl = null; }
+      document.getElementById('qr-overlay').classList.remove('open');
+    }
+
+    // =========================================================================
+    // 9. CARICAMENTO RAPIDO 1-TAP & MODALE AGGIUNGI/MODIFICA BIGLIETTO
+    // =========================================================================
+    let quickUploadTarget = { ticketId: null, reopenViewer: false };
+    function triggerQuickUpload(ticketId, reopenViewer = false) {
+      quickUploadTarget = { ticketId, reopenViewer };
+      document.getElementById('quick-upload-input').click();
+    }
+
+    document.getElementById('quick-upload-input').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (!files.length || !quickUploadTarget.ticketId) return;
+      const t = state.tickets.find(x => x.id === quickUploadTarget.ticketId);
+      if (!t) return;
+      if (!t.attachments) t.attachments = [];
+      toast(`Caricamento di ${files.length} file…`);
+      for (const f of files) {
+        try {
+          const proc = f.type === 'application/pdf' ? await processPdfFile(f) : await processImageFile(f);
+          const attId = 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+          await idbPut({ id: attId, ticketId: t.id, type: proc.type, name: proc.name, dataUrl: proc.dataUrl });
+          const defaultLbl = t.attachments.length === 0 ? 'Matteo' : (t.attachments.length === 1 ? 'Anna' : `File ${t.attachments.length + 1}`);
+          t.attachments.push({ id: attId, label: defaultLbl, type: proc.type, name: proc.name, thumb: proc.thumb });
+        } catch {}
+      }
+      saveTicketsLocal();
+      toast('Biglietto pronto offline ✓');
+      render();
+      if (quickUploadTarget.reopenViewer) openQr(t.id, t.attachments.length - 1);
+    });
+
+    // Modale Aggiungi / Modifica Biglietto (Bottom Sheet)
+    let draftTicket = null;
+    let draftNewFiles = []; // { id, label, type, name, dataUrl, thumb }
+    let draftRemovedIds = [];
+
+    function openTicketModal(id = null) {
+      const ex = id ? state.tickets.find(x => x.id === id) : null;
+      draftTicket = ex
+        ? JSON.parse(JSON.stringify(ex))
+        : { id: 'tk-' + Date.now(), title: '', cat: 'Musei & Pass', owner: 'Entrambi', day: '2026-12-26', time: '', sortTime: '10:00', addr: '', code: '', link: '', notes: '', attachments: [] };
+      draftNewFiles = [];
+      draftRemovedIds = [];
+      renderTicketModalContent(!!ex);
+    }
+
+    function renderTicketModalContent(isEdit) {
+      const t = draftTicket;
+      const allAtts = [...(t.attachments || []), ...draftNewFiles];
+      openModal(`
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3 class="serif" style="margin:0;color:var(--navy-deep);">${isEdit ? 'Modifica Biglietto' : 'Nuovo Biglietto'}</h3>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="stack">
+          <!-- DROPZONE MULTI-FILE -->
+          <label class="dropzone">
+            <div style="font-size:26px;">📷 📄</div>
+            <div class="bold text-sm" style="color:var(--navy-deep);margin-top:4px;">Tocca per scegliere screenshot QR o PDF</div>
+            <div class="text-xs muted">Puoi selezionare più file insieme (es. Matteo + Anna)</div>
+            <input type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="handleModalFiles(this)" />
+          </label>
+
+          ${allAtts.length ? `
+            <div class="stack" style="gap:6px;">
+              ${allAtts.map((a, idx) => `
+                <div class="att-item">
+                  ${a.type === 'image' && a.thumb
+                    ? `<img src="${a.thumb}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />`
+                    : `<div style="width:36px;height:36px;border-radius:8px;background:var(--navy-soft);display:flex;align-items:center;justify-content:center;">📄</div>`
+                  }
+                  <input class="input" style="padding:6px 9px;font-size:13px;" value="${esc(a.label || '')}" placeholder="Etichetta (es. Matteo)" oninput="renameDraftAtt('${a.id}', this.value)" />
+                  <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terra);min-height:32px;padding:4px 8px;" onclick="removeDraftAtt('${a.id}', ${isEdit})">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div>
+            <label class="label">Titolo *</label>
+            <input id="tk-title" class="input" value="${esc(t.title)}" placeholder="Es. Catacombe di Parigi" oninput="draftTicket.title=this.value" />
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="label">Categoria</label>
+              <select id="tk-cat" class="select" onchange="draftTicket.cat=this.value">
+                ${['Musei & Pass', 'Trasporti', 'Hotel', 'Ristoranti'].map(c => `<option ${t.cat===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="label">Intestatario</label>
+              <select id="tk-owner" class="select" onchange="draftTicket.owner=this.value">
+                ${['Entrambi', 'Matteo', 'Anna'].map(o => `<option value="${o}" ${t.owner===o?'selected':''}>${ownerBadge(o)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="label">Giorno</label>
+              <select id="tk-day" class="select" onchange="draftTicket.day=this.value">
+                ${DAYS.map(d => `<option value="${d.id}" ${t.day===d.id?'selected':''}>${d.short}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="label">Orario</label>
+              <input id="tk-time" class="input" value="${esc(t.time)}" placeholder="Es. Mer 30 · 10:30" oninput="draftTicket.time=this.value" />
+            </div>
+          </div>
+
+          <details ${t.code || t.addr || t.notes || t.link ? 'open' : ''}>
+            <summary>Dettagli utili (PNR, Ingresso, Note, Link)</summary>
+            <div class="stack" style="margin-top:8px;">
+              <div><label class="label">Codice / PNR</label><input class="input mono" value="${esc(t.code)}" placeholder="Es. ABC123" oninput="draftTicket.code=this.value" /></div>
+              <div><label class="label">Indirizzo / Ingresso</label><input class="input" value="${esc(t.addr)}" placeholder="Es. Entrée Parvis" oninput="draftTicket.addr=this.value" /></div>
+              <div><label class="label">Promemoria / Note</label><textarea class="textarea" rows="2" oninput="draftTicket.notes=this.value">${esc(t.notes)}</textarea></div>
+              <div><label class="label">Link esterno (opz.)</label><input class="input" value="${esc(t.link)}" placeholder="https://..." oninput="draftTicket.link=this.value" /></div>
+            </div>
+          </details>
+
+          <div class="row-between" style="margin-top:6px;">
+            ${isEdit ? `<button type="button" class="btn btn-terra btn-sm" onclick="deleteTicket('${t.id}')">Elimina</button>` : '<span></span>'}
+            <div class="row">
+              <button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button>
+              <button type="button" class="btn btn-navy" onclick="saveTicketModal(${isEdit})">Salva</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    async function handleModalFiles(inp) {
+      const files = Array.from(inp.files || []);
+      if (!files.length) return;
+      toast(`Elaborazione ${files.length} file…`);
+      const existingCount = (draftTicket.attachments || []).length + draftNewFiles.length;
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        try {
+          const proc = f.type === 'application/pdf' ? await processPdfFile(f) : await processImageFile(f);
+          const attId = 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+          const idx = existingCount + i;
+          const lbl = idx === 0 ? 'Matteo' : (idx === 1 ? 'Anna' : `File ${idx + 1}`);
+          draftNewFiles.push({ id: attId, label: lbl, ...proc });
+        } catch {}
+      }
+      renderTicketModalContent(state.tickets.some(x => x.id === draftTicket.id));
+    }
+
+    function renameDraftAtt(attId, val) {
+      const a1 = (draftTicket.attachments || []).find(x => x.id === attId);
+      if (a1) a1.label = val;
+      const a2 = draftNewFiles.find(x => x.id === attId);
+      if (a2) a2.label = val;
+    }
+
+    function removeDraftAtt(attId, isEdit) {
+      draftTicket.attachments = (draftTicket.attachments || []).filter(x => x.id !== attId);
+      draftNewFiles = draftNewFiles.filter(x => x.id !== attId);
+      draftRemovedIds.push(attId);
+      renderTicketModalContent(isEdit);
+    }
+
+    async function saveTicketModal(isEdit) {
+      if (!draftTicket.title.trim()) return toast('Inserisci un titolo');
+      for (const id of draftRemovedIds) await idbDel(id);
+      for (const nf of draftNewFiles) {
+        await idbPut({ id: nf.id, ticketId: draftTicket.id, type: nf.type, name: nf.name, dataUrl: nf.dataUrl });
+        draftTicket.attachments.push({ id: nf.id, label: nf.label, type: nf.type, name: nf.name, thumb: nf.thumb });
+      }
+      if (isEdit) {
+        const idx = state.tickets.findIndex(x => x.id === draftTicket.id);
+        if (idx >= 0) state.tickets[idx] = draftTicket;
+      } else {
+        state.tickets.push(draftTicket);
+      }
+      saveTicketsLocal();
+      closeModal();
+      toast('Biglietto salvato offline ✓');
+      render();
+    }
+
+    async function deleteTicket(id) {
+      const t = state.tickets.find(x => x.id === id);
+      if (t && t.attachments) {
+        for (const a of t.attachments) await idbDel(a.id);
+      }
+      state.tickets = state.tickets.filter(x => x.id !== id);
+      saveTicketsLocal();
+      closeModal();
+      closeQr();
+      toast('Biglietto eliminato');
+      render();
+    }
+
+    // Condivisione con Anna (navigator.share -> WhatsApp + fallback download)
+    async function shareWalletWithAnna() {
+      const attachments = await idbAll();
+      const payload = JSON.stringify({ v: 2, tickets: state.tickets, attachments });
+      const fileName = 'Portafoglio_Parigi_Matteo_Anna.json';
+      const blob = new Blob([payload], { type: 'application/json' });
+      const file = new File([blob], fileName, { type: 'application/json' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Portafoglio Parigi in Due',
+            text: 'Ecco i nostri biglietti aggiornati per Parigi! Importali nel Portafoglio.'
+          });
+          toast('Condiviso con successo ✓');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      // Fallback download
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      toast('File scaricato! Invialo ad Anna su WhatsApp ✓');
+    }
+
+    function triggerImportWallet() {
+      document.getElementById('import-json-input').click();
+    }
+
+    document.getElementById('import-json-input').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      try {
+        const d = JSON.parse(await f.text());
+        if (!Array.isArray(d.tickets)) throw new Error('invalid');
+        // Salva tutti gli allegati in IndexedDB
+        if (Array.isArray(d.attachments)) {
+          for (const att of d.attachments) {
+            if (att && att.id) await idbPut(att);
+          }
+        }
+        // Merge intelligente per ID
+        let added = 0, updated = 0;
+        const map = new Map(state.tickets.map(t => [t.id, t]));
+        for (const incoming of d.tickets) {
+          if (map.has(incoming.id)) {
+            const cur = map.get(incoming.id);
+            const mergedAtts = new Map((cur.attachments || []).map(a => [a.id, a]));
+            (incoming.attachments || []).forEach(a => mergedAtts.set(a.id, a));
+            map.set(incoming.id, {
+              ...cur,
+              ...incoming,
+              code: incoming.code || cur.code,
+              notes: incoming.notes || cur.notes,
+              attachments: Array.from(mergedAtts.values())
+            });
+            updated++;
+          } else {
+            map.set(incoming.id, incoming);
+            added++;
+          }
+        }
+        state.tickets = Array.from(map.values());
+        saveTicketsLocal();
+        toast(`Importati: ${added} nuovi, ${updated} aggiornati ✓`);
+        render();
+      } catch {
+        toast('File JSON non valido');
+      }
+    });
+
+    // =========================================================================
+    // 10. ALTRE AZIONI & MODALI
     // =========================================================================
     function openModal(html) {
       document.getElementById('modal-sheet').innerHTML = html;
@@ -1398,25 +2010,22 @@
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function switchUser(u) {
-      state.user = u; lsSet(LS.user, u);
-      toast(`Profilo: ${u === 'matteo' ? 'Matteo' : 'Anna'}`);
-      render();
-    }
+    function switchUser(u) { state.user = u; lsSet(LS.user, u); toast(`Profilo: ${u === 'matteo' ? 'Matteo' : 'Anna'}`); render(); }
     function selectDay(d) { state.day = d; render(); }
     function goToDay(d) { state.day = d; setTab('itinerary'); }
     function goToExpenses() { state.extraSub = 'expenses'; setTab('extra'); }
     function setExtraSub(s) { state.extraSub = s; render(); }
     function setFoodFilter(f) { state.foodFilter = f; render(); }
+    function setWalletCat(c) { state.walletCat = c; render(); }
+    function setWalletOwner(o) { state.walletOwner = o; render(); }
 
-    // Room Modal
     function openRoomModal() {
       openModal(`
         <div class="row-between" style="margin-bottom:10px;">
-          <h3 class="serif" style="margin:0;color:var(--navy);">Codice Viaggio (Live)</h3>
+          <h3 class="serif" style="margin:0;color:var(--navy-deep);">Codice Viaggio (Live)</h3>
           <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
         </div>
-        <p class="text-sm muted" style="margin-top:0;">Matteo e Anna devono avere lo stesso codice per sincronizzare tutto in tempo reale su Firebase.</p>
+        <p class="text-sm muted" style="margin-top:0;">Matteo e Anna devono usare lo stesso codice per sincronizzare tutto in tempo reale.</p>
         <div class="stack">
           <div class="row">
             <input id="rm-inp" class="input mono" value="${esc(state.roomId)}" />
@@ -1433,7 +2042,6 @@
       toast('Stanza attiva: ' + v);
     }
 
-    // GPS Modal
     function openGpsModal() {
       const who = state.user === 'matteo' ? 'Matteo' : 'Anna';
       const locM = state.data.gps?.matteo, locA = state.data.gps?.anna;
@@ -1443,7 +2051,7 @@
       })() : '';
       openModal(`
         <div class="row-between" style="margin-bottom:8px;">
-          <h3 class="serif" style="margin:0;color:var(--navy);">📍 Raggiungimi! (GPS Live)</h3>
+          <h3 class="serif" style="margin:0;color:var(--navy-deep);">📍 Raggiungimi! (GPS Live)</h3>
           <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
         </div>
         ${dist ? `<div class="badge b-sage" style="margin-bottom:10px;">Distanza attuale: ${dist}</div>` : ''}
@@ -1480,11 +2088,10 @@
       }, () => toast('Permesso GPS negato (serve HTTPS)'));
     }
 
-    // Under 26 Modal
     function openUnder26Modal() {
       openModal(`
         <div class="row-between" style="margin-bottom:8px;">
-          <h3 class="serif" style="margin:0;color:var(--navy);">Regola Under 26 UE</h3>
+          <h3 class="serif" style="margin:0;color:var(--navy-deep);">Regola Under 26 UE</h3>
           <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button>
         </div>
         <div class="stack text-sm">
@@ -1495,7 +2102,6 @@
       `);
     }
 
-    // Itinerario actions
     function toggleStopDone(id, val) {
       if (!state.data.itineraryDone) state.data.itineraryDone = {};
       state.data.itineraryDone[id] = !!val;
@@ -1504,7 +2110,7 @@
     }
     function openAddStopModal() {
       openModal(`
-        <h3 class="serif" style="margin:0 0 12px;color:var(--navy);">Nuova tappa · ${DAYS.find(d=>d.id===state.day)?.short}</h3>
+        <h3 class="serif" style="margin:0 0 12px;color:var(--navy-deep);">Nuova tappa · ${DAYS.find(d=>d.id===state.day)?.short}</h3>
         <div class="stack">
           <div><label class="label">Orario</label><input id="cs-time" type="time" class="input" value="15:00" /></div>
           <div><label class="label">Titolo *</label><input id="cs-title" class="input" placeholder="Es. Pausa macarons" /></div>
@@ -1532,7 +2138,6 @@
       toast('Tappa eliminata'); render();
     }
 
-    // Food actions
     function toggleVote(restId, who) {
       if (!state.data.restaurants) state.data.restaurants = {};
       if (!state.data.restaurants[restId]) state.data.restaurants[restId] = {};
@@ -1546,7 +2151,7 @@
       const r = BASE_RESTAURANTS.find(x => x.id === restId); if (!r) return;
       const st = state.data.restaurants?.[restId] || {};
       openModal(`
-        <h3 class="serif" style="margin:0 0 10px;color:var(--navy);">Prenota · ${esc(r.name)}</h3>
+        <h3 class="serif" style="margin:0 0 10px;color:var(--navy-deep);">Prenota · ${esc(r.name)}</h3>
         <div class="stack">
           <div><label class="label">Giorno</label><select id="bk-day" class="select">${DAYS.map(d=>`<option value="${d.id}" ${(st.day||'2026-12-31')===d.id?'selected':''}>${d.label}</option>`).join('')}</select></div>
           <div><label class="label">Orario</label><input id="bk-time" type="time" class="input" value="${esc(st.time||'20:00')}" /></div>
@@ -1572,7 +2177,6 @@
       closeModal(); toast(booked ? 'Prenotato e aggiunto in Itinerario ✓' : 'Prenotazione rimossa'); render();
     }
 
-    // Checklist & Expenses actions
     function toggleCheck(id, val) {
       if (!state.data.checklist) state.data.checklist = {};
       state.data.checklist[id] = !!val;
@@ -1581,7 +2185,7 @@
     }
     function openAddCheckModal() {
       openModal(`
-        <h3 class="serif" style="margin:0 0 12px;color:var(--navy);">Nuova voce checklist</h3>
+        <h3 class="serif" style="margin:0 0 12px;color:var(--navy-deep);">Nuova voce checklist</h3>
         <div class="stack">
           <div><label class="label">Testo *</label><input id="ck-txt" class="input" /></div>
           <div><label class="label">Gruppo</label><select id="ck-grp" class="select"><option value="packing">In borsa / Valigia</option><option value="bookings">Prenotazioni</option></select></div>
@@ -1622,155 +2226,17 @@
       toast('Spesa eliminata'); render();
     }
 
-    // Wallet actions (solo locale)
-    let pendingAtt = null;
-    async function openQr(id) {
-      const t = state.tickets.find(x => x.id === id); if (!t) return;
-      const att = t.hasAtt ? await idbGet(t.id) : null;
-      document.getElementById('qr-inner').innerHTML = `
-        <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
-          <span class="badge b-navy">${esc(t.cat)}</span>
-          <button type="button" class="btn btn-soft btn-sm" onclick="closeQr()">Chiudi ✕</button>
-        </div>
-        <h2 class="serif" style="margin:0;color:var(--navy);font-size:22px;">${esc(t.title)}</h2>
-        ${t.code ? `
-          <div class="card card-cream row-between">
-            <div><div class="label" style="margin:0;">Codice / PNR</div><div class="mono bold" style="font-size:19px;color:var(--navy);">${esc(t.code)}</div></div>
-            <button type="button" class="btn btn-navy btn-sm" onclick="copyText('${esc(t.code)}','Codice copiato!')">Copia</button>
-          </div>
-        ` : ''}
-        ${att && att.type === 'image' ? `
-          <div style="background:#fff;border:2px solid var(--navy);border-radius:16px;padding:10px;text-align:center;">
-            <img src="${att.dataUrl}" alt="QR" style="max-width:100%;max-height:58vh;object-fit:contain;" />
-            <div class="text-xs muted" style="margin-top:6px;">Modalità Tornello · Alza la luminosità</div>
-          </div>
-        ` : att && att.type === 'pdf' ? `
-          <div class="card card-cream" style="text-align:center;padding:22px;">
-            <div style="font-size:40px;">📄</div>
-            <div class="bold text-sm" style="margin:6px 0 12px;">${esc(att.name)}</div>
-            <a class="btn btn-navy btn-sm" href="${att.dataUrl}" download="${esc(att.name || 'biglietto.pdf')}">Apri / Scarica PDF</a>
-          </div>
-        ` : `
-          <div class="card" style="text-align:center;border-style:dashed;">
-            <p class="text-sm muted">Nessun file QR o PDF allegato.</p>
-            <button type="button" class="btn btn-navy btn-sm" onclick="closeQr();openTicketModal('${t.id}')">Carica ora</button>
-          </div>
-        `}
-        ${t.link ? `<a class="btn btn-soft btn-full" href="${esc(t.link)}" target="_blank" rel="noopener">Apri link esterno ↗</a>` : ''}
-        ${t.notes ? `<div class="card text-sm">${esc(t.notes)}</div>` : ''}
-        <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
-          <button type="button" class="btn btn-terra btn-sm" onclick="deleteTicket('${t.id}')">Elimina</button>
-          <button type="button" class="btn btn-navy btn-sm" onclick="closeQr();openTicketModal('${t.id}')">Modifica / Carica</button>
-        </div>
-      `;
-      document.getElementById('qr-overlay').classList.add('open');
-    }
-    function closeQr() { document.getElementById('qr-overlay').classList.remove('open'); }
-
-    function openTicketModal(id = null) {
-      pendingAtt = null;
-      const t = id ? state.tickets.find(x => x.id === id) : { id: 'tk-' + Date.now(), title: '', day: '2026-12-26', time: '', cat: 'Musei', code: '', link: '', notes: '', hasAtt: false };
-      openModal(`
-        <h3 class="serif" style="margin:0 0 12px;color:var(--navy);">${id ? 'Modifica Biglietto' : 'Nuovo Biglietto'}</h3>
-        <div class="stack">
-          <div><label class="label">Titolo *</label><input id="tk-title" class="input" value="${esc(t.title)}" placeholder="Es. Aérobus A01" /></div>
-          <div class="grid-2">
-            <div><label class="label">Giorno/Ora</label><input id="tk-time" class="input" value="${esc(t.time)}" placeholder="Es. Sab 26 · 19:00" /></div>
-            <div><label class="label">Categoria</label><select id="tk-cat" class="select">${['Musei','Pass','Trasporti','Parchi','Attività','Hotel','Ristoranti'].map(c=>`<option ${t.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
-          </div>
-          <div><label class="label">Codice / PNR</label><input id="tk-code" class="input mono" value="${esc(t.code)}" /></div>
-          <div class="card card-cream">
-            <label class="label">Screenshot QR / Foto o PDF (solo locale)</label>
-            <input type="file" accept="image/*,application/pdf" style="width:100%;font-size:12px;" onchange="handleTicketFile(this)" />
-            <div id="tk-fmsg" class="text-xs muted" style="margin-top:4px;">${t.hasAtt ? 'Allegato: ' + esc(t.attName) : 'Salvato offline in IndexedDB'}</div>
-          </div>
-          <div><label class="label">Link esterno (opz.)</label><input id="tk-link" class="input" value="${esc(t.link)}" placeholder="https://..." /></div>
-          <div><label class="label">Note</label><textarea id="tk-notes" class="textarea" rows="2">${esc(t.notes)}</textarea></div>
-          <div class="row" style="justify-content:flex-end;">
-            <button type="button" class="btn btn-ghost" onclick="closeModal()">Annulla</button>
-            <button type="button" class="btn btn-navy" onclick="saveTicket('${t.id}', ${!!id})">Salva</button>
-          </div>
-        </div>
-      `);
-    }
-    async function handleTicketFile(inp) {
-      const f = inp.files && inp.files[0]; if (!f) return;
-      const msg = document.getElementById('tk-fmsg'); msg.textContent = 'Elaborazione…';
-      try {
-        pendingAtt = (f.type === 'application/pdf') ? await readPdf(f) : await compressImage(f);
-        msg.textContent = '✓ Pronto: ' + f.name;
-      } catch { msg.textContent = 'Errore lettura file'; }
-    }
-    async function saveTicket(id, isEdit) {
-      const title = document.getElementById('tk-title').value.trim(); if (!title) return toast('Inserisci titolo');
-      const ex = state.tickets.find(x => x.id === id);
-      const obj = { ...(ex || {}), id, title, time: document.getElementById('tk-time').value.trim(), cat: document.getElementById('tk-cat').value, code: document.getElementById('tk-code').value.trim(), link: document.getElementById('tk-link').value.trim(), notes: document.getElementById('tk-notes').value.trim() };
-      if (pendingAtt) {
-        await idbPut(id, pendingAtt);
-        obj.hasAtt = true; obj.attType = pendingAtt.type; obj.attName = pendingAtt.name;
-      }
-      if (isEdit) { const i = state.tickets.findIndex(x => x.id === id); if (i >= 0) state.tickets[i] = obj; }
-      else state.tickets.push(obj);
-      saveTicketsLocal(); closeModal(); toast('Biglietto salvato ✓'); render();
-    }
-    async function deleteTicket(id) {
-      await idbDel(id);
-      state.tickets = state.tickets.filter(x => x.id !== id);
-      saveTicketsLocal(); closeQr(); toast('Biglietto eliminato'); render();
-    }
-
-    let importMode = 'merge';
-    function openWalletBackupModal() {
-      openModal(`
-        <h3 class="serif" style="margin:0 0 8px;color:var(--navy);">Condividi / Backup Portafoglio</h3>
-        <p class="text-sm muted" style="margin-top:0;">Esporta un file <code>.json</code> con tutti i biglietti e allegati da inviare su WhatsApp ad Anna.</p>
-        <div class="stack">
-          <button type="button" class="btn btn-navy btn-full" onclick="exportWalletJson()">⬇️ Esporta .json</button>
-          <button type="button" class="btn btn-gold btn-full" onclick="triggerImport('merge')">⬆️ Importa e UNISCI</button>
-          <button type="button" class="btn btn-outline btn-full" onclick="triggerImport('replace')">⬆️ Importa e SOVRASCRIVI</button>
-          <button type="button" class="btn btn-ghost btn-full" onclick="closeModal()">Chiudi</button>
-        </div>
-      `);
-    }
-    async function exportWalletJson() {
-      const files = await idbAll();
-      const blob = new Blob([JSON.stringify({ v: 1, tickets: state.tickets, files })], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'Portafoglio_Parigi_Matteo_Anna.json';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-      closeModal(); toast('Backup esportato! Invialo su WhatsApp ✓');
-    }
-    function triggerImport(mode) {
-      importMode = mode; closeModal();
-      document.getElementById('import-json-input').click();
-    }
-    document.getElementById('import-json-input').addEventListener('change', async e => {
-      const f = e.target.files && e.target.files[0]; if (!f) return;
-      try {
-        const d = JSON.parse(await f.text());
-        if (!Array.isArray(d.tickets)) throw new Error('invalid');
-        if (Array.isArray(d.files)) for (const x of d.files) if (x.id) await idbPut(x.id, x);
-        if (importMode === 'replace') {
-          state.tickets = d.tickets;
-        } else {
-          const map = new Map(state.tickets.map(t => [t.id, t]));
-          d.tickets.forEach(t => map.set(t.id, t));
-          state.tickets = Array.from(map.values());
-        }
-        saveTicketsLocal(); toast(`Portafoglio aggiornato (${d.tickets.length} biglietti) ✓`); render();
-      } catch { toast('File JSON non valido'); }
-      e.target.value = '';
-    });
-
-    // Espone i handler globali per gli onclick HTML
+    // Esposizione globale per gli handler HTML
     Object.assign(window, {
       setTab, switchUser, selectDay, goToDay, goToExpenses, setExtraSub, setFoodFilter,
+      setWalletCat, setWalletOwner,
       openRoomModal, applyRoomCode, openGpsModal, sendGps, openUnder26Modal, closeModal,
       toggleStopDone, openAddStopModal, saveCustomStop, deleteCustomStop,
       toggleVote, openBookModal, saveBook, toggleCheck, openAddCheckModal, saveCustomCheck,
       deleteCustomCheck, addExpense, deleteExpense,
-      openQr, closeQr, openTicketModal, handleTicketFile, saveTicket, deleteTicket,
-      openWalletBackupModal, exportWalletJson, triggerImport, copyText
+      openQr, setQrZoom, closeQr, triggerQuickUpload, openTicketModal, handleModalFiles,
+      renameDraftAtt, removeDraftAtt, saveTicketModal, deleteTicket,
+      shareWalletWithAnna, triggerImportWallet, copyText
     });
 
     // Avvio
